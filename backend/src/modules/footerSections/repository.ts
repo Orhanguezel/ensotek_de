@@ -215,8 +215,8 @@ export async function updateFooterSectionParent(id: string, patch: Partial<NewFo
 
 export async function deleteFooterSectionParent(id: string) {
   const res = await db.delete(footerSections).where(eq(footerSections.id, id)).execute();
-  const affected = (res as any)?.affectedRows != null ? Number((res as any).affectedRows) : 0;
-  return affected;
+  const resultHeader = Array.isArray(res) ? res[0] : res;
+  return Number((resultHeader as any)?.affectedRows ?? 0);
 }
 
 export async function upsertFooterSectionI18n(
