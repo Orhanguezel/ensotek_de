@@ -105,3 +105,21 @@ export function coerceLocaleByKey(key: string, locale: string | null): string | 
 
   return locale;
 }
+
+/* ── Public görünürlük politikası (2026-08-22 güvenlik düzeltmesi) ─────────────
+ * Public /site_settings uçları tablodaki HER satırı döndürüyordu — smtp_password,
+ * telegram_bot_token ve google_client_secret kimliksiz okunabiliyordu. Kural iki
+ * katmanlıdır; biri atlansa diğeri tutar. Admin uçları etkilenmez. */
+
+export const SECRET_KEY_PATTERN =
+  /(password|passwd|pwd|parola|sifre|secret|token|api[_-]?key|apikey|credential|private[_-]?key|access[_-]?key|webhook|_dsn)/i;
+
+export const PUBLIC_HIDDEN_PREFIXES = ['smtp_', 'telegram_', 'storage_'] as const;
+
+/** Bu anahtar kimliksiz (public) uçtan okunabilir mi? Karar YALNIZ ad üzerinden. */
+export function isPublicSettingKey(key: unknown): boolean {
+  const k = normKey(key);
+  if (!k) return false;
+  if (SECRET_KEY_PATTERN.test(k)) return false;
+  return !PUBLIC_HIDDEN_PREFIXES.some((p) => k.startsWith(p));
+}

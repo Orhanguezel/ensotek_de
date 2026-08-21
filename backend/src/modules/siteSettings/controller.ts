@@ -5,6 +5,7 @@ import { db } from "@/db/client";
 import { eq, like, inArray, asc, and } from "drizzle-orm";
 import { siteSettings } from "./schema";
 import { normalizeLocale } from "@/core/i18n";
+import { isPublicSettingKey } from "./settingPolicy";
 
 import { buildLocaleFallbackChain,getAppLocalesMeta, getEffectiveDefaultLocale } from "@/modules/siteSettings/service";
 
@@ -67,7 +68,8 @@ export const listSiteSettings: RouteHandler = async (req, reply) => {
     .orderBy(asc(siteSettings.key));
 
   const map = new Map<string, any>();
-  const uniqueKeys = Array.from(new Set(rows.map((r) => r.key)));
+  // Sır ve altyapı anahtarları public uçtan ASLA çıkmaz (settingPolicy).
+  const uniqueKeys = Array.from(new Set(rows.map((r) => r.key))).filter(isPublicSettingKey);
 
   for (const k of uniqueKeys) {
     const cands = rows.filter((r) => r.key === k);
@@ -88,6 +90,7 @@ export const listSiteSettings: RouteHandler = async (req, reply) => {
 // GET /site_settings/:key?locale=de
 export const getSiteSettingByKey: RouteHandler = async (req, reply) => {
   const { key } = req.params as { key: string };
+  if (!isPublicSettingKey(key)) return reply.code(404).send({ error: { message: "not_found" } }); // gizli anahtar sızmaz
   const qLocale = (req.query as any)?.locale as string | undefined;
 
   const requested = normalizeLooseLocale(qLocale) ?? normalizeLooseLocale((req as any).locale);
