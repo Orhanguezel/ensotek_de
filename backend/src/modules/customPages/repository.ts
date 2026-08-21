@@ -509,11 +509,8 @@ export async function updateCustomPageParent(id: string, patch: Partial<NewCusto
 
 export async function deleteCustomPageParent(id: string) {
   const res = await db.delete(customPages).where(eq(customPages.id, id)).execute();
-  const affected =
-    typeof (res as unknown as { affectedRows?: number }).affectedRows === 'number'
-      ? (res as unknown as { affectedRows: number }).affectedRows
-      : 0;
-  return affected;
+  const resultHeader = Array.isArray(res) ? res[0] : res;
+  return Number((resultHeader as { affectedRows?: number })?.affectedRows ?? 0);
 }
 
 export async function getCustomPageI18nRow(pageId: string, locale: string) {
