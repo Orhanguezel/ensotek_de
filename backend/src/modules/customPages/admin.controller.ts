@@ -202,6 +202,13 @@ export const createPageAdmin: RouteHandler<{ Body: UpsertCustomPageBody }> = asy
       category_id: typeof b.category_id !== 'undefined' ? b.category_id ?? null : null,
       sub_category_id: typeof b.sub_category_id !== 'undefined' ? b.sub_category_id ?? null : null,
 
+      // Canli legacy semada bu iki NOT NULL LONGTEXT kolonunun DB default'u yok.
+      // Form alanlari gorsel dizisi gondermediginde de gecerli JSON yazilmalidir.
+      images: Array.isArray((b as any).images) ? (b as any).images : [],
+      storage_image_ids: Array.isArray((b as any).storage_image_ids)
+        ? (b as any).storage_image_ids
+        : [],
+
       created_at: now as any,
       updated_at: now as any,
     };
@@ -214,11 +221,6 @@ export const createPageAdmin: RouteHandler<{ Body: UpsertCustomPageBody }> = asy
     if (typeof b.image_url !== 'undefined') parentValues.image_url = b.image_url ?? null;
     if (typeof b.storage_asset_id !== 'undefined')
       parentValues.storage_asset_id = b.storage_asset_id ?? null;
-
-    // ✅ arrays (LONGTEXT JSON-string columns): schema expects string[]
-    if (typeof (b as any).images !== 'undefined') parentValues.images = (b as any).images ?? [];
-    if (typeof (b as any).storage_image_ids !== 'undefined')
-      parentValues.storage_image_ids = (b as any).storage_image_ids ?? [];
 
     await createCustomPageParent(parentValues as any);
 
