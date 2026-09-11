@@ -1,3 +1,4 @@
+import {registerPasswordResetPage} from './password-reset-page';
 // =============================================================
 // FILE: src/modules/auth/routes.ts
 // =============================================================
@@ -6,6 +7,7 @@ import { makeAuthController } from "./controller";
 import { makeGoogleAuthController } from "./google.controller";
 
 export async function registerAuth(app: FastifyInstance) {
+  registerPasswordResetPage(app);
   const c = makeAuthController(app);
   const g = makeGoogleAuthController(app);
 

@@ -1,3 +1,5 @@
+import { getSeoRecords } from "@/seo/inventory";
+import type { Product } from "@/features/products/products.type";
 import React from "react";
 import type { Metadata } from "next";
 import Layout from "@/components/layout/Layout";
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...(pageSeo?.no_index ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: await canonicalFor(locale, "/sparepart"),
-      languages: await languagesMap("/sparepart"),
+      languages: await languagesMap("/sparepart", locale),
     },
   };
 }
@@ -36,7 +38,7 @@ const SparepartsPage = async ({
   return (
     <Layout header={1} footer={1}>
       <Banner title={t("spareListTitle")} />
-      <ProductList itemType="sparepart" basePath="/sparepart" />
+      <ProductList initialData={await getSeoRecords("sparepart", locale) as Product[]} itemType="sparepart" basePath="/sparepart" />
     </Layout>
   );
 };

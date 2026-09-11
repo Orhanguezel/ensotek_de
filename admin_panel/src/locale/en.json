@@ -736,6 +736,8 @@
         "consentTerms": "Terms accepted"
       },
       "formData": {
+        "source": "Source",
+        "sourceFrontendOfferPage": "Website Offer Form",
         "relatedType": "Request Type",
         "contactRole": "Contact Role",
         "productId": "Product ID (form_data)",
@@ -840,6 +842,8 @@
         "locale": "Locale",
         "createdAt": "Created",
         "emailSentAt": "Email Sent",
+        "emailVerifiedAt": "Email Verified",
+        "failureReason": "Failure Reason",
         "message": "Message",
         "consentMarketing": "Marketing consent",
         "consentTerms": "Terms consent",

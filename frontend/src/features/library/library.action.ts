@@ -1,3 +1,5 @@
+import { useLocale } from "next-intl";
+import type { LibraryItem } from "./library.types";
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/query-client';
 import { libraryService } from './library.service';
@@ -10,11 +12,14 @@ export function useLibrary(params?: Record<string, unknown>) {
   });
 }
 
-export function useLibraryItem(slug: string) {
+export function useLibraryItem(slug: string, initialData?: LibraryItem) {
+  const locale = useLocale();
   return useQuery({
-    queryKey: queryKeys.library.bySlug(slug),
-    queryFn: () => libraryService.getBySlug(slug),
+    queryKey: [...queryKeys.library.bySlug(slug), locale],
+    queryFn: () => libraryService.getBySlug(slug, locale),
     enabled: !!slug,
+    initialData,
+    staleTime: 5 * 60 * 1000,
   });
 }
 

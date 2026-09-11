@@ -1,21 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { FileText, MessageSquare } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { CatalogModal } from "./CatalogModal";
+import dynamic from "next/dynamic";
+const CatalogModal = dynamic(() => import("./CatalogModal").then(m => m.CatalogModal), { ssr: false });
 
 export const StackableWidgets: React.FC = () => {
   const t = useTranslations("ensotek.widgets");
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
+  const catalogButtonRef = useRef<HTMLButtonElement>(null);
+  const [hasOpenedCatalog, setHasOpenedCatalog] = useState(false);
 
   return (
     <>
       <div className="ens-sticky-widgets">
         <button
+          ref={catalogButtonRef}
+          type="button"
           className="ens-sticky-widgets__item"
-          onClick={() => setIsCatalogOpen(true)}
+          onClick={() => { setHasOpenedCatalog(true); setIsCatalogOpen(true); }}
           title={t("catalog_request")}
         >
           <span className="ens-sticky-widgets__icon">
@@ -36,7 +41,7 @@ export const StackableWidgets: React.FC = () => {
         </Link>
       </div>
 
-      <CatalogModal open={isCatalogOpen} onOpenChange={setIsCatalogOpen} />
+      {hasOpenedCatalog && <CatalogModal open={isCatalogOpen} onOpenChange={setIsCatalogOpen} onCloseAutoFocus={(event) => { event.preventDefault(); catalogButtonRef.current?.focus(); }} />}
     </>
   );
 };

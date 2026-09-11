@@ -131,6 +131,14 @@ export const resendCatalogMailAdmin: RouteHandler = async (req, reply) => {
 
   const row = await getCatalogRequestById(id);
   if (!row) return reply.code(404).send({ error: { message: "not_found" } });
+  if (!row.email_verified_at) {
+    return reply.code(409).send({
+      error: {
+        message: "catalog_email_verification_required",
+        detail: "Catalog delivery is blocked until the customer verifies the email address.",
+      },
+    });
+  }
 
   const ok = await sendCatalogToCustomer({
     id,

@@ -1,3 +1,5 @@
+import { getSeoRecords } from "@/seo/inventory";
+import type { CustomPage } from "@/features/custom-pages/customPages.type";
 import React from "react";
 import type { Metadata } from "next";
 import Layout from "@/components/layout/Layout";
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...(pageSeo?.no_index ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: await canonicalFor(locale, "/blog"),
-      languages: await languagesMap("/blog"),
+      languages: await languagesMap("/blog", locale),
     },
   };
 }
@@ -38,7 +40,7 @@ const BlogListPage = async ({
   return (
     <Layout header={1} footer={1}>
       <Banner title={t("title")} />
-      <PageList moduleKey="blog" title={t("title")} />
+      <PageList initialData={await getSeoRecords("blog", locale) as CustomPage[]} moduleKey="blog" title={t("title")} />
     </Layout>
   );
 };

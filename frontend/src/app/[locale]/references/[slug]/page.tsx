@@ -22,7 +22,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = await params;
+  const { locale, slug: encodedSlug } = await params;
+  const slug = decodeURIComponent(encodedSlug);
   const raw = await getReferenceBySlug(API_BASE_URL, slug, locale).catch(() => null);
   const ref = (raw as { data?: Reference } | null)?.data ?? (raw as Reference | null);
   if (!ref)
@@ -30,21 +31,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: 'Referenz',
       alternates: {
         canonical: await canonicalFor(locale, `/references/${slug}`),
-        languages: await languagesMap(`/references/${slug}`),
+        languages: await languagesMap(`/references/${slug}`, locale),
       },
     };
   return {
     title: ref.meta_title ?? ref.title,
-    description: ref.meta_description ?? ref.summary ?? undefined,
+    description: [ref.title, ref.meta_description ?? ref.summary].filter(Boolean).join(' — '),
     alternates: {
       canonical: await canonicalFor(locale, `/references/${slug}`),
-      languages: await languagesMap(`/references/${slug}`),
+      languages: await languagesMap(`/references/${slug}`, locale),
     },
   };
 }
 
 export default async function ReferenceDetailPage({ params }: Props) {
-  const { locale, slug } = await params;
+  const { locale, slug: encodedSlug } = await params;
+  const slug = decodeURIComponent(encodedSlug);
   setRequestLocale(locale);
 
   const t = await getTranslations('references');

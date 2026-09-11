@@ -1,9 +1,10 @@
+import RelatedResources from "@/components/seo/RelatedResources";
 import React from "react";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import Layout from "@/components/layout/Layout";
 import PageSwitch from "@/components/containers/custom-pages/PageSwitch";
-import { fetchCustomPage } from "@/i18n/server";
+import { fetchCanonicalCustomPage as fetchCustomPage } from "@/seo/custom-page-route";
 import { canonicalFor, languagesMap } from "@/seo/alternates";
 
 interface Props {
@@ -14,35 +15,31 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug, locale } = await params;
-  const item = await fetchCustomPage(slug, locale ?? "tr");
+  const { slug: encodedSlug, locale } = await params;
+  const slug = decodeURIComponent(encodedSlug);
+  const item = await fetchCustomPage(slug, locale ?? "tr", "about");
   if (!item) return {};
   return {
     title: item.meta_title || item.title,
     description: item.meta_description || item.summary || undefined,
     alternates: {
       canonical: await canonicalFor(locale, `/about/${slug}`),
-      languages: await languagesMap(`/about/${slug}`),
+      languages: await languagesMap(`/about/${slug}`, locale),
     },
   };
 }
 
 const AboutDetailPage = async ({ params }: Props) => {
-  const { slug, locale } = await params;
-  const item = await fetchCustomPage(slug, locale ?? "tr");
+  const { slug: encodedSlug, locale } = await params;
+  const slug = decodeURIComponent(encodedSlug);
+  const item = await fetchCustomPage(slug, locale ?? "tr", "about");
   if (!item) notFound();
-
-  // mission/vision tekil sayfaları, vizyon+misyonun birlikte gösterildiği
-  // /mission-vision sayfasına kalıcı yönlendirilir (tek kaynak, duplicate yok).
-  const moduleKey = (item as { module_key?: string }).module_key;
-  if (moduleKey === "mission" || moduleKey === "vision") {
-    permanentRedirect(`/${locale}/mission-vision`);
-  }
 
   return (
     <Layout header={1} footer={1}>
-      <PageSwitch slug={slug} />
-    </Layout>
+      <PageSwitch slug={slug} initialData={item} />
+    <RelatedResources locale={locale} />
+      </Layout>
   );
 };
 

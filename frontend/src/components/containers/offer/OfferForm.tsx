@@ -48,8 +48,8 @@ const OfferForm = ({ productId: initialProductId, productName, serviceId: initia
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const { data: productsData } = useProducts({ limit: 100 });
-  const { data: servicesData } = useServices();
+  const { data: productsData } = useProducts({ limit: 100, locale }, undefined, { enabled: relatedType === "product" });
+  const { data: servicesData } = useServices(undefined, undefined, { enabled: relatedType === "service" });
 
   const products = productsData?.data || [];
   const services = servicesData || [];
@@ -233,7 +233,8 @@ const OfferForm = ({ productId: initialProductId, productName, serviceId: initia
           {relatedType === "product" && (
              <div className="col-12 mb-20">
                 <div className="contact__select">
-                    <select 
+                    <select
+                        aria-label={t("selectProduct")}
                         value={selectedProductId}
                         onChange={(e) => setSelectedProductId(e.target.value)}
                         required
@@ -250,7 +251,8 @@ const OfferForm = ({ productId: initialProductId, productName, serviceId: initia
           {relatedType === "service" && (
              <div className="col-12 mb-20">
                 <div className="contact__select">
-                    <select 
+                    <select
+                        aria-label={t("selectService")}
                         value={selectedServiceId}
                         onChange={(e) => setSelectedServiceId(e.target.value)}
                         required

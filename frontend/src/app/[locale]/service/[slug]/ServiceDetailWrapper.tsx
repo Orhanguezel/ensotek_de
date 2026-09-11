@@ -1,4 +1,5 @@
 "use client";
+import type { Service } from "@/features/services/services.type";
 import React from "react";
 import ServiceDetail from "@/components/containers/service/ServiceDetail";
 import Banner from "@/components/layout/banner/Banner";
@@ -8,11 +9,12 @@ import { useTranslations } from "next-intl";
 
 interface ServiceDetailWrapperProps {
   slug: string;
+  initialData?: Service;
 }
 
-const ServiceDetailWrapper = ({ slug }: ServiceDetailWrapperProps) => {
+const ServiceDetailWrapper = ({ slug, initialData }: ServiceDetailWrapperProps) => {
     const t = useTranslations("ensotek.customPage");
-    const { data: item, isLoading, error } = useServiceBySlug(slug);
+    const { data: item, isLoading, error } = useServiceBySlug(slug, initialData);
     const bannerTitle = item?.name || t("pageDetailTitle");
 
     if (isLoading) {

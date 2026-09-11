@@ -1,3 +1,5 @@
+import { registerTanitioContent } from '@ensotek/shared-backend/integrations/tanitio';
+import { pool as contentPool } from './db/client';
 // =============================================================
 // FILE: src/app.ts
 // FIX: Audit module single-entry mount (registerAudit) + remove duplicate stream mount
@@ -43,7 +45,13 @@ import { registerProducts } from '@/modules/products/router';
 import { registerReviews } from '@/modules/review/router';
 import { registerSupport } from '@/modules/support/router';
 import { registerChat } from '@/modules/chat/router';
-import { registerOffer } from '@/modules/offer/router';
+// Offer modulu ARTIK PAYLASILAN moduldur (yerel kopya kaldirildi).
+// Site-ozel olan tek sey teklif PDF'inin marka tasarimi; asagida enjekte ediliyor.
+import { registerOffer } from '@ensotek/shared-backend/modules/offer/router';
+import { setOfferPdfRenderer } from '@ensotek/shared-backend/modules/offer/service';
+import { renderOfferPdfHtml } from '@/offer/pdf-template';
+
+setOfferPdfRenderer(renderOfferPdfHtml);
 import { registerCatalog } from '@/modules/catalog/router';
 import { registerSites } from '@/modules/sites/router';
 import { registerProject } from '@/modules/projects/router';
@@ -74,7 +82,7 @@ import { registerProductsAdmin } from '@/modules/products/admin.routes';
 import { registerReviewsAdmin } from '@/modules/review/admin.routes';
 import { registerSupportAdmin } from '@/modules/support/admin.routes';
 import { registerDashboardAdmin } from '@/modules/dashboard/admin.routes';
-import { registerOfferAdmin } from '@/modules/offer/admin.routes';
+import { registerOfferAdmin } from '@ensotek/shared-backend/modules/offer/admin.routes';
 import { registerCatalogAdmin } from '@/modules/catalog/admin.routes';
 import { registerSitesAdmin } from '@/modules/sites/admin.routes';
 import { registerProjectAdmin } from '@/modules/projects/admin.routes';
@@ -309,6 +317,8 @@ export async function createApp() {
 
   // Audit log retention cleanup (runs daily)
   startRetentionJob();
+
+  await registerTanitioContent(app, { site: 'ensotek_de', apiKey: () => process.env.TANITIO_CONTENT_API_KEY, query: async (sql, values) => { const [rows] = await contentPool.query(sql, values); return rows as any[]; } });
 
   return app;
 }

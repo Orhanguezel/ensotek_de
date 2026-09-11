@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Layout from "@/components/layout/Layout";
 import ProductDetail from "@/components/containers/product/ProductDetail";
 import { fetchProductBySlug } from "@/i18n/server";
@@ -16,28 +16,31 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug, locale } = await params;
+  const { slug: encodedSlug, locale } = await params;
+  const slug = decodeURIComponent(encodedSlug);
   const item = await fetchProductBySlug(slug, locale ?? "tr");
   if (!item) return {};
   return {
-    title: item.meta_title || item.title || item.name,
-    description: item.meta_description || item.summary || undefined,
+    title: item.meta_title || item.title,
+    description: item.meta_description || item.description?.replace(/<[^>]*>/g, '').slice(0, 180) || undefined,
     alternates: {
       canonical: await canonicalFor(locale, `/product/${slug}`),
-      languages: await languagesMap(`/product/${slug}`),
+      languages: await languagesMap(`/product/${slug}`, locale),
     },
   };
 }
 
 const ProductDetailPage = async ({ params }: Props) => {
-  const { slug, locale } = await params;
+  const { slug: encodedSlug, locale } = await params;
+  const slug = decodeURIComponent(encodedSlug);
   const item = await fetchProductBySlug(slug, locale ?? "tr");
   if (!item) notFound();
+  if (item.slug && item.slug !== slug) permanentRedirect(`/${locale}/product/${encodeURIComponent(item.slug)}`);
 
   const productLd = graph([
     product({
-      name: item.title || item.name || slug,
-      description: item.meta_description || item.summary || undefined,
+      name: item.title || slug,
+      description: item.meta_description || item.description?.replace(/<[^>]*>/g, '').slice(0, 180) || undefined,
       brand: "Ensotek",
     }),
   ]);
@@ -45,7 +48,7 @@ const ProductDetailPage = async ({ params }: Props) => {
   return (
     <Layout header={1} footer={1}>
       <JsonLd data={productLd} id="product-jsonld" />
-      <ProductDetail slug={slug} itemType="product" basePath="/product" />
+      <ProductDetail initialData={item} slug={slug} itemType="product" basePath="/product" />
     </Layout>
   );
 };

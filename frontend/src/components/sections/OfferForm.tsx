@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { Send, Wrench, Settings2, Box } from 'lucide-react';
-import { createOffer, getProducts, getServices } from '@ensotek/core/services';
+import api from '@/lib/axios';
+import { getProducts, getServices } from '@ensotek/core/services';
 import { API_BASE_URL } from '@/i18n/locale-settings';
 import type { Product, Service } from '@ensotek/core/types';
 
@@ -210,7 +211,7 @@ export function OfferForm({ locale, labels, initialTab, initialPartId, initialPa
     }
 
     try {
-      await createOffer(API_BASE_URL, {
+      await api.post('/offers', {
         customer_name: name,
         company_name: company || undefined,
         email,

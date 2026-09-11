@@ -18,7 +18,11 @@ export function AuthBrandPanel({ heading, subtext }: Props) {
   const logoVal = logoSetting?.value as any;
   const configVal = configSetting?.value as any;
 
-  const logoUrl: string = logoVal?.url || LOGO_FALLBACK;
+  const configuredLogoUrl = typeof logoVal?.url === "string" ? logoVal.url.trim() : "";
+  const logoUrl: string =
+    configuredLogoUrl && configuredLogoUrl !== "/logo/ensotek-logo-main.png"
+      ? configuredLogoUrl
+      : LOGO_FALLBACK;
   const logoAlt: string = logoVal?.alt || "Logo";
   const appName: string = configVal?.branding?.app_name || "Ensotek";
 

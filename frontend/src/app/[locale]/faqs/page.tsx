@@ -1,3 +1,5 @@
+import { fetchPublicFaqs } from "@/i18n/server";
+import JsonLd from "@/seo/JsonLd";
 import React from 'react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...(pageSeo?.no_index ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: await canonicalFor(locale, '/faqs'),
-      languages: await languagesMap('/faqs'),
+      languages: await languagesMap('/faqs', locale),
     },
   };
 }
@@ -34,14 +36,16 @@ export default async function FaqsRoutePage({
   const titleByLocale: Record<string, string> = {
     tr: 'Sık Sorulan Sorular',
     en: 'Frequently Asked Questions',
-    de: 'Haufig gestellte Fragen',
+    de: 'Häufig gestellte Fragen',
   };
   const title = titleByLocale[locale] || 'FAQs';
+  const items = await fetchPublicFaqs(locale);
 
   return (
     <Layout header={1} footer={1}>
       <Banner title={title || 'FAQs'} />
-      <FaqsPageContent />
+      <JsonLd id="faqs" data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.filter(item => item.question && item.answer).map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }} />
+      <FaqsPageContent initialData={items} />
     </Layout>
   );
 }

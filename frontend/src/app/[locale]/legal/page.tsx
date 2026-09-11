@@ -24,7 +24,7 @@ export async function generateMetadata({
     ...(pageSeo?.no_index ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: await canonicalFor(locale, "/legal"),
-      languages: await languagesMap("/legal"),
+      languages: await languagesMap("/legal", locale),
     },
   };
 }

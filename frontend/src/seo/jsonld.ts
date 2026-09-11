@@ -31,14 +31,22 @@ export function sameAsFromSocials(socials?: Record<string, unknown> | null): str
 export function org(input: {
   id?: string; // e.g. "https://site.com/#org"
   name: string;
+  address?: { streetAddress: string; addressCountry: string };
+  legalName?: string;
+  telephone?: string;
+  email?: string;
   url: string;
   logo?: string;
   sameAs?: string[];
 }): Thing {
   return {
-    '@type': 'Organization',
+    '@type': input.address ? ['Organization', 'LocalBusiness'] : 'Organization',
+    ...(input.address ? { address: { '@type': 'PostalAddress', ...input.address } } : {}),
     ...(input.id ? { '@id': input.id } : {}),
     name: input.name,
+    ...(input.legalName ? { legalName: input.legalName } : {}),
+    ...(input.telephone ? { telephone: input.telephone } : {}),
+    ...(input.email ? { email: input.email } : {}),
     url: input.url,
     ...(input.logo ? { logo: input.logo } : {}),
     ...(input.sameAs?.length ? { sameAs: input.sameAs } : {}),

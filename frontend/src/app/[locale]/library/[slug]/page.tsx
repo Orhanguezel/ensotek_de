@@ -16,7 +16,8 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug, locale } = await params;
+  const { slug: encodedSlug, locale } = await params;
+  const slug = decodeURIComponent(encodedSlug);
   const item = await fetchLibraryBySlug(slug, locale ?? "tr");
   if (!item) return {};
   return {
@@ -24,21 +25,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: item.meta_description || item.summary || undefined,
     alternates: {
       canonical: await canonicalFor(locale, `/library/${slug}`),
-      languages: await languagesMap(`/library/${slug}`),
+      languages: await languagesMap(`/library/${slug}`, locale),
     },
   };
 }
 
 const LibraryDetailPage = async ({ params }: Props) => {
-  const { locale, slug } = await params;
+  const { locale, slug: encodedSlug } = await params;
+  const slug = decodeURIComponent(encodedSlug);
   const item = await fetchLibraryBySlug(slug, locale ?? "tr");
   if (!item) notFound();
   const t = await getTranslations({ locale, namespace: "ensotek.library" });
 
   return (
     <Layout header={1} footer={1}>
-      <Banner title={t("detailTitle")} />
-      <LibraryDetail slug={slug} />
+      <Banner title={item.name || t("detailTitle")} />
+      <LibraryDetail slug={slug} initialData={item} />
     </Layout>
   );
 };

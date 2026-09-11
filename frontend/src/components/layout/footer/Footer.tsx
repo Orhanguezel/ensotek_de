@@ -1,5 +1,8 @@
 "use client";
+import { ConsentPreferences } from '../../../../../../packages/shared-ui/public/components/analytics/ConsentGate';
+
 import React from "react";
+import { useLocale } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { useQuery } from "@tanstack/react-query";
@@ -12,6 +15,7 @@ import { customPagesService } from "@/features/custom-pages/customPages.service"
 import FallbackLogo from "public/img/logo/logo.png";
 
 const Footer = () => {
+  const locale = useLocale();
   // Fetch footer sections
   const { data: footerSections } = useQuery({
     queryKey: queryKeys.footerSections.list(),
@@ -28,8 +32,8 @@ const Footer = () => {
 
   // Fetch site settings
   const { data: siteSettings } = useQuery({
-    queryKey: queryKeys.siteSettings.list(),
-    queryFn: siteSettingsService.getAll,
+    queryKey: queryKeys.siteSettings.layout(locale),
+    queryFn: () => siteSettingsService.getLayout(locale),
     staleTime: 10 * 60 * 1000,
   });
 
@@ -260,6 +264,7 @@ const Footer = () => {
                       ))}
                     </div>
                   )}
+                  <div className="text-center"><ConsentPreferences locale={locale} /></div>
                   <div className="copyright__text text-center">
                     <p>
                       Copyright © {new Date().getFullYear()}{" "}

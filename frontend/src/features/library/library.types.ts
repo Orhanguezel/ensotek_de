@@ -4,6 +4,10 @@ export interface LibraryItem {
   category_id?: string;
   sub_category_id?: string;
   
+  meta_title?: string | null;
+  meta_description?: string | null;
+  summary?: string | null;
+  title?: string;
   name: string;
   slug: string;
   description?: string;

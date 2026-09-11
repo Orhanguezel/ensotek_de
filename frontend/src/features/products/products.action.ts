@@ -5,23 +5,28 @@
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/query-client';
 import { productsService } from './products.service';
-import type { ProductDetailParams, ProductListParams, ProductSubResourceParams } from './products.type';
+import type { ProductListResponse, Product, ProductDetailParams, ProductListParams, ProductSubResourceParams } from './products.type';
 
 // ── Product List ─────────────────────────────────────────────
 
-export function useProducts(params?: ProductListParams) {
+export function useProducts(params?: ProductListParams, initialData?: ProductListResponse, options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: queryKeys.products.list(params as Record<string, unknown>),
     queryFn: () => productsService.getAll(params),
+    initialData,
+    enabled: options?.enabled ?? true,
+    staleTime: 5 * 60 * 1000,
   });
 }
 
 // ── Product Detail ───────────────────────────────────────────
 
-export function useProduct(slug: string, params?: ProductDetailParams) {
+export function useProduct(slug: string, params?: ProductDetailParams, initialData?: Product) {
   return useQuery({
     queryKey: queryKeys.products.bySlug(slug, params as Record<string, unknown> | undefined),
     queryFn: () => productsService.getBySlug(slug, params),
+    initialData,
+    staleTime: initialData ? 5 * 60 * 1000 : 0,
     enabled: !!slug,
   });
 }

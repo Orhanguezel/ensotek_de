@@ -1,5 +1,6 @@
 'use client';
 
+import { leadFetch } from '../../../../../packages/shared-ui/public/lib/lead-tracking';
 import { useState } from 'react';
 import { Send, Loader2, CheckCircle2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -64,7 +65,7 @@ export function ContactForm() {
 
     setStatus('loading');
     try {
-      const res = await fetch(`${API_BASE_URL}/contacts`, {
+      const res = await leadFetch(`${API_BASE_URL}/contacts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

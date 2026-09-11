@@ -1,5 +1,6 @@
 "use client";
 
+import type { LibraryItem } from "@/features/library/library.types";
 import React, { useMemo } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
@@ -10,6 +11,7 @@ import { resolveMediaUrl } from "@/lib/media";
 
 interface LibraryDetailProps {
   slug: string;
+  initialData?: LibraryItem;
 }
 
 function resolveHtml(description?: string | null): string {
@@ -33,12 +35,12 @@ function isPdfUrl(input?: string | null): boolean {
   return val.includes("application/pdf") || /\.pdf(\?|#|$)/i.test(val);
 }
 
-const LibraryDetail = ({ slug }: LibraryDetailProps) => {
+const LibraryDetail = ({ slug, initialData }: LibraryDetailProps) => {
   const t = useTranslations("ensotek.library");
   const [imageError, setImageError] = React.useState<boolean>(false);
   const [galleryErrors, setGalleryErrors] = React.useState<Record<string, boolean>>({});
 
-  const { data: item, isLoading, isError } = useLibraryItem(slug);
+  const { data: item, isLoading, isError } = useLibraryItem(slug, initialData);
   const libraryId = item?.id || "";
 
   const { data: files } = useLibraryFiles(libraryId);
@@ -125,7 +127,7 @@ const LibraryDetail = ({ slug }: LibraryDetailProps) => {
               ) : null}
 
               <div className="blog__content-wrapper library__content-wrap">
-                <h1 className="postbox__title mb-20">{item.name}</h1>
+                <h2 className="postbox__title mb-20">{item.name}</h2>
 
                 <div className="interaction-bar mb-30 pb-20 border-bottom d-flex align-items-center justify-content-between">
                   <span className="text-muted">

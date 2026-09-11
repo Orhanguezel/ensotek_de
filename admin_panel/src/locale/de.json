@@ -1259,6 +1259,8 @@
         "consentTerms": "AGB akzeptiert"
       },
       "formData": {
+        "source": "Quelle",
+        "sourceFrontendOfferPage": "Angebotsformular der Website",
         "relatedType": "Anfragetyp",
         "contactRole": "Kontaktrolle",
         "productId": "Produkt-ID (form_data)",
@@ -1363,6 +1365,8 @@
         "locale": "Sprache",
         "createdAt": "Erstellt",
         "emailSentAt": "E-Mail gesendet",
+        "emailVerifiedAt": "E-Mail bestätigt",
+        "failureReason": "Fehlerursache",
         "message": "Nachricht",
         "consentMarketing": "Marketing-Einwilligung",
         "consentTerms": "AGB-Einwilligung",

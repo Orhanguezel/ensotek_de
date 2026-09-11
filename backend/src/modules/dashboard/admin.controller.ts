@@ -26,7 +26,7 @@ import { library } from "@/modules/library/schema";
 import { reviews } from "@/modules/review/schema";
 import { supportTickets } from "@/modules/support/schema";
 import { users } from "@/modules/auth/schema";
-import { offersTable } from '@/modules/offer/schema';
+import { offersTable } from '@ensotek/shared-backend/modules/offer/schema';
 import { storageAssets } from '@/modules/storage/schema';
 import { referencesTable } from '@/modules/references/schema';
 import { catalogRequestsTable } from '@/modules/catalog/schema';

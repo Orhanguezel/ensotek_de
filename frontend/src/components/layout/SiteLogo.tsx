@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import React, { useMemo } from "react";
 import Image from "next/image";
 import { useQuery } from "@tanstack/react-query";
@@ -82,9 +83,10 @@ export default function SiteLogo({
   className,
   priority = true,
 }: SiteLogoProps) {
+  const locale = useLocale();
   const { data: siteSettings } = useQuery({
-    queryKey: queryKeys.siteSettings.list(),
-    queryFn: siteSettingsService.getAll,
+    queryKey: queryKeys.siteSettings.layout(locale),
+    queryFn: () => siteSettingsService.getLayout(locale),
     staleTime: 10 * 60 * 1000,
   });
 

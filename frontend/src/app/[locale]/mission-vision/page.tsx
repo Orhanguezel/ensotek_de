@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...(pageSeo?.no_index ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: await canonicalFor(locale, "/mission-vision"),
-      languages: await languagesMap("/mission-vision"),
+      languages: await languagesMap("/mission-vision", locale),
     },
   };
 }

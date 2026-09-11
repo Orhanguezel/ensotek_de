@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...(pageSeo?.no_index ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: await canonicalFor(locale, "/quality"),
-      languages: await languagesMap("/quality"),
+      languages: await languagesMap("/quality", locale),
     },
   };
 }

@@ -1,3 +1,4 @@
+import RelatedResources from "@/components/seo/RelatedResources";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Layout from "@/components/layout/Layout";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: pageSeo?.description || t("home_description"),
     alternates: {
       canonical: await canonicalFor(locale, "/"),
-      languages: await languagesMap("/"),
+      languages: await languagesMap("/", locale),
     },
     ...(pageSeo?.og_image ? { openGraph: { images: [pageSeo.og_image] } } : {}),
     ...(pageSeo?.no_index ? { robots: { index: false, follow: true } } : {}),
@@ -59,6 +60,7 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
         <FeedbackOne />
         <BlogOne />
         {/* <SupportBotWidget /> */}
+      <RelatedResources locale={locale} />
       </Layout>
     </>
   );

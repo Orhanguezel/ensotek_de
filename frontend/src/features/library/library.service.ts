@@ -7,8 +7,8 @@ export const libraryService = {
     return response.data;
   },
 
-  getBySlug: async (slug: string): Promise<LibraryItem> => {
-    const response = await axios.get<LibraryItem>(`/library/by-slug/${slug}`);
+  getBySlug: async (slug: string, locale?: string): Promise<LibraryItem> => {
+    const response = await axios.get<LibraryItem>(`/library/by-slug/${encodeURIComponent(slug)}`, { headers: locale ? { "Accept-Language": locale } : undefined });
     return response.data;
   },
 

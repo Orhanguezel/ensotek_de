@@ -1,11 +1,15 @@
+import { useLocale } from 'next-intl';
+import type { Faq } from './faqs.type';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/query-client';
 import { faqsService } from './faqs.service';
 
-export function useFaqs(params?: Record<string, unknown>) {
+export function useFaqs(params?: Record<string, unknown>, initialData?: Faq[]) {
+  const locale = useLocale();
   return useQuery({
-    queryKey: queryKeys.faqs.list(params),
-    queryFn: () => faqsService.getAll(params),
+    queryKey: [...queryKeys.faqs.list(params), locale],
+    queryFn: () => faqsService.getAll({ ...params, locale }),
+    initialData,
     staleTime: 10 * 60 * 1000,
   });
 }

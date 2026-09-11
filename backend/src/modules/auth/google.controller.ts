@@ -33,6 +33,9 @@ export function makeGoogleAuthController(app: FastifyInstance) {
   const adminEmails = parseAdminEmailAllowlist();
 
   async function upsertGoogleUser(payload: TokenPayload) {
+    if (payload.email_verified !== true) {
+      throw Object.assign(new Error("google_verified_email_required"), { statusCode: 401 });
+    }
     const email = payload.email;
     if (!email) {
       throw new Error("google_email_required");

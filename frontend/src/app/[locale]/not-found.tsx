@@ -1,12 +1,10 @@
-'use client';
-
 import React from 'react';
 import Layout from '@/components/layout/Layout';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 
-export default function LocaleNotFound() {
-  const t = useTranslations('ensotek.notFoundPage');
+export default async function LocaleNotFound() {
+  const t = await getTranslations('ensotek.notFoundPage');
 
   return (
     <Layout header={1} footer={1}>

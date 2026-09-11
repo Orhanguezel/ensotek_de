@@ -2,6 +2,7 @@
 // FILE: src/seo/alternates.ts
 // =============================================================
 import 'server-only';
+import { routeAlternates, DETAIL_SECTIONS } from './inventory';
 
 import { fetchActiveLocales, getDefaultLocale } from '@/i18n/server';
 
@@ -16,7 +17,12 @@ import {
 } from '@/seo/helpers';
 
 /** hreflang için mutlak URL haritası üretir (DB app_locales) */
-export async function languagesMap(pathname?: string) {
+export async function languagesMap(pathname?: string, locale?: string) {
+  const [section, slug] = (pathname || '').replace(/^\//, '').split('/');
+  if (locale && slug && DETAIL_SECTIONS.includes(section)) {
+    const alternates = await routeAlternates(locale, pathname!);
+    return (alternates?.languages || {}) as Readonly<Record<string, string>>;
+  }
   const baseUrl = await getRuntimeBaseUrl();
 
   const defaultLocaleRaw = await getDefaultLocale();

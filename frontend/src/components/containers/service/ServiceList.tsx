@@ -1,4 +1,5 @@
 "use client";
+import type { Service } from "@/features/services/services.type";
 import React from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
@@ -6,9 +7,10 @@ import { useServices } from "@/features/services/services.action";
 import { useTranslations } from "next-intl";
 import { resolveMediaUrl } from "@/lib/media";
 
-const ServiceList = () => {
-  const { data: items, isLoading } = useServices();
-  const t = useTranslations("common");
+const ServiceList = ({ initialData }: { initialData?: Service[] }) => {
+  const { data: items, isLoading } = useServices(undefined, initialData);
+  const t = useTranslations("ensotek.customPage");
+  const ts = useTranslations("seo");
 
   if (isLoading) {
     return (
@@ -24,7 +26,7 @@ const ServiceList = () => {
     <section className="service__list-area pt-120 pb-90">
       <div className="container">
         <div className="section__title-wrapper mb-60 text-center">
-          <h2 className="section__title-3">Our Services</h2>
+          <h2 className="section__title-3">{ts("services_title")}</h2>
         </div>
         <div className="row">
           {(items || []).map((item: any) => (
@@ -57,7 +59,7 @@ const ServiceList = () => {
                     {item.summary || item.description?.replace(/<[^>]*>/g, '').substring(0, 150)}
                   </p>
                   <Link href={`/service/${item.slug}`} className="read-more-btn" style={{ color: '#0056b3', fontWeight: '600' }} title={item.name}>
-                    Read More <i className="fal fa-arrow-right ml-5"></i>
+                    {t("readMore")} <i className="fal fa-arrow-right ml-5"></i>
                   </Link>
                 </div>
               </div>

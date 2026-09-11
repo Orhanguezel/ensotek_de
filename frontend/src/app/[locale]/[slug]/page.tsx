@@ -1,41 +1,14 @@
-import React from "react";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import Layout from "@/components/layout/Layout";
-import PageSwitch from "@/components/containers/custom-pages/PageSwitch";
-import { fetchCustomPage } from "@/i18n/server";
-import { canonicalFor, languagesMap } from "@/seo/alternates";
+import { notFound, permanentRedirect } from 'next/navigation';
+import { fetchCustomPage } from '@/i18n/server';
+import { getSeoRecords } from '@/seo/inventory';
 
-interface Props {
-  params: Promise<{
-    slug: string;
-    locale: string;
-  }>;
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug, locale } = await params;
-  const item = await fetchCustomPage(slug, locale ?? "tr");
-  if (!item) return {};
-  return {
-    title: item.meta_title || item.title,
-    description: item.meta_description || item.summary || undefined,
-    alternates: {
-      canonical: await canonicalFor(locale, `/${slug}`),
-      languages: await languagesMap(`/${slug}`),
-    },
-  };
-}
-
-const GenericCustomPage = async ({ params }: Props) => {
-  const { slug, locale } = await params;
-  const item = await fetchCustomPage(slug, locale ?? "tr");
+/** Preserve old flat links with one permanent redirect to the actual locale-specific record. */
+export default async function LegacyCustomPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug: encodedSlug } = await params;
+  const item = await fetchCustomPage(decodeURIComponent(encodedSlug), locale);
   if (!item) notFound();
-  return (
-    <Layout header={1} footer={1}>
-      <PageSwitch slug={slug} />
-    </Layout>
-  );
-};
-
-export default GenericCustomPage;
+  const section = ['mission', 'vision', 'missionVision'].includes(item.module_key) ? 'mission-vision' : item.module_key;
+  const translated = (await getSeoRecords(section, locale)).find(row => row.id === item.id);
+  if (!translated) notFound();
+  permanentRedirect(`/${locale}/${section}/${encodeURIComponent(translated.slug)}`);
+}

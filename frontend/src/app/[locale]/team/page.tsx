@@ -1,3 +1,5 @@
+import { getSeoRecords } from "@/seo/inventory";
+import type { CustomPage } from "@/features/custom-pages/customPages.type";
 import React from "react";
 import type { Metadata } from "next";
 import Layout from "@/components/layout/Layout";
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...(pageSeo?.no_index ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: await canonicalFor(locale, "/team"),
-      languages: await languagesMap("/team"),
+      languages: await languagesMap("/team", locale),
     },
   };
 }
@@ -38,7 +40,7 @@ const TeamPage = async ({
   return (
     <Layout header={1} footer={1}>
       <Banner title={t("teamTitle")} />
-      <PageList moduleKey="team" title={t("teamTitle")} basePath="/team" />
+      <PageList initialData={await getSeoRecords("team", locale) as CustomPage[]} moduleKey="team" title={t("teamTitle")} basePath="/team" />
     </Layout>
   );
 };

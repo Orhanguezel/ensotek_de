@@ -1,3 +1,5 @@
+import { getSeoRecords } from "@/seo/inventory";
+import type { Product } from "@/features/products/products.type";
 import React from "react";
 import type { Metadata } from "next";
 import Layout from "@/components/layout/Layout";
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...(pageSeo?.no_index ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: await canonicalFor(locale, "/product"),
-      languages: await languagesMap("/product"),
+      languages: await languagesMap("/product", locale),
     },
   };
 }
@@ -36,7 +38,7 @@ const ProductsPage = async ({
   return (
     <Layout header={1} footer={1}>
       <Banner title={t("listTitle")} />
-      <ProductList itemType="product" basePath="/product" />
+      <ProductList initialData={await getSeoRecords("product", locale) as Product[]} itemType="product" basePath="/product" />
     </Layout>
   );
 };

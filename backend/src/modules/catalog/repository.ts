@@ -141,12 +141,18 @@ export async function createCatalogRequest(
     email: values.email,
     phone: typeof values.phone === "undefined" ? null : values.phone,
     message: typeof values.message === "undefined" ? null : values.message,
+    catalog_url: typeof values.catalog_url === "undefined" ? null : values.catalog_url,
 
     consent_marketing: typeof values.consent_marketing === "undefined" ? (0 as any) : values.consent_marketing,
     consent_terms: typeof values.consent_terms === "undefined" ? (0 as any) : values.consent_terms,
 
     admin_notes: typeof values.admin_notes === "undefined" ? null : values.admin_notes,
     email_sent_at: typeof values.email_sent_at === "undefined" ? null : values.email_sent_at,
+    email_verified_at: typeof values.email_verified_at === "undefined" ? null : values.email_verified_at,
+    verification_token_hash: typeof values.verification_token_hash === "undefined" ? null : values.verification_token_hash,
+    verification_expires_at: typeof values.verification_expires_at === "undefined" ? null : values.verification_expires_at,
+    failure_reason: typeof values.failure_reason === "undefined" ? null : values.failure_reason,
+    last_attempt_at: typeof values.last_attempt_at === "undefined" ? null : values.last_attempt_at,
 
     created_at: new Date() as any,
     updated_at: new Date() as any,
@@ -165,7 +171,24 @@ export async function updateCatalogRequest(id: string, patch: Partial<NewCatalog
     .where(eq(catalogRequestsTable.id, id));
 }
 
+export async function getCatalogRequestByVerificationHash(hash: string): Promise<CatalogRequestRow | null> {
+  const rows = await db
+    .select()
+    .from(catalogRequestsTable)
+    .where(eq(catalogRequestsTable.verification_token_hash, hash))
+    .limit(1);
+  return rows[0] ?? null;
+}
+
 export async function deleteCatalogRequest(id: string): Promise<number> {
   const res = await db.delete(catalogRequestsTable).where(eq(catalogRequestsTable.id, id)).execute();
   return typeof (res as any)?.affectedRows === "number" ? (res as any).affectedRows : 0;
+}
+
+
+/** Claim a verification token atomically; concurrent visits cannot both send mail. */
+export async function consumeCatalogVerificationToken(id: string, expectedHash: string): Promise<boolean> {
+  const result = await db.update(catalogRequestsTable).set({ email_verified_at: new Date(), verification_token_hash: null, verification_expires_at: null, failure_reason: null, updated_at: new Date() }).where(and(eq(catalogRequestsTable.id, id), eq(catalogRequestsTable.verification_token_hash, expectedHash), gte(catalogRequestsTable.verification_expires_at, new Date()))).execute();
+  const header = Array.isArray(result) ? result[0] : result;
+  return Number((header as { affectedRows?: number }).affectedRows) === 1;
 }

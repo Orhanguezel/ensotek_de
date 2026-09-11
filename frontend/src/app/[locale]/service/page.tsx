@@ -1,3 +1,5 @@
+import { getSeoRecords } from "@/seo/inventory";
+import type { Service } from "@/features/services/services.type";
 import React from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...(pageSeo?.no_index ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: await canonicalFor(locale, "/service"),
-      languages: await languagesMap("/service"),
+      languages: await languagesMap("/service", locale),
     },
   };
 }
@@ -38,7 +40,7 @@ const ServicesPage = async ({
     return (
         <Layout header={1} footer={1}>
             <Banner title={t("services_title")} />
-            <ServiceList />
+            <ServiceList initialData={await getSeoRecords("service", locale) as Service[]} />
         </Layout>
     );
 };

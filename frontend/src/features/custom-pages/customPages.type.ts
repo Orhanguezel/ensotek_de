@@ -35,6 +35,7 @@ export interface CustomPage {
 }
 
 export interface CustomPageListParams {
+  locale?: string;
   limit?: number;
   page?: number;
   module_key?: string;

@@ -1,4 +1,10 @@
+import type { Faq } from "@/features/faqs/faqs.type";
+import type { LibraryItem } from "@/features/library/library.types";
+import type { Service } from "@/features/services/services.type";
+import type { Project } from "@ensotek/core/types";
 import 'server-only';
+import type { Product } from '@/features/products/products.type';
+import type { CustomPage } from '@/features/custom-pages/customPages.type';
 
 import { getRuntimeLocaleSettings, API_BASE_URL } from './locale-settings';
 import { FALLBACK_LOCALE } from './locales';
@@ -63,40 +69,37 @@ type ContentMeta = {
   description?: string | null;
 } | null;
 
-async function fetchContent(path: string, locale: string): Promise<ContentMeta> {
-  try {
-    const sep = path.includes('?') ? '&' : '?';
-    const url = `${API_BASE_URL}/${path}${sep}locale=${encodeURIComponent(locale)}`;
-    const res = await fetch(url, { next: { revalidate: 300 } });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.data ?? data ?? null;
-  } catch {
-    return null;
-  }
+async function fetchContent<T = NonNullable<ContentMeta>>(path: string, locale: string): Promise<T | null> {
+  const sep = path.includes('?') ? '&' : '?';
+  const url = `${API_BASE_URL}/${path}${sep}locale=${encodeURIComponent(locale)}`;
+  const res = await fetch(url, { headers: { "Accept-Language": locale, "x-locale": locale }, next: { revalidate: 300 } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Content API failed (${res.status})`);
+  const data = await res.json();
+  return data?.data ?? data ?? null;
 }
 
-export async function fetchCustomPage(slug: string, locale: string): Promise<ContentMeta> {
-  return fetchContent(`custom_pages/by-slug/${encodeURIComponent(slug)}`, locale);
+export async function fetchCustomPage(slug: string, locale: string): Promise<CustomPage | null> {
+  return fetchContent<CustomPage>(`custom_pages/by-slug/${encodeURIComponent(slug)}`, locale);
 }
 
-export async function fetchServiceBySlug(slug: string, locale: string): Promise<ContentMeta> {
-  return fetchContent(`services/by-slug/${encodeURIComponent(slug)}`, locale);
+export async function fetchServiceBySlug(slug: string, locale: string): Promise<Service | null> {
+  return fetchContent<Service>(`services/by-slug/${encodeURIComponent(slug)}`, locale);
 }
 
 export async function fetchProductBySlug(
   slug: string,
   locale: string,
   itemType: 'product' | 'sparepart' = 'product',
-): Promise<ContentMeta> {
-  return fetchContent(
+): Promise<Product | null> {
+  return fetchContent<Product>(
     `products/by-slug/${encodeURIComponent(slug)}?item_type=${encodeURIComponent(itemType)}`,
     locale,
   );
 }
 
-export async function fetchLibraryBySlug(slug: string, locale: string): Promise<ContentMeta> {
-  return fetchContent(`library/by-slug/${encodeURIComponent(slug)}`, locale);
+export async function fetchLibraryBySlug(slug: string, locale: string): Promise<LibraryItem | null> {
+  return fetchContent<LibraryItem>(`library/by-slug/${encodeURIComponent(slug)}`, locale);
 }
 
 // ── Page-level SEO from seo_pages setting ──
@@ -146,4 +149,12 @@ export async function fetchSliders(locale?: string): Promise<Record<string, unkn
   } catch {
     return [];
   }
+}
+
+export async function fetchProjectBySlug(slug: string, locale: string): Promise<Project | null> {
+  return fetchContent<Project>(`projects/by-slug/${encodeURIComponent(slug)}`, locale);
+}
+
+export async function fetchPublicFaqs(locale: string): Promise<Faq[]> {
+  return (await fetchContent<Faq[]>("faqs?is_active=1&limit=200", locale)) || [];
 }

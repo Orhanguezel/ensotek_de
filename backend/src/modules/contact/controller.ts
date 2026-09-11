@@ -6,7 +6,7 @@ import { ContactCreateSchema } from "./validation";
 import { repoCreateContact } from "./repository";
 import type { ContactView } from "./schema";
 import { sendMail } from "@/modules/mail/service";
-import { getSmtpSettings } from "@/modules/siteSettings/service";
+import { getAdminNotificationEmails } from "@ensotek/shared-backend/modules/_shared";
 import { renderEmailTemplateByKey } from "@/modules/email-templates/service";
 import { telegramNotify } from "@/modules/telegram/telegram.notifier";
 
@@ -28,11 +28,8 @@ function escapeHtml(str: string): string {
  */
 async function sendContactEmails(contact: ContactView, locale: string | null) {
   // Admin maili nereye gidecek?
-  const smtpCfg = await getSmtpSettings();
-  const adminTo =
-    smtpCfg.fromEmail ||
-    smtpCfg.username ||
-    contact.email; // son çare: kullanıcıya da gitsin
+  const adminRecipients = await getAdminNotificationEmails(locale);
+  if (!adminRecipients.length) throw new Error('contact_admin_recipients_not_configured');
 
   // ---------------------------
   // 1) Admin Notification
@@ -62,11 +59,11 @@ async function sendContactEmails(contact: ContactView, locale: string | null) {
       );
     }
 
-    await sendMail({
-      to: adminTo,
+    await Promise.all(adminRecipients.map(to => sendMail({
+      to,
       subject: adminRendered.subject,
       html: adminRendered.html,
-    });
+    })));
   } else {
     throw new Error("email_template_not_found:contact_admin_notification");
   }

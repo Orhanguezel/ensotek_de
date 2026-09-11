@@ -272,7 +272,7 @@ const ServiceDetail = ({ item }: ServiceDetailProps) => {
                     <div className="blog__content-item" style={{ border: 'none', margin: 0, padding: 0 }}>
                         <div className="technical__content mb-25">
                             <div className="technical__title">
-                                <h1 className="postbox__title" style={{ fontSize: '42px', fontWeight: '700', lineHeight: '1.2' }}>{item.name}</h1>
+                                <h2 className="postbox__title" style={{ fontSize: '42px', fontWeight: '700', lineHeight: '1.2' }}>{item.name}</h2>
                             </div>
                         </div>
 

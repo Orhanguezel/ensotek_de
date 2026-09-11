@@ -9,16 +9,17 @@ import { useTranslations } from "next-intl";
 interface CatalogModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onCloseAutoFocus?: (event: Event) => void;
 }
 
-export const CatalogModal: React.FC<CatalogModalProps> = ({ open, onOpenChange }) => {
+export const CatalogModal: React.FC<CatalogModalProps> = ({ open, onOpenChange, onCloseAutoFocus }) => {
   const t = useTranslations();
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="ens-modal-overlay" />
-        <Dialog.Content className="ens-modal-content">
+        <Dialog.Content className="ens-modal-content" onCloseAutoFocus={onCloseAutoFocus}>
           <div className="ens-modal-header">
             <Dialog.Title className="ens-modal-title">
               {t("ensotek.widgets.catalog_request")}

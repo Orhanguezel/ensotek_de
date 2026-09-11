@@ -26,18 +26,19 @@ function getYoutubeId(url: string): string | null {
 
 type ProductDetailProps = {
   slug: string;
+  initialData?: Product;
   itemType: ProductItemType;
   basePath: "/product" | "/sparepart";
 };
 
-const ProductDetail = ({ slug, itemType, basePath }: ProductDetailProps) => {
+const ProductDetail = ({ slug, itemType, basePath, initialData }: ProductDetailProps) => {
   const t = useTranslations("ensotek.products");
   const locale = useLocale();
 
   const { data: item, isLoading, isError } = useProduct(slug, {
     locale,
     item_type: itemType,
-  });
+  }, initialData);
 
   const { data: relatedData } = useProducts({
     item_type: itemType,
@@ -156,6 +157,7 @@ const ProductDetail = ({ slug, itemType, basePath }: ProductDetailProps) => {
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 900px"
                         style={{ borderRadius: "20px", objectFit: "cover", width: "100%", height: "auto" }}
                         priority
+                        fetchPriority="high"
                       />
                     </div>
                     {allImages.length > 1 && (
@@ -317,7 +319,7 @@ const ProductDetail = ({ slug, itemType, basePath }: ProductDetailProps) => {
 
                 <div className="technical__content mb-25">
                   <div className="technical__title">
-                    <h1 className="postbox__title">{item.title}</h1>
+                    <h2 className="postbox__title">{item.title}</h2>
                   </div>
                 </div>
 

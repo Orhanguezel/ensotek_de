@@ -7,7 +7,7 @@
 //   - Firma bilgisi + logo: site_settings.company_brand
 // =============================================================
 
-import type { OfferRow } from './schema';
+import type { OfferRow } from '@ensotek/shared-backend/modules/offer/schema';
 import { getAppLocales, getDefaultLocale } from '@/modules/siteSettings/service';
 import { db } from '@/db/client';
 import { siteSettings } from '@/modules/siteSettings/schema';
@@ -164,7 +164,7 @@ async function ensureAppLocales(): Promise<string[]> {
   if (cachedAppLocales && cachedAppLocales.length) return cachedAppLocales;
 
   try {
-    const list = await getAppLocales(); // expected: string[] (already normalized ideally)
+    const list = await getAppLocales();
     if (Array.isArray(list) && list.length) {
       const uniq: string[] = [];
       for (const x of list) {
@@ -180,7 +180,6 @@ async function ensureAppLocales(): Promise<string[]> {
     console.error('offer_pdf:getAppLocales_failed', err);
   }
 
-  // fallback
   cachedAppLocales = ['de', 'en', 'tr'];
   return cachedAppLocales;
 }
@@ -189,7 +188,7 @@ async function ensureDefaultLocale(): Promise<string | null> {
   if (cachedDefaultLocale) return cachedDefaultLocale;
 
   try {
-    const v = await getDefaultLocale(); // expected: string like "de"
+    const v = await getDefaultLocale();
     const n = normalizeLocaleShort(v);
     if (n) {
       cachedDefaultLocale = n;
@@ -202,13 +201,6 @@ async function ensureDefaultLocale(): Promise<string | null> {
   return null;
 }
 
-/**
- * Runtime locale:
- *   - Önce offer.locale (örn: "de", "en", "tr-TR" vs.)
- *   - app_locales içinde exact/prefix match
- *   - Bulunamazsa DB default_locale
- *   - O da yoksa app_locales[0]
- */
 async function resolveRuntimeLocale(rawLocale?: string | null): Promise<string> {
   const appLocales = await ensureAppLocales();
   const dbDefault = await ensureDefaultLocale();
@@ -221,20 +213,14 @@ async function resolveRuntimeLocale(rawLocale?: string | null): Promise<string> 
 
   if (!lcShort) return fallback;
 
-  // exact match (short)
   if (appLocales.includes(lcShort)) return lcShort;
 
-  // prefix match: "tr-tr" startsWith "tr"
   const prefix = appLocales.find((l) => lcFull.startsWith(`${l.toLowerCase()}`));
   if (prefix) return prefix;
 
   return fallback;
 }
 
-/**
- * Label set için desteklediğimiz diller: "tr" | "en" | "de"
- * Runtime locale başka ise label tarafında en yakınını seç.
- */
 function toLabelLocale(runtimeLocale: string): LabelLocale {
   const lc = String(runtimeLocale || '').toLowerCase();
   if (lc.startsWith('tr')) return 'tr';
@@ -346,6 +332,15 @@ const LABELS: Record<
     subject: string;
     noMessage: string;
 
+    technicalDetails: string;
+    towerProcess: string;
+    towerCity: string;
+    waterFlow: string;
+    inletTemp: string;
+    outletTemp: string;
+    wetBulbTemp: string;
+    capacity: string;
+
     pricing: string;
     net: string;
     vat: string;
@@ -356,6 +351,11 @@ const LABELS: Record<
     notes: string;
     notesLegal: (validUntilStr: string) => string;
     internalNotes: string;
+    documentLabel: string;
+    documentStatus: string;
+    issuerApproval: string;
+    customerApproval: string;
+    nameSignature: string;
 
     footerLeft: (siteName: string) => string;
     footerRight: string;
@@ -379,6 +379,14 @@ const LABELS: Record<
     summary: 'Teklif Özeti',
     subject: 'Konu',
     noMessage: 'Müşteri mesajı bulunmamaktadır.',
+    technicalDetails: 'Teknik Detaylar',
+    towerProcess: 'Proses',
+    towerCity: 'Şehir/Konum',
+    waterFlow: 'Su Debisi',
+    inletTemp: 'Giriş Sıcaklığı',
+    outletTemp: 'Çıkış Sıcaklığı',
+    wetBulbTemp: 'Yaş Termometre',
+    capacity: 'Kapasite',
     pricing: 'Fiyatlandırma',
     net: 'Net Tutar',
     vat: 'KDV',
@@ -391,6 +399,11 @@ const LABELS: Record<
         validUntilStr ? `${validUntilStr} tarihine kadar geçerli olup ` : ''
       }Ensotek tarafından yazılı olarak onaylandığında geçerli olacaktır.`,
     internalNotes: 'İdari not (dahili kullanım)',
+    documentLabel: 'Resmi Teklif Dosyası',
+    documentStatus: 'Ön Teklif',
+    issuerApproval: 'Ensotek Yetkilisi',
+    customerApproval: 'Müşteri Onayı',
+    nameSignature: 'Ad Soyad / Kaşe / İmza',
     footerLeft: (siteName) => `${siteName} – Otomatik Teklif Sistemi`,
     footerRight: 'Bu PDF sistem tarafından oluşturulmuştur, imza gerektirmez.',
   },
@@ -413,6 +426,14 @@ const LABELS: Record<
     summary: 'Offer Summary',
     subject: 'Subject',
     noMessage: 'No customer message has been provided.',
+    technicalDetails: 'Technical Details',
+    towerProcess: 'Process',
+    towerCity: 'City/Location',
+    waterFlow: 'Water Flow',
+    inletTemp: 'Inlet Temp.',
+    outletTemp: 'Outlet Temp.',
+    wetBulbTemp: 'Wet Bulb',
+    capacity: 'Capacity',
     pricing: 'Pricing',
     net: 'Net Amount',
     vat: 'VAT',
@@ -426,6 +447,11 @@ const LABELS: Record<
         validUntilStr ? ` and are valid until ${validUntilStr}.` : '.'
       }`,
     internalNotes: 'Internal note',
+    documentLabel: 'Official Offer Document',
+    documentStatus: 'Preliminary Offer',
+    issuerApproval: 'Ensotek Representative',
+    customerApproval: 'Customer Approval',
+    nameSignature: 'Name / Stamp / Signature',
     footerLeft: (siteName) => `${siteName} – Automated Offer System`,
     footerRight: 'This PDF is generated by the system and does not require a signature.',
   },
@@ -448,6 +474,14 @@ const LABELS: Record<
     summary: 'Angebotsübersicht',
     subject: 'Betreff',
     noMessage: 'Es wurde keine Kundenmitteilung angegeben.',
+    technicalDetails: 'Technische Details',
+    towerProcess: 'Prozess',
+    towerCity: 'Stadt/Standort',
+    waterFlow: 'Wassermenge',
+    inletTemp: 'Eintr. Temp.',
+    outletTemp: 'Austr. Temp.',
+    wetBulbTemp: 'Feuchtkugel',
+    capacity: 'Kapazität',
     pricing: 'Preisübersicht',
     net: 'Nettobetrag',
     vat: 'MwSt.',
@@ -461,6 +495,11 @@ const LABELS: Record<
         validUntilStr ? ` und sind bis zum ${validUntilStr} gültig.` : '.'
       }`,
     internalNotes: 'Interne Notiz',
+    documentLabel: 'Offizielles Angebotsdokument',
+    documentStatus: 'Vorläufiges Angebot',
+    issuerApproval: 'Ensotek Vertretung',
+    customerApproval: 'Kundenfreigabe',
+    nameSignature: 'Name / Stempel / Unterschrift',
     footerLeft: (siteName) => `${siteName} – Automatisiertes Angebotssystem`,
     footerRight: 'Dieses PDF wurde automatisch erstellt und benötigt keine Unterschrift.',
   },
@@ -542,16 +581,33 @@ export async function renderOfferPdfHtml(ctx: PdfTemplateContext): Promise<strin
   const vatLabel =
     vatRate != null && Number.isFinite(vatRate) ? `${t.vat} (${vatRate.toFixed(0)}%)` : `${t.vat}`;
 
-  const logoUrl = companyBrand.logoUrl;
-  const logoWidth = companyBrand.logoWidth || 160;
-  const logoHeight = companyBrand.logoHeight || 60;
+  // PUBLIC_URL is the internal backend origin in production. PDF assets belong
+  // to the public website, so keep a dedicated, externally reachable base.
+  const publicBaseUrl = (
+    process.env.OFFER_PDF_PUBLIC_URL || 'https://www.ensotek.de'
+  ).replace(/\/+$/, '');
+  const configuredLogoUrl = companyBrand.logoUrl || `${publicBaseUrl}/logo-transparent.png`;
+  const logoUrl = configuredLogoUrl.startsWith('/')
+    ? `${publicBaseUrl}${configuredLogoUrl}`
+    : configuredLogoUrl;
+  const logoWidth = companyBrand.logoWidth || 176;
+  const logoHeight = companyBrand.logoHeight || 68;
 
   const countryDisplay = (ctx as any).country_code
     ? String((ctx as any).country_code).toUpperCase()
     : '';
   const formLangDisplay = runtimeLocale || '';
 
-  // Aşağısı: senin HTML template’in (dokunmadım; sadece runtimeLocale/labelLocale değişkenleri fix)
+  const hasTechnicalData = formData && (
+    (formData as any).tower_process || 
+    (formData as any).tower_city || 
+    (formData as any).water_flow_m3h ||
+    (formData as any).inlet_temperature_c ||
+    (formData as any).outlet_temperature_c ||
+    (formData as any).wet_bulb_temperature_c ||
+    (formData as any).capacity_kcal_kw
+  );
+
   return `<!DOCTYPE html>
 <html lang="${safeText(runtimeLocale)}">
 <head>
@@ -559,33 +615,51 @@ export async function renderOfferPdfHtml(ctx: PdfTemplateContext): Promise<strin
   <title>${safeText(siteName)} – ${safeText(t.title)} ${safeText(offerNo)}</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 12px; color: #222; }
-    body { padding: 24mm 18mm 20mm 18mm; background: #fff; }
-    .page { width: 100%; }
-    .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; border-bottom: 2px solid #0b5ed7; padding-bottom: 8px; }
-    .header-left { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-    .header-logo { max-height: 40px; max-width: 180px; display: block; }
-    .header-left-title { font-size: 18px; font-weight: 700; color: #0b5ed7; }
-    .header-left-sub { font-size: 12px; font-weight: 400; color: #444; }
-    .header-right { text-align: right; font-size: 11px; line-height: 1.4; }
-    .section-title { font-size: 13px; font-weight: 600; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: 0.06em; color: #555; }
-    .details-grid { display: grid; grid-template-columns: 1.2fr 1.2fr; gap: 8px 32px; font-size: 11px; }
-    .details-grid div { line-height: 1.4; }
-    .label { font-weight: 600; color: #555; display: inline-block; min-width: 110px; }
-    .muted { color: #777; }
-    .box { border: 1px solid #e0e0e0; border-radius: 4px; padding: 10px 12px; margin-top: 4px; background: #fafafa; }
-    .amounts { margin-top: 12px; width: 280px; margin-left: auto; font-size: 11px; }
+    html, body { margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 11px; color: #172638; background: #fff; }
+    body { padding: 0; }
+    .page { width: 100%; position: relative; }
+    .top-rule { height: 7px; margin-bottom: 18px; border-radius: 1px; background: linear-gradient(90deg, #07365d 0%, #07365d 64%, #00a8c5 64%, #00a8c5 100%); }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #cfdae3; }
+    .header-left { display: flex; align-items: center; min-height: 58px; }
+    .header-logo { width: auto; max-height: 58px; max-width: 188px; object-fit: contain; display: block; }
+    .header-left-title { font-size: 20px; font-weight: 800; color: #07365d; }
+    .header-left-sub { display: none; }
+    .document-heading { text-align: right; }
+    .document-kicker { color: #00a0bd; font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .18em; }
+    .document-title { margin-top: 3px; color: #07365d; font-size: 25px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+    .document-status { display: inline-block; margin-top: 7px; padding: 4px 9px; border-radius: 999px; color: #07526e; background: #e8f7fa; font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; }
+    .meta-panel { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 17px; overflow: hidden; border: 1px solid #cfdae3; border-radius: 7px; background: #f7fafc; }
+    .meta-item { min-height: 48px; padding: 9px 12px; border-right: 1px solid #dce4ea; }
+    .meta-item:last-child { border-right: 0; }
+    .meta-label { display: block; margin-bottom: 4px; color: #667789; font-size: 7.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    .meta-value { color: #07365d; font-size: 11px; font-weight: 750; }
+    .section-title { display: flex; align-items: center; gap: 7px; margin: 16px 0 7px; color: #07365d; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .11em; }
+    .section-title::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: #00a8c5; }
+    .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; padding: 12px 14px; border: 1px solid #d9e2e9; border-radius: 7px; background: #fff; font-size: 10.5px; }
+    .details-grid > div > div { display: flex; min-height: 23px; padding: 4px 0; border-bottom: 1px solid #edf1f4; line-height: 1.35; }
+    .details-grid > div > div:last-child { border-bottom: 0; }
+    .label { flex: 0 0 105px; color: #5f7182; font-weight: 700; }
+    .muted { color: #6f7e8b; }
+    .box { border: 1px solid #d9e2e9; border-radius: 7px; padding: 12px 14px; margin-top: 4px; background: #fbfcfd; }
+    .amounts { margin-top: 4px; width: 330px; margin-left: auto; overflow: hidden; border: 1px solid #ccd8e1; border-radius: 7px; padding: 7px 13px; background: #f7fafc; font-size: 10.5px; }
     .amounts table { width: 100%; border-collapse: collapse; }
-    .amounts td { padding: 4px 0; vertical-align: top; }
+    .amounts td { padding: 6px 0; vertical-align: top; }
     .amounts td.label { text-align: left; }
-    .amounts td.value { text-align: right; font-weight: 600; white-space: nowrap; }
-    .amounts tr.total-row td { border-top: 1px solid #ccc; padding-top: 6px; font-size: 12px; }
-    .text-block { font-size: 11px; line-height: 1.5; margin-top: 8px; white-space: pre-wrap; }
-    .footer { margin-top: 24px; font-size: 9px; color: #888; border-top: 1px solid #e0e0e0; padding-top: 6px; display: flex; justify-content: space-between; }
+    .amounts td.value { text-align: right; color: #07365d; font-weight: 750; white-space: nowrap; }
+    .amounts tr.total-row td { border-top: 1px solid #9db2c2; padding-top: 9px; color: #07365d; font-size: 13px; font-weight: 800; }
+    .pricing-empty { width: 100%; margin-top: 4px; padding: 12px 14px; border: 1px solid #b9e0e7; border-radius: 7px; color: #135b6a; background: #eef9fb; font-size: 10px; }
+    .text-block { font-size: 10.5px; line-height: 1.55; margin-top: 8px; white-space: pre-wrap; }
+    .approval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; page-break-inside: avoid; }
+    .approval-box { min-height: 75px; padding: 11px 13px; border: 1px solid #ccd8e1; border-radius: 7px; background: #fff; }
+    .approval-title { color: #07365d; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .signature-line { margin-top: 31px; padding-top: 5px; border-top: 1px solid #9aabb8; color: #7a8996; font-size: 8px; }
+    .footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid #cfdae3; display: flex; justify-content: space-between; color: #758594; font-size: 8px; }
+    .footer strong { color: #07365d; }
   </style>
 </head>
 <body>
   <div class="page">
+    <div class="top-rule"></div>
     <div class="header">
       <div class="header-left">
         ${
@@ -597,30 +671,33 @@ export async function renderOfferPdfHtml(ctx: PdfTemplateContext): Promise<strin
               )}" />`
             : ''
         }
-        <div>
-          <div class="header-left-title">${safeText(siteName)}</div>
-          <div class="header-left-sub">${safeText(t.title)}</div>
-        </div>
-      </div>
-      <div class="header-right">
-        <div><span class="label">${safeText(t.quoteNo)}:</span> ${safeText(offerNo)}</div>
-        <div><span class="label">${safeText(t.date)}:</span> ${safeText(createdAtStr)}</div>
         ${
-          validUntilStr
-            ? `<div><span class="label">${safeText(t.validity)}:</span> ${safeText(
-                validUntilStr,
-              )}</div>`
-            : ''
+          logoUrl
+            ? ''
+            : `<div><div class="header-left-title">${safeText(
+                siteName,
+              )}</div><div class="header-left-sub">${safeText(t.title)}</div></div>`
         }
       </div>
+      <div class="document-heading">
+        <div class="document-kicker">${safeText(t.documentLabel)}</div>
+        <div class="document-title">${safeText(t.title)}</div>
+        <div class="document-status">${safeText(t.documentStatus)}</div>
+      </div>
+    </div>
+
+    <div class="meta-panel">
+      <div class="meta-item"><span class="meta-label">${safeText(t.quoteNo)}</span><span class="meta-value">${safeText(offerNo)}</span></div>
+      <div class="meta-item"><span class="meta-label">${safeText(t.date)}</span><span class="meta-value">${safeText(createdAtStr)}</span></div>
+      <div class="meta-item"><span class="meta-label">${safeText(t.validity)}</span><span class="meta-value">${safeText(validUntilStr || '—')}</span></div>
     </div>
 
     <div class="section-title">${safeText(t.customerInfo)}</div>
     <div class="details-grid">
       <div>
         <div><span class="label">${safeText(t.name)}:</span> ${safeText(
-    (ctx as any).customer_name,
-  )}</div>
+          (ctx as any).customer_name,
+        )}</div>
         ${
           (ctx as any).company_name
             ? `<div><span class="label">${safeText(t.company)}:</span> ${safeText(
@@ -643,13 +720,6 @@ export async function renderOfferPdfHtml(ctx: PdfTemplateContext): Promise<strin
               )}</div>`
             : ''
         }
-        ${
-          formLangDisplay
-            ? `<div><span class="label">${safeText(t.formLanguage)}:</span> ${safeText(
-                formLangDisplay,
-              )}</div>`
-            : ''
-        }
       </div>
 
       <div>
@@ -667,8 +737,28 @@ export async function renderOfferPdfHtml(ctx: PdfTemplateContext): Promise<strin
               )}</div>`
             : ''
         }
+        ${
+          formLangDisplay
+            ? `<div><span class="label">${safeText(t.formLanguage)}:</span> ${safeText(
+                formLangDisplay,
+              )}</div>`
+            : ''
+        }
       </div>
     </div>
+
+    ${hasTechnicalData ? `
+    <div class="section-title">${safeText(t.technicalDetails)}</div>
+    <div class="details-grid">
+      ${(formData as any).tower_process ? `<div><span class="label">${safeText(t.towerProcess)}:</span> ${safeText((formData as any).tower_process)}</div>` : ''}
+      ${(formData as any).tower_city ? `<div><span class="label">${safeText(t.towerCity)}:</span> ${safeText((formData as any).tower_city)}</div>` : ''}
+      ${(formData as any).water_flow_m3h ? `<div><span class="label">${safeText(t.waterFlow)}:</span> ${safeText((formData as any).water_flow_m3h)} m³/h</div>` : ''}
+      ${(formData as any).inlet_temperature_c ? `<div><span class="label">${safeText(t.inletTemp)}:</span> ${safeText((formData as any).inlet_temperature_c)} °C</div>` : ''}
+      ${(formData as any).outlet_temperature_c ? `<div><span class="label">${safeText(t.outletTemp)}:</span> ${safeText((formData as any).outlet_temperature_c)} °C</div>` : ''}
+      ${(formData as any).wet_bulb_temperature_c ? `<div><span class="label">${safeText(t.wetBulbTemp)}:</span> ${safeText((formData as any).wet_bulb_temperature_c)} °C</div>` : ''}
+      ${(formData as any).capacity_kcal_kw ? `<div><span class="label">${safeText(t.capacity)}:</span> ${safeText((formData as any).capacity_kcal_kw)}</div>` : ''}
+    </div>
+    ` : ''}
 
     <div class="section-title">${safeText(t.summary)}</div>
     <div class="box">
@@ -687,9 +777,10 @@ export async function renderOfferPdfHtml(ctx: PdfTemplateContext): Promise<strin
     </div>
 
     <div class="section-title">${safeText(t.pricing)}</div>
-    <div class="amounts">
-      <table>
-        <tbody>
+    ${
+      netStr || vatStr || shippingStr || grossStr
+        ? `<div class="amounts">
+          <table><tbody>
           ${
             netStr
               ? `<tr><td class="label">${safeText(t.net)}:</td><td class="value">${safeText(
@@ -718,24 +809,38 @@ export async function renderOfferPdfHtml(ctx: PdfTemplateContext): Promise<strin
                 )}:</td><td class="value">${safeText(grossStr)}</td></tr>`
               : ''
           }
-          ${
-            !netStr && !vatStr && !shippingStr && !grossStr
-              ? `<tr><td colspan="2" class="muted">${safeText(t.pricingEmpty)}</td></tr>`
-              : ''
-          }
-        </tbody>
-      </table>
-    </div>
+          </tbody></table>
+        </div>`
+        : `<div class="pricing-empty">${safeText(t.pricingEmpty)}</div>`
+    }
 
     <div class="section-title">${safeText(t.notes)}</div>
     <div class="box">
       <div class="muted" style="font-size: 10px; line-height: 1.4;">
         ${safeText(t.notesLegal(validUntilStr))}
       </div>
+      ${
+        (ctx as any).admin_notes
+          ? `<div class="text-block" style="margin-top: 8px; border-top: 1px dashed #d0d0d0; padding-top: 6px; font-size: 10px;">
+              ${safeText((ctx as any).admin_notes)}
+            </div>`
+          : ''
+      }
+    </div>
+
+    <div class="approval-grid">
+      <div class="approval-box">
+        <div class="approval-title">${safeText(t.issuerApproval)}</div>
+        <div class="signature-line">${safeText(t.nameSignature)}</div>
+      </div>
+      <div class="approval-box">
+        <div class="approval-title">${safeText(t.customerApproval)}</div>
+        <div class="signature-line">${safeText(t.nameSignature)}</div>
+      </div>
     </div>
 
     <div class="footer">
-      <div>${safeText(t.footerLeft(siteName))}</div>
+      <div><strong>${safeText(siteName)}</strong> · ${safeText(companyBrand.website || 'www.ensotek.de')}</div>
       <div>${safeText(t.footerRight)}</div>
     </div>
   </div>

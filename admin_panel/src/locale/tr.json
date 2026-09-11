@@ -1259,6 +1259,8 @@
         "consentTerms": "Şartlar kabul edildi"
       },
       "formData": {
+        "source": "Kaynak",
+        "sourceFrontendOfferPage": "Web Sitesi Teklif Formu",
         "relatedType": "Talep Türü",
         "contactRole": "Yetkili Görevi",
         "productId": "Ürün ID (form_data)",
@@ -1363,6 +1365,8 @@
         "locale": "Dil",
         "createdAt": "Oluşturulma",
         "emailSentAt": "E-posta Gönderildi",
+        "emailVerifiedAt": "E-posta Doğrulandı",
+        "failureReason": "Hata Nedeni",
         "message": "Mesaj",
         "consentMarketing": "Pazarlama onayı",
         "consentTerms": "Şartlar onayı",

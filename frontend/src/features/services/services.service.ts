@@ -9,14 +9,14 @@ export const servicesService = {
     api.get<Service[]>(BASE, { params }).then((r) => r.data),
   getById: (id: string) =>
     api.get<Service>(`${BASE}/${id}`).then((r) => r.data),
-  getBySlug: async (slug: string) => {
+  getBySlug: async (slug: string, locale?: string) => {
     try {
-      const res = await api.get<Service>(`${BASE}/by-slug/${slug}`);
+      const res = await api.get<Service>(`${BASE}/by-slug/${encodeURIComponent(slug)}`, { headers: locale ? { "Accept-Language": locale } : undefined });
       return res.data;
     } catch (err) {
       const alt = slug.includes('_') ? slug.replace(/_/g, '-') : slug;
       if (alt !== slug && axios.isAxiosError(err) && err.response?.status === 404) {
-        const resAlt = await api.get<Service>(`${BASE}/by-slug/${alt}`);
+        const resAlt = await api.get<Service>(`${BASE}/by-slug/${encodeURIComponent(alt)}`, { headers: locale ? { "Accept-Language": locale } : undefined });
         return resAlt.data;
       }
       throw err;

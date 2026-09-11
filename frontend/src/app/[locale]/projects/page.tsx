@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: 'Erfolgreiche Installationen und Lösungen für unsere Kunden.',
     alternates: {
       canonical: await canonicalFor(locale, '/projects'),
-      languages: await languagesMap('/projects'),
+      languages: await languagesMap('/projects', locale),
     },
   };
 }

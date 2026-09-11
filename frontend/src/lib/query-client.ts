@@ -52,6 +52,7 @@ export const queryKeys = {
   siteSettings: {
     all: ['siteSettings'] as const,
     list: () => [...queryKeys.siteSettings.all, 'list'] as const,
+    layout: (locale: string) => [...queryKeys.siteSettings.all, 'layout', locale] as const,
     byKey: (key: string) => [...queryKeys.siteSettings.all, key] as const,
     locales: () => [...queryKeys.siteSettings.all, 'locales'] as const,
     defaultLocale: () => [...queryKeys.siteSettings.all, 'defaultLocale'] as const,

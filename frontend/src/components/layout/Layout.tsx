@@ -1,4 +1,3 @@
-"use client";
 import React, { Fragment } from "react";
 // Head removed
 

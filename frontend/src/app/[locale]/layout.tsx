@@ -1,5 +1,8 @@
+import { LeadEvents } from '../../../../../packages/shared-ui/public/components/analytics/LeadEvents';
+import { ConsentGate } from '../../../../../packages/shared-ui/public/components/analytics/ConsentGate';
 import React from "react";
 import type { Metadata, Viewport } from "next";
+import { GoogleTagManager } from '@next/third-parties/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -17,7 +20,7 @@ import StackableWidgetsLoader from '@/components/StackableWidgetsLoader';
 
 // Global Styles
 import "bootstrap/dist/css/bootstrap.min.css";
-import "@/styles/index-four.scss";
+import "@/styles/bootstrap-theme.scss";
 import "@/styles/main.scss";
 
 /* ------------------------------------------------------------------ */
@@ -144,12 +147,17 @@ export default async function LocaleLayout({
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
     'https://ensotek.de';
 
-  const [seoRow, socialsRow, logoRow, contactRow] = await Promise.all([
+  const [seoRow, socialsRow, logoRow, contactRow, gtmRow, ga4Row] = await Promise.all([
     fetchSetting('seo', locale, { revalidate: 300 }),
     fetchSetting('socials', locale, { revalidate: 3600 }),
     fetchSetting('site_logo', locale, { revalidate: 3600 }),
     fetchSetting('contact_info', locale, { revalidate: 3600 }),
+    fetchSetting('gtm_container_id', locale, { revalidate: 300 }),
+    fetchSetting('ga4_measurement_id', locale, { revalidate: 300 }),
   ]);
+
+  // GA4 is configured inside GTM; a second GoogleAnalytics/gtag would double-count.
+  const gtmId = typeof gtmRow?.value === 'string' ? gtmRow.value.trim() : '';
 
   const seo = seoRow?.value as Record<string, any> | null;
   const socials = socialsRow?.value as Record<string, unknown> | null;
@@ -169,6 +177,10 @@ export default async function LocaleLayout({
     org({
       id: `${siteUrl}/#org`,
       name: siteName,
+      legalName: contactInfo?.company_name,
+      address: contactInfo?.address ? { streetAddress: contactInfo.address, addressCountry: "TR" } : undefined,
+      telephone: contactInfo?.phone,
+      email: contactInfo?.email,
       url: siteUrl,
       logo: typeof logoUrl === 'string' ? logoUrl : undefined,
       sameAs: sameAs.length ? sameAs : undefined,
@@ -201,6 +213,7 @@ export default async function LocaleLayout({
            </AppProviders>
         </NextIntlClientProvider>
       </body>
+      {/^GTM-[A-Z0-9]+$/.test(gtmId) && <ConsentGate locale={locale}><LeadEvents measurementId={typeof ga4Row?.value === "string" ? ga4Row.value : ""} locale={locale} /><GoogleTagManager gtmId={gtmId} /></ConsentGate>}
     </html>
   );
 }

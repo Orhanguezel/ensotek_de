@@ -59,6 +59,7 @@ const nextConfig = {
 
   async redirects() {
     return [
+      { source: "/contact", destination: "/de/contact", permanent: true },
       {
         source: '/:locale/services/:path*',
         destination: '/:locale/service/:path*',
@@ -81,6 +82,7 @@ const nextConfig = {
 
   // Performance optimizations
   experimental: {
+    cpus: 2, // Bound prerender concurrency against the live content API.
     optimizePackageImports: [
       'lucide-react',
       '@radix-ui/react-dialog',

@@ -114,9 +114,9 @@ export function LoginClient({ translations: t }: Props) {
                     <label htmlFor="login-password" className="form-label m-0">
                       {t.password}
                     </label>
-                    <Link href={ROUTES.AUTH.FORGOT_PASSWORD} className="small text-primary">
+                    <a href="/api/auth/password-reset" className="small text-primary">
                       {t.forgot_password}
-                    </Link>
+                    </a>
                   </div>
                   <input
                     id="login-password"

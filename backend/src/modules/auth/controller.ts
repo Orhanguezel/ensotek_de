@@ -1,3 +1,4 @@
+import {createResetToken, resetSubject, verifyResetToken, resetLink, resetResponse} from './password-reset';
 // =============================================================
 // FILE: src/modules/auth/controller.ts
 // =============================================================
@@ -22,6 +23,7 @@ import { env } from "@/core/env";
 import { profiles } from "@/modules/profiles/schema";
 import {
   sendWelcomeMail,
+  sendMailRaw,
   sendPasswordChangedMail,
 } from "@/modules/mail/service";
 import {
@@ -319,8 +321,8 @@ export function makeAuthController(app: FastifyInstance) {
         email_verified: 0,
       });
 
-      // rol: allowlist'te ise admin, değilse user
-      const isAdmin = adminEmails.has(email.toLowerCase());
+      // Public password signup does not prove ownership of an allowlisted email.
+      const isAdmin = false;
       await db.insert(userRoles).values({
         id: randomUUID(),
         user_id: id,
@@ -338,7 +340,7 @@ export function makeAuthController(app: FastifyInstance) {
         to: email,
         user_name: userNameForMail,
         user_email: email,
-        site_name: "Dijital Market",
+        site_name: "Ensotek",
       }).catch((err) => {
         req.log?.error?.(err, "welcome_mail_failed");
       });
@@ -515,30 +517,13 @@ export function makeAuthController(app: FastifyInstance) {
             .limit(1)
         )[0] ?? null;
 
-      // Kullanıcı yoksa bile "success" dönüyoruz (account enumeration engellemesin)
-      if (!u) {
-        return reply.send({
-          success: true,
-          message:
-            "Eğer bu e-posta ile bir hesap varsa, şifre sıfırlama bağlantısı gönderildi.",
-        });
+      if (u?.email) {
+        try {
+          const link = resetLink(createResetToken(u));
+          await sendMailRaw({to:u.email,subject:'Passwort zurücksetzen / Password reset / Şifre sıfırlama',text:`${link}\nThis link expires in one hour and can be used once.`});
+        } catch { req.log.error('password_reset_delivery_failed'); }
       }
-
-      // Parola sıfırlama token (JWT) – 1 saat geçerli
-      const resetToken = jwt.sign(
-        {
-          sub: u.id,
-          email: u.email ?? undefined,
-          purpose: "password_reset" as const,
-        },
-        { expiresIn: "1h" },
-      );
-
-      // FE bu token'ı mail template'inde kullanacak.
-      return reply.send({
-        success: true,
-        token: resetToken,
-      });
+      return reply.send(resetResponse);
     },
 
     // POST /auth/password-reset/confirm
@@ -555,47 +540,14 @@ export function makeAuthController(app: FastifyInstance) {
 
       const { token, password } = parsed.data;
 
-      let payload: JWTPayload;
-      try {
-        payload = jwt.verify(token);
-      } catch {
-        return reply
-          .status(400)
-          .send({ success: false, error: "invalid_or_expired_token" });
-      }
-
-      if (payload.purpose !== "password_reset" || !payload.sub) {
-        return reply
-          .status(400)
-          .send({ success: false, error: "invalid_token_payload" });
-      }
-
-      const u =
-        (
-          await db
-            .select()
-            .from(users)
-            .where(eq(users.id, payload.sub))
-            .limit(1)
-        )[0] ?? null;
-      if (!u) {
-        return reply
-          .status(404)
-          .send({ success: false, error: "user_not_found" });
-      }
-
+      const id = resetSubject(token);
+      const u = id ? (await db.select().from(users).where(eq(users.id,id)).limit(1))[0] : null;
+      if (!u || !verifyResetToken(token,u)) return reply.status(400).send({success:false,error:'invalid_or_expired_token'});
       const password_hash = await argonHash(password);
-
-      // Tüm refresh token'ları revoke et (güvenlik)
-      await db
-        .update(refresh_tokens)
-        .set({ revoked_at: new Date() })
-        .where(eq(refresh_tokens.user_id, u.id));
-
-      await db
-        .update(users)
-        .set({ password_hash, updated_at: new Date() })
-        .where(eq(users.id, u.id));
+      const [result] = await db.update(users).set({password_hash,updated_at:new Date()})
+        .where(and(eq(users.id,u.id),eq(users.password_hash,u.password_hash),eq(users.email,u.email!)));
+      if (result.affectedRows !== 1) return reply.status(400).send({success:false,error:'invalid_or_expired_token'});
+      await db.update(refresh_tokens).set({revoked_at:new Date()}).where(eq(refresh_tokens.user_id,u.id));
 
       // Notification + mail
       try {
@@ -620,7 +572,7 @@ export function makeAuthController(app: FastifyInstance) {
         void sendPasswordChangedMail({
           to: targetEmail,
           user_name: nameFromEmail,
-          site_name: "Dijital Market",
+          site_name: "Ensotek",
         }).catch((err) => {
           req.log.error({ err }, "password_change_mail_failed");
         });
@@ -644,6 +596,7 @@ export function makeAuthController(app: FastifyInstance) {
 
       try {
         const p = jwt.verify(token);
+        if (p.purpose) throw new Error('invalid_access_token');
         const role = await getPrimaryRole(p.sub);
         return reply.send({
           user: { id: p.sub, email: p.email ?? null, role },
@@ -663,6 +616,7 @@ export function makeAuthController(app: FastifyInstance) {
 
       try {
         const p = jwt.verify(token);
+        if (p.purpose) throw new Error('invalid_access_token');
         const role = await getPrimaryRole(p.sub);
         return reply.send({
           authenticated: true,
@@ -688,6 +642,7 @@ export function makeAuthController(app: FastifyInstance) {
       let p: JWTPayload;
       try {
         p = jwt.verify(token);
+        if (p.purpose) throw new Error('invalid_access_token');
       } catch {
         return reply
           .status(401)
@@ -752,7 +707,7 @@ export function makeAuthController(app: FastifyInstance) {
           void sendPasswordChangedMail({
             to: targetEmail,
             user_name: nameFromEmail,
-            site_name: "Dijital Market",
+            site_name: "Ensotek",
           }).catch((err) => {
             req.log.error(
               { err },

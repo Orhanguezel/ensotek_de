@@ -5,17 +5,18 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { useProducts } from "@/features/products/products.action";
-import type { ProductItemType } from "@/features/products/products.type";
+import type { Product, ProductItemType } from "@/features/products/products.type";
 import { resolveMediaUrl } from "@/lib/media";
 
 import FallbackCover from "public/img/recent/slider/1.png";
 
 type ProductListProps = {
+  initialData?: Product[];
   itemType: ProductItemType;
   basePath: "/product" | "/sparepart";
 };
 
-const ProductList = ({ itemType, basePath }: ProductListProps) => {
+const ProductList = ({ itemType, basePath, initialData }: ProductListProps) => {
   const t = useTranslations("ensotek.products");
   const locale = useLocale();
   const isSparePart = itemType === "sparepart";
@@ -25,7 +26,7 @@ const ProductList = ({ itemType, basePath }: ProductListProps) => {
     is_active: true,
     limit: 120,
     locale,
-  });
+  }, initialData ? { data: initialData, total: initialData.length, page: 1, limit: initialData.length, totalPages: 1 } : undefined);
 
   const items = data?.data || [];
   const fallbackSrc = FallbackCover.src;

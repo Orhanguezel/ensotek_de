@@ -96,9 +96,9 @@ VALUES
   'socials',
   'tr',
   CAST(JSON_OBJECT(
-    'instagram','https://instagram.com/ensotek',
+    'instagram','https://www.instagram.com/ensotek_tr/',
     'facebook','https://facebook.com/ensotek',
-    'youtube','https://youtube.com/@ensotek',
+    'youtube','https://www.youtube.com/channel/UCX22ErWzyT4wDqDRGN9zYmg',
     'linkedin','https://linkedin.com/company/ensotek',
     'x','https://x.com/ensotek',
     'tiktok','https://www.tiktok.com/@ensotek'
@@ -177,9 +177,9 @@ VALUES
   'socials',
   'en',
   CAST(JSON_OBJECT(
-    'instagram','https://instagram.com/ensotek',
+    'instagram','https://www.instagram.com/ensotek_tr/',
     'facebook','https://facebook.com/ensotek',
-    'youtube','https://youtube.com/@ensotek',
+    'youtube','https://www.youtube.com/channel/UCX22ErWzyT4wDqDRGN9zYmg',
     'linkedin','https://linkedin.com/company/ensotek',
     'x','https://x.com/ensotek',
     'tiktok',''
@@ -250,9 +250,9 @@ VALUES
   'socials',
   'de',
   CAST(JSON_OBJECT(
-    'instagram','https://instagram.com/ensotek',
+    'instagram','https://www.instagram.com/ensotek_tr/',
     'facebook','https://facebook.com/ensotek',
-    'youtube','https://youtube.com/@ensotek',
+    'youtube','https://www.youtube.com/channel/UCX22ErWzyT4wDqDRGN9zYmg',
     'linkedin','https://linkedin.com/company/ensotek',
     'x','https://x.com/ensotek',
     'tiktok','https://www.tiktok.com/@ensotek'

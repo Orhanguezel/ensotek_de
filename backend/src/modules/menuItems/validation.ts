@@ -17,11 +17,21 @@ export const boolLike = z.union([
 
 const LOCALE_ENUM = z.enum(LOCALES as [string, ...string[]]);
 
+export function hasRoutePlaceholder(value: string): boolean {
+  let decoded = value;
+  for (let n = 0; n < 2; n++) { try { decoded = decodeURIComponent(decoded); } catch { break; } }
+  return /\[(?:\.\.\.)?(?:slug|locale)\]/i.test(decoded);
+}
+const concreteUrl = z.string().max(1000).refine(value => !hasRoutePlaceholder(value), {
+  message: "Use a real page URL; [slug] and [locale] are route placeholders.",
+});
+
+
 // ---------- Public ----------
 
 export const menuItemCreateSchema = z.object({
   title: z.string().min(1).max(100),
-  url: z.string().min(1).max(500),
+  url: concreteUrl.refine(value => value.length > 0),
 
   parent_id: z.string().uuid().nullable().optional(),
   position: z.number().int().min(0).optional(),
@@ -31,7 +41,7 @@ export const menuItemCreateSchema = z.object({
   // FE tipinde var, DB’de olmayan/yoksayılacak alanlar:
   icon: z.string().nullable().optional(),
   section_id: z.string().uuid().nullable().optional(),
-  href: z.string().nullable().optional(),
+  href: concreteUrl.nullable().optional(),
   slug: z.string().nullable().optional(),
 
   // Çoklu dil
@@ -85,7 +95,7 @@ export type AdminMenuItemListQuery = z.infer<
 export const adminMenuItemUpsertBase = z.object({
   // i18n
   title: z.string().min(1).max(100),
-  url: z.string().nullable(), // create'de boş stringe düşeceğiz
+  url: concreteUrl.nullable(), // create'de boş stringe düşeceğiz
 
   // parent
   type: z.enum(["page", "custom"]),

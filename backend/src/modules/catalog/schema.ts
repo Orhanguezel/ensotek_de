@@ -34,6 +34,7 @@ export const catalogRequestsTable = mysqlTable(
     phone: varchar("phone", { length: 50 }),
 
     message: longtext("message"),
+    catalog_url: varchar("catalog_url", { length: 1000 }),
 
     consent_marketing: tinyint("consent_marketing").notNull().default(0),
     consent_terms: tinyint("consent_terms").notNull().default(0),
@@ -42,6 +43,11 @@ export const catalogRequestsTable = mysqlTable(
 
     // Müşteriye katalog maili gönderim zamanı
     email_sent_at: datetime("email_sent_at", { fsp: 3 }),
+    email_verified_at: datetime("email_verified_at", { fsp: 3 }),
+    verification_token_hash: varchar("verification_token_hash", { length: 64 }),
+    verification_expires_at: datetime("verification_expires_at", { fsp: 3 }),
+    failure_reason: longtext("failure_reason"),
+    last_attempt_at: datetime("last_attempt_at", { fsp: 3 }),
 
     created_at: datetime("created_at", { fsp: 3 })
       .notNull()

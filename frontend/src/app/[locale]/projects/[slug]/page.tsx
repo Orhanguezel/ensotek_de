@@ -1,10 +1,11 @@
+import { fetchProjectBySlug } from "@/i18n/server";
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight, ExternalLink, ArrowLeft, Calendar, Building, MapPin, CheckCircle2 } from 'lucide-react';
-import { getProjectBySlug, getProjects } from '@ensotek/core/services';
+import { getProjects } from '@ensotek/core/services';
 import type { Project } from '@ensotek/core/types';
 import { API_BASE_URL } from '@/i18n/locale-settings';
 import { ReferenceGallery } from '@/components/sections/ReferenceGallery';
@@ -21,15 +22,16 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = await params;
-  const raw = await getProjectBySlug(API_BASE_URL, slug, locale).catch(() => null);
+  const { locale, slug: encodedSlug } = await params;
+  const slug = decodeURIComponent(encodedSlug);
+  const raw = await fetchProjectBySlug(slug, locale);
   const proj = (raw as { data?: Project } | null)?.data ?? (raw as Project | null);
   if (!proj)
     return {
       title: 'Projekt',
       alternates: {
         canonical: await canonicalFor(locale, `/projects/${slug}`),
-        languages: await languagesMap(`/projects/${slug}`),
+        languages: await languagesMap(`/projects/${slug}`, locale),
       },
     };
   return {
@@ -37,18 +39,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: proj.meta_description ?? proj.summary ?? undefined,
     alternates: {
       canonical: await canonicalFor(locale, `/projects/${slug}`),
-      languages: await languagesMap(`/projects/${slug}`),
+      languages: await languagesMap(`/projects/${slug}`, locale),
     },
   };
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
-  const { locale, slug } = await params;
+  const { locale, slug: encodedSlug } = await params;
+  const slug = decodeURIComponent(encodedSlug);
   setRequestLocale(locale);
 
   const t = await getTranslations('projects');
 
-  const raw = await getProjectBySlug(API_BASE_URL, slug, locale).catch(() => null);
+  const raw = await fetchProjectBySlug(slug, locale);
   const proj = (raw as { data?: Project } | null)?.data ?? (raw as Project | null);
 
   if (!proj) notFound();

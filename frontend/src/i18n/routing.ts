@@ -6,6 +6,7 @@ export const routing = defineRouting({
   locales: AVAILABLE_LOCALES as [string, ...string[]],
   defaultLocale: FALLBACK_LOCALE,
   localePrefix: "always",
+  alternateLinks: false, // Detail alternates are matched by content ID, not by identical slugs.
 });
 
 export const { Link, redirect, usePathname, useRouter, getPathname } =

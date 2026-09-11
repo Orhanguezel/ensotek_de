@@ -8,14 +8,15 @@ import { useTranslations } from "next-intl";
 import { resolveMediaUrl } from "@/lib/media";
 
 interface PageListProps {
+  initialData?: CustomPage[];
   moduleKey: string;
   title: string;
   basePath?: string;
 }
 
-const PageList = ({ moduleKey, title, basePath }: PageListProps) => {
+const PageList = ({ moduleKey, title, basePath, initialData }: PageListProps) => {
   const t = useTranslations("ensotek.customPage");
-  const { data, isLoading } = useCustomPages({ module_key: moduleKey, is_published: true });
+  const { data, isLoading } = useCustomPages({ module_key: moduleKey, is_published: true }, initialData ? { data: initialData, meta: { total: initialData.length, page: 1, limit: initialData.length } } : undefined);
   const listPath = basePath || `/${moduleKey}`;
 
   if (isLoading) {

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Faq } from '@/features/faqs/faqs.type';
 import { useMemo, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { useFaqs } from '@/features/faqs/faqs.action';
@@ -20,18 +21,18 @@ const copy = {
     loading: 'Loading...',
   },
   de: {
-    kicker: 'Ensotek - Haufig gestellte Fragen',
-    title: 'Haufig gestellte Fragen',
-    subtitle: 'Hier finden Sie Antworten auf haufige Fragen.',
-    empty: 'Keine FAQ-Eintrage zum Anzeigen.',
+    kicker: 'Ensotek - Häufig gestellte Fragen',
+    title: 'Häufig gestellte Fragen',
+    subtitle: 'Hier finden Sie Antworten auf häufige Fragen.',
+    empty: 'Keine FAQ-Einträge zum Anzeigen.',
     loading: 'Wird geladen...',
   },
 } as const;
 
-export default function FaqsPageContent() {
+export default function FaqsPageContent({ initialData }: { initialData?: Faq[] }) {
   const locale = useLocale();
   const t = copy[(locale as 'tr' | 'en' | 'de') || 'tr'] ?? copy.tr;
-  const { data, isLoading } = useFaqs({ is_active: true });
+  const { data, isLoading } = useFaqs({ is_active: true }, initialData);
   const [openId, setOpenId] = useState<string | null>(null);
 
   const faqs = useMemo(() => {

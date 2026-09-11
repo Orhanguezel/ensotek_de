@@ -8,13 +8,16 @@ import { useTranslations } from "next-intl";
 import Banner from "@/components/layout/banner/Banner";
 import { resolveMediaUrl } from "@/lib/media";
 
+import type { CustomPage } from '@/features/custom-pages/customPages.type';
+
 interface PageSwitchProps {
   slug: string;
+  initialData?: CustomPage;
 }
 
-const PageSwitch = ({ slug }: PageSwitchProps) => {
+const PageSwitch = ({ slug, initialData }: PageSwitchProps) => {
   const t = useTranslations("ensotek.customPage");
-  const { data: item, isLoading, error } = useCustomPageBySlug(slug);
+  const { data: item, isLoading, error } = useCustomPageBySlug(slug, initialData);
 
   if (isLoading) {
     return (

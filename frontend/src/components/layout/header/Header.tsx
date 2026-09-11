@@ -134,8 +134,8 @@ const Header = () => {
 
   // Fetch site settings for logo and company info
   const { data: siteSettings } = useQuery({
-    queryKey: queryKeys.siteSettings.list(),
-    queryFn: siteSettingsService.getAll,
+    queryKey: queryKeys.siteSettings.layout(locale),
+    queryFn: () => siteSettingsService.getLayout(locale),
     staleTime: 10 * 60 * 1000,
   });
 

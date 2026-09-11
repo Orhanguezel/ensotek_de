@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: 'Unsere Projekte und Referenzen — Kühltürme und Kühlanlagen weltweit.',
     alternates: {
       canonical: await canonicalFor(locale, '/references'),
-      languages: await languagesMap('/references'),
+      languages: await languagesMap('/references', locale),
     },
   };
 }

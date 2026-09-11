@@ -1,6 +1,6 @@
 // =============================================================
 // Ensotek - Backend PM2 config (Bun + Fastify)
-// cwd: /var/www/Ensotek/backend
+// cwd: /var/www/Ensotek/ensotek_de/backend
 // =============================================================
 
 module.exports = {
@@ -14,7 +14,8 @@ module.exports = {
       instances: 1,
       watch: false,
       autorestart: true,
-      max_memory_restart: '350M',
+      // 2026-09-10: measured 371 MB during SEO inventory caused a 350M restart/502.
+      max_memory_restart: '512M',
       min_uptime: '30s',
       max_restarts: 10,
       restart_delay: 5000,
