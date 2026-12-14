@@ -28,7 +28,7 @@ function looksAdmin(u: JwtUser | undefined): boolean {
  * - Header: Authorization: Bearer <token>
  * Doğrulama başarılıysa req.user’ı set eder.
  */
-export async function requireAuth(req: FastifyRequest, reply: FastifyReply) {
+export async function requireAuth(req: FastifyRequest, _reply: FastifyReply) {
   try {
     const cookies = (req.cookies ?? {}) as Record<string, string | undefined>;
     const cookieToken = cookies.access_token ?? cookies.accessToken;
@@ -42,14 +42,14 @@ export async function requireAuth(req: FastifyRequest, reply: FastifyReply) {
     if (typeof auth === 'string' && auth.startsWith('Bearer ')) {
       await req.jwtVerify<JwtUser>();
       const u = (req as unknown as { user?: JwtUser }).user;
-      if (!u || u.purpose) return reply.code(401).send({error:{message:'invalid_token'}});
+      if (!u || u.purpose) throw new Error('invalid_access_token');
       return;
     }
-    return reply.code(401).send({error:{message:'no_token'}});
   } catch (err) {
     req.log.warn({err}, 'auth_failed');
-    return reply.code(401).send({error:{message:'invalid_token'}});
+    throw Object.assign(new Error('invalid_token'), { statusCode: 401, code: 'UNAUTHORIZED' });
   }
+  throw Object.assign(new Error('no_token'), { statusCode: 401, code: 'UNAUTHORIZED' });
 }
 
 /** Yalnızca admin erişimine izin verir. */

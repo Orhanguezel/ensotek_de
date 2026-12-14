@@ -151,6 +151,8 @@ async function main() {
   const flags = parseFlags(process.argv);
 
   // 1) Root ile drop + create (opsiyonel)
+  // Validate seed credentials before opening or resetting any database.
+  const ADMIN = getAdminVars();
   const root = await createRoot();
   try {
     if (!flags.noDrop) {
@@ -168,10 +170,7 @@ async function main() {
   const conn = await createConnToDb();
 
   try {
-    // 3) Admin değişkenlerini hazırla (tek sefer)
-    const ADMIN = getAdminVars();
-
-    // 4) SQL klasörünü bul (öncelik env, sonra dist/sql, yoksa src/sql)
+    // 3) SQL klasörünü bul (öncelik env, sonra dist/sql, yoksa src/sql)
     const envDir = process.env.SEED_SQL_DIR && process.env.SEED_SQL_DIR.trim();
     const distSql = path.resolve(__dirname, 'sql');
     const srcSql  = path.resolve(__dirname, '../../../src/db/seed/sql');

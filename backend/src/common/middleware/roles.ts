@@ -17,14 +17,13 @@ function hasAdminInPayload(u: any): boolean {
  * - payload.role / payload.roles / payload.is_admin kontrolü
  * - yoksa DB user_roles tablosundan fallback doğrulama
  */
-export async function requireAdmin(req: FastifyRequest, reply: FastifyReply) {
+export async function requireAdmin(req: FastifyRequest, _reply: FastifyReply) {
   const u = (req as any)?.user;
   if (hasAdminInPayload(u)) return;
 
   const userId = String(u?.id ?? u?.sub ?? "").trim();
   if (!userId) {
-    reply.code(403).send({ error: { message: "forbidden" } });
-    return;
+    throw Object.assign(new Error('forbidden'), { statusCode: 403, code: 'FORBIDDEN' });
   }
 
   const rows = await db
@@ -35,6 +34,5 @@ export async function requireAdmin(req: FastifyRequest, reply: FastifyReply) {
 
   if (rows[0]) return;
 
-  reply.code(403).send({ error: { message: "forbidden" } });
-  return;
+  throw Object.assign(new Error('forbidden'), { statusCode: 403, code: 'FORBIDDEN' });
 }
