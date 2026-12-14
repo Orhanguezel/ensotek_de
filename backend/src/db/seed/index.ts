@@ -78,7 +78,11 @@ function shouldRun(file: string, flags: Flags) {
 function getAdminVars() {
   const email = (process.env.ADMIN_EMAIL || 'orhanguzell@gmail.com').trim();
   const id = (process.env.ADMIN_ID || '4f618a8d-6fdb-498c-898a-395d368b2193').trim();
-  const plainPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  // Bilinen bir yedek parola yok: değer verilmezse seed başlamaz (fail-closed).
+  const plainPassword = (process.env.ADMIN_PASSWORD ?? '').trim();
+  if (plainPassword.length < 12) {
+    throw new Error('ADMIN_PASSWORD en az 12 karakter olarak verilmeli');
+  }
   const passwordHash = bcrypt.hashSync(plainPassword, 12);
   return { email, id, passwordHash };
 }

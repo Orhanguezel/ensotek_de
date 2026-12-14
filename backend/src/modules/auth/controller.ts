@@ -174,12 +174,10 @@ async function verifyPasswordSmart(
   storedHash: string,
   plain: string,
 ): Promise<boolean> {
-  // DEV bypass: seed’deki "temporary.hash.needs.reset" için
-  const allowTemp = String((env as any).ALLOW_TEMP_LOGIN ?? "") === "1";
-  if (allowTemp && storedHash.includes("temporary.hash.needs.reset")) {
-    const expected = (env as any).TEMP_PASSWORD || "admin123";
-    return plain === expected;
-  }
+  // Geçici parola atlatması kaldırıldı (2026-12-14): seed'deki
+  // "temporary.hash.needs.reset" değeri hiçbir parolayla eşleşmez; hesap
+  // parola sıfırlama akışıyla açılır.
+  if (storedHash.includes("temporary.hash.needs.reset")) return false;
 
   if (
     storedHash.startsWith("$2a$") ||

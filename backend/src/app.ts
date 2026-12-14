@@ -61,6 +61,8 @@ import { registerAudit } from '@/modules/audit/router';
 import { shouldSkipAuditLog, writeRequestAuditLog, startRetentionJob } from '@/modules/audit/service';
 
 // Admin modüller
+import { requireAuth } from '@/common/middleware/auth';
+import { requireAdmin as requireAdminRole } from '@/common/middleware/roles';
 import { registerCustomPagesAdmin } from '@/modules/customPages/admin.routes';
 import { registerSiteSettingsAdmin } from '@/modules/siteSettings/admin.routes';
 import { registerUserAdmin } from '@/modules/auth/admin.routes';
@@ -245,39 +247,49 @@ export async function createApp() {
       });
 
       // Audit admin endpoints + SSE stream
-      await api.register(async (i) => registerAudit(i), { prefix: '/admin' });
-      await api.register(async (i) => registerCustomPagesAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerSiteSettingsAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerUserAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerFaqsAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerServicesAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerReferencesAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerStorageAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerMenuItemsAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerSliderAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerCategoriesAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerSubCategoriesAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerContactsAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerDbAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerEmailTemplatesAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerFooterSectionsAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerLibraryAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerNewsletterAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerProductsAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerReviewsAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerSupportAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerChatAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerTelegramAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerDashboardAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerOfferAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerCatalogAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerSitesAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerProjectAdmin(i), { prefix: '/admin' });
-      await api.register(async (i) => registerIpBlocklist(i), { prefix: '/admin' });
+      // Tüm /api/admin uçları tek kapsamda: önce kimlik, sonra admin rolü.
+      // Modül içi korumalar bu kapıyı gevşetemez; açık kayıt veya Google girişiyle
+      // alınan 'user' rolü hiçbir admin ucuna ulaşamaz (2026-12-14 güvenlik düzeltmesi).
+      await api.register(
+        async (admin) => {
+          admin.addHook('onRequest', requireAuth);
+          admin.addHook('onRequest', requireAdminRole);
+          await admin.register(async (i) => registerAudit(i));
+          await admin.register(async (i) => registerCustomPagesAdmin(i));
+          await admin.register(async (i) => registerSiteSettingsAdmin(i));
+          await admin.register(async (i) => registerUserAdmin(i));
+          await admin.register(async (i) => registerFaqsAdmin(i));
+          await admin.register(async (i) => registerServicesAdmin(i));
+          await admin.register(async (i) => registerReferencesAdmin(i));
+          await admin.register(async (i) => registerStorageAdmin(i));
+          await admin.register(async (i) => registerMenuItemsAdmin(i));
+          await admin.register(async (i) => registerSliderAdmin(i));
+          await admin.register(async (i) => registerCategoriesAdmin(i));
+          await admin.register(async (i) => registerSubCategoriesAdmin(i));
+          await admin.register(async (i) => registerContactsAdmin(i));
+          await admin.register(async (i) => registerDbAdmin(i));
+          await admin.register(async (i) => registerEmailTemplatesAdmin(i));
+          await admin.register(async (i) => registerFooterSectionsAdmin(i));
+          await admin.register(async (i) => registerLibraryAdmin(i));
+          await admin.register(async (i) => registerNewsletterAdmin(i));
+          await admin.register(async (i) => registerProductsAdmin(i));
+          await admin.register(async (i) => registerReviewsAdmin(i));
+          await admin.register(async (i) => registerSupportAdmin(i));
+          await admin.register(async (i) => registerChatAdmin(i));
+          await admin.register(async (i) => registerTelegramAdmin(i));
+          await admin.register(async (i) => registerDashboardAdmin(i));
+          await admin.register(async (i) => registerOfferAdmin(i));
+          await admin.register(async (i) => registerCatalogAdmin(i));
+          await admin.register(async (i) => registerSitesAdmin(i));
+          await admin.register(async (i) => registerProjectAdmin(i));
+          await admin.register(async (i) => registerIpBlocklist(i));
 
-      // AI Content Assist
-      const { aiContentAssist } = await import('@/modules/ai/content');
-      api.post('/admin/ai/content', aiContentAssist);
+          // AI Content Assist
+          const { aiContentAssist } = await import('@/modules/ai/content');
+          admin.post('/ai/content', aiContentAssist);
+        },
+        { prefix: '/admin' },
+      );
 
       // --- Public modüller: /api/...
       await registerAuth(api);
