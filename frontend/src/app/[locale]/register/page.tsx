@@ -27,6 +27,7 @@ export default async function RegisterPage({ params }: Props) {
 
   return (
     <RegisterClient
+      headingTag={locale === "de" ? "h1" : "h3"}
       translations={{
         register_title: t("register_title"),
         first_name: t("first_name"),

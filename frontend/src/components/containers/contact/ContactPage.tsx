@@ -148,21 +148,12 @@ export default function ContactPage() {
                   {info.phone && (
                     <div className="mb-15">
                       <h6 className="text-uppercase text-white mb-5" style={{ letterSpacing: "1px", fontSize: "13px" }}>
-                        <i className="fa-brands fa-whatsapp me-2" />
-                        {t("auth.phone")} / WhatsApp
+                        <i className="fa fa-phone me-2" />
+                        {t("auth.phone")}
                       </h6>
                       <div className="d-flex align-items-center gap-2 mb-5">
                         <a href={`tel:${info.phone.replace(/\s/g, "")}`} className="text-white">
                           {info.phone}
-                        </a>
-                        <a
-                          href={`https://wa.me/${info.phone.replace(/[\s\-\(\)]/g, "")}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-white"
-                          title="WhatsApp"
-                        >
-                          <i className="fa-brands fa-whatsapp" />
                         </a>
                       </div>
                       {info.phone_2 && (
@@ -171,7 +162,7 @@ export default function ContactPage() {
                             {info.phone_2}
                           </a>
                           <a
-                            href={`https://wa.me/${info.phone_2.replace(/[\s\-\(\)]/g, "")}`}
+                            href={`https://wa.me/${info.phone_2.replace(/\D/g, "")}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-white"

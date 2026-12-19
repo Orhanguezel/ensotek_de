@@ -7,6 +7,7 @@ import { ROUTES } from "@/config/routes";
 import { useGoogleStart, useSignup } from "@/features/auth/auth.action";
 
 interface Props {
+  headingTag: "h1" | "h3";
   translations: {
     register_title: string;
     first_name: string;
@@ -27,7 +28,7 @@ interface Props {
   };
 }
 
-export function RegisterClient({ translations: t }: Props) {
+export function RegisterClient({ headingTag: Heading, translations: t }: Props) {
   const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -98,7 +99,12 @@ export function RegisterClient({ translations: t }: Props) {
         <div className="row justify-content-center">
           <div className="col-lg-6 col-md-8">
             <div className="tp-register-wrapper p-4 p-md-5 shadow-sm bg-white rounded">
-              <h3 className="mb-3 text-center">{t.register_title}</h3>
+              <Heading
+                className="mb-3 text-center"
+                style={Heading === "h1" ? { fontSize: "var(--bd-fs-h3)" } : undefined}
+              >
+                {t.register_title}
+              </Heading>
               <p className="text-center mb-4">
                 {t.already_have_account}{" "}
                 <Link href={ROUTES.AUTH.LOGIN} className="text-primary">

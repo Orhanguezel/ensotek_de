@@ -8,8 +8,9 @@ module.exports = {
     {
       name: 'ensotek-frontend',
       cwd: '/var/www/Ensotek/ensotek_de/frontend',
-      script: '/usr/local/bin/bun',
-      args: 'run start -- -p 3011 -H 127.0.0.1',
+      script: '/usr/bin/node',
+      args: '.next/standalone/ensotek_de/frontend/server.js',
+      interpreter: 'none',
       exec_mode: 'fork',
       instances: 1,
       watch: false,

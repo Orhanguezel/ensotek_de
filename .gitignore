@@ -38,3 +38,6 @@ Thumbs.db
 
 # GZL private project manifest
 project.portfolio.private.json
+
+# Canli yuklemeler ve gecici surum dizinleri
+backend/uploads/
