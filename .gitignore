@@ -41,3 +41,4 @@ project.portfolio.private.json
 
 # Canli yuklemeler ve gecici surum dizinleri
 backend/uploads/
+packages/
