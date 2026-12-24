@@ -29,6 +29,7 @@ import _fetch from "node-fetch";
 
 // ❗ Fallback dump için (INSERT value escape)
 import { escape as sqlEscape } from "mysql2";
+import { isLoopbackHost } from "@/db/loopback";
 
 const fetchAny: typeof fetch = (globalThis as any).fetch || (_fetch as any);
 
@@ -50,6 +51,7 @@ function pool(): Pool {
   const cfg = DB();
   _pool = createPool({
     host: cfg.host,
+    allowPublicKeyRetrieval: isLoopbackHost(cfg.host),
     port: cfg.port,
     user: cfg.user,
     password: cfg.password,
