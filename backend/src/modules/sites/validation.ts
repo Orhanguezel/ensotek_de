@@ -3,6 +3,7 @@
 // =============================================================
 
 import { z } from 'zod';
+import { patchOf } from '@ensotek/shared-backend/modules/_shared/patch-schema';
 
 // ---------- Shared ----------
 
@@ -45,7 +46,7 @@ export const adminSiteCreateSchema = z.object({
 });
 export type AdminSiteCreate = z.infer<typeof adminSiteCreateSchema>;
 
-export const adminSiteUpdateSchema = adminSiteCreateSchema.partial();
+export const adminSiteUpdateSchema = patchOf(adminSiteCreateSchema);
 export type AdminSiteUpdate = z.infer<typeof adminSiteUpdateSchema>;
 
 // ---------- SiteLocales Admin ----------
@@ -61,5 +62,5 @@ export const adminSiteLocaleCreateSchema = z.object({
 });
 export type AdminSiteLocaleCreate = z.infer<typeof adminSiteLocaleCreateSchema>;
 
-export const adminSiteLocaleUpdateSchema = adminSiteLocaleCreateSchema.partial();
+export const adminSiteLocaleUpdateSchema = patchOf(adminSiteLocaleCreateSchema);
 export type AdminSiteLocaleUpdate = z.infer<typeof adminSiteLocaleUpdateSchema>;

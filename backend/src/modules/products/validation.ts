@@ -3,6 +3,7 @@
 // - productCreateSchema / updateSchema içine item_type eklendi
 // =============================================================
 import { z } from 'zod';
+import { patchOf } from '@ensotek/shared-backend/modules/_shared/patch-schema';
 
 /* ----------------- helpers ----------------- */
 export const emptyToNull = <T extends z.ZodTypeAny>(schema: T) =>
@@ -32,7 +33,7 @@ const entityId = z.preprocess((v) => {
 
 /* ----------------- PRODUCT ----------------- */
 export const productCreateSchema = z.object({
-  id: z.string().uuid().optional(),
+  id: z.string().guid().optional(),
 
   // ✅ type: base products.item_type
   item_type: productItemType.optional().default('product'),
@@ -52,8 +53,8 @@ export const productCreateSchema = z.object({
 
   // Base alanlar
   price: z.coerce.number().nonnegative(),
-  category_id: z.string().uuid(),
-  sub_category_id: emptyToNull(z.string().uuid().optional().nullable()),
+  category_id: z.string().guid(),
+  sub_category_id: emptyToNull(z.string().guid().optional().nullable()),
 
   image_url: emptyToNull(z.string().min(1).optional().nullable()),
   images: z.array(z.string().min(1)).optional().default([]),
@@ -73,7 +74,7 @@ export const productCreateSchema = z.object({
   meta_description: emptyToNull(z.string().max(500).optional().nullable()),
 });
 
-export const productUpdateSchema = productCreateSchema.partial();
+export const productUpdateSchema = patchOf(productCreateSchema);
 
 /* ------------ Images ------------ */
 export const productSetImagesSchema = z.object({
@@ -86,42 +87,42 @@ export type ProductSetImagesInput = z.infer<typeof productSetImagesSchema>;
 /* ----------------- FAQ ----------------- */
 export const productFaqCreateSchema = z.object({
   id: entityId.optional(),
-  product_id: z.string().uuid(),
+  product_id: z.string().guid(),
   locale: z.string().min(2).max(8).optional(),
   question: z.string().min(1).max(500),
   answer: z.string().min(1),
   display_order: z.coerce.number().int().min(0).optional().default(0),
   is_active: boolLike.optional(),
 });
-export const productFaqUpdateSchema = productFaqCreateSchema.partial();
+export const productFaqUpdateSchema = patchOf(productFaqCreateSchema);
 export type ProductFaqCreateInput = z.infer<typeof productFaqCreateSchema>;
 export type ProductFaqUpdateInput = z.infer<typeof productFaqUpdateSchema>;
 
 /* ----------------- SPEC ----------------- */
 export const productSpecCreateSchema = z.object({
   id: entityId.optional(),
-  product_id: z.string().uuid(),
+  product_id: z.string().guid(),
   locale: z.string().min(2).max(8).optional(),
   name: z.string().min(1).max(255),
   value: z.string().min(1),
   category: z.enum(['physical', 'material', 'service', 'custom']).default('custom'),
   order_num: z.coerce.number().int().min(0).optional().default(0),
 });
-export const productSpecUpdateSchema = productSpecCreateSchema.partial();
+export const productSpecUpdateSchema = patchOf(productSpecCreateSchema);
 export type ProductSpecCreateInput = z.infer<typeof productSpecCreateSchema>;
 export type ProductSpecUpdateInput = z.infer<typeof productSpecUpdateSchema>;
 
 /* ----------------- REVIEW ----------------- */
 export const productReviewCreateSchema = z.object({
-  id: z.string().uuid().optional(),
-  product_id: z.string().uuid(),
-  user_id: emptyToNull(z.string().uuid().optional().nullable()),
+  id: z.string().guid().optional(),
+  product_id: z.string().guid(),
+  user_id: emptyToNull(z.string().guid().optional().nullable()),
   rating: z.coerce.number().int().min(1).max(5),
   comment: emptyToNull(z.string().optional().nullable()),
   is_active: boolLike.optional(),
   customer_name: emptyToNull(z.string().max(255).optional().nullable()),
   review_date: emptyToNull(z.string().datetime().optional().nullable()),
 });
-export const productReviewUpdateSchema = productReviewCreateSchema.partial();
+export const productReviewUpdateSchema = patchOf(productReviewCreateSchema);
 export type ProductReviewCreateInput = z.infer<typeof productReviewCreateSchema>;
 export type ProductReviewUpdateInput = z.infer<typeof productReviewUpdateSchema>;

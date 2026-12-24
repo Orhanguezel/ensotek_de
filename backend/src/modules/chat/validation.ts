@@ -17,17 +17,17 @@ export const ChatAiProviderEnum = z.enum(["auto", "openai", "anthropic", "grok"]
 export type ChatAiProvider = z.infer<typeof ChatAiProviderEnum>;
 
 export const ThreadIdParamsSchema = z.object({
-  id: z.string().uuid(),
+  id: z.string().guid(),
 });
 
 export const CreateOrGetThreadBodySchema = z.object({
   context_type: ChatContextTypeEnum,
-  context_id: z.string().uuid(),
+  context_id: z.string().guid(),
 });
 
 export const ListThreadsQuerySchema = z.object({
   context_type: ChatContextTypeEnum.optional(),
-  context_id: z.string().uuid().optional(),
+  context_id: z.string().guid().optional(),
   handoff_mode: ChatHandoffModeEnum.optional(),
   limit: z.coerce.number().int().min(1).max(100).default(20),
   offset: z.coerce.number().int().min(0).default(0),
@@ -49,11 +49,11 @@ export const RequestAdminHandoffBodySchema = z.object({
 });
 
 export const WsQuerySchema = z.object({
-  thread_id: z.string().uuid(),
+  thread_id: z.string().guid(),
 });
 
 export const AdminTakeoverBodySchema = z.object({
-  admin_user_id: z.string().uuid().optional(),
+  admin_user_id: z.string().guid().optional(),
 });
 
 export const AdminReleaseToAiBodySchema = z.object({
@@ -65,7 +65,7 @@ export const AdminSetAiProviderBodySchema = z.object({
 });
 
 export const AiKnowledgeIdParamsSchema = z.object({
-  id: z.string().uuid(),
+  id: z.string().guid(),
 });
 
 export const ListAiKnowledgeQuerySchema = z.object({

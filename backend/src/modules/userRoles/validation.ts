@@ -8,7 +8,7 @@ export const roleEnum = z.enum(["admin", "moderator", "user"]);
 export type RoleName = z.infer<typeof roleEnum>;
 
 export const userRoleListQuerySchema = z.object({
-  user_id: z.string().uuid().optional(),
+  user_id: z.string().guid().optional(),
   role: roleEnum.optional(),
   order: z.literal("created_at").optional(),
   direction: z.enum(["asc", "desc"]).optional(),
@@ -29,7 +29,7 @@ export const userRoleListQuerySchema = z.object({
 });
 
 export const createUserRoleSchema = z.object({
-  user_id: z.string().uuid(),
+  user_id: z.string().guid(),
   role: roleEnum,
 });
 

@@ -3,6 +3,7 @@
 // =============================================================
 
 import { z } from "zod";
+import { patchOf } from "@ensotek/shared-backend/modules/_shared/patch-schema";
 
 export const signupBody = z.object({
   email: z.string().email(),
@@ -16,12 +17,11 @@ export const signupBody = z.object({
   options: z
     .object({
       emailRedirectTo: z.string().url().optional(),
-      data: z
+      data: patchOf(z
         .object({
           full_name: z.string().trim().min(2).max(100).optional(),
           phone: z.string().trim().min(6).max(50).optional(),
-        })
-        .partial()
+        }))
         .optional(),
     })
     .optional(),
@@ -51,7 +51,7 @@ export const adminListQuery = z.object({
 
 export const adminRoleBody = z
   .object({
-    user_id: z.string().uuid().optional(),
+    user_id: z.string().guid().optional(),
     email: z.string().email().optional(),
     role: z.enum(["admin", "moderator", "user"]),
   })

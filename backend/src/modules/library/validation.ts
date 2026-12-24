@@ -2,6 +2,7 @@
 // =============================================================
 
 import { z } from 'zod';
+import { patchOf } from '@ensotek/shared-backend/modules/_shared/patch-schema';
 
 /* ------- shared ------- */
 export const boolLike = z.union([
@@ -84,8 +85,8 @@ export const libraryListQuerySchema = z.object({
   type: z.string().min(1).max(32).optional(),
 
   // category relations
-  category_id: z.string().uuid().optional(),
-  sub_category_id: z.string().uuid().optional(),
+  category_id: z.string().guid().optional(),
+  sub_category_id: z.string().guid().optional(),
 
   // category module_key filter
   module_key: z.string().max(100).optional(),
@@ -118,8 +119,8 @@ export const upsertLibraryParentBodySchema = z.object({
   type: z.string().min(1).max(32).optional().default('other'),
 
   // kategori bağları (categories / sub_categories)
-  category_id: z.string().uuid().nullable().optional(),
-  sub_category_id: z.string().uuid().nullable().optional(),
+  category_id: z.string().guid().nullable().optional(),
+  sub_category_id: z.string().guid().nullable().optional(),
 
   featured: boolLike.optional().default(false),
   is_published: boolLike.optional().default(false),
@@ -139,7 +140,7 @@ export const upsertLibraryParentBodySchema = z.object({
 });
 export type UpsertLibraryParentBody = z.infer<typeof upsertLibraryParentBodySchema>;
 
-export const patchLibraryParentBodySchema = upsertLibraryParentBodySchema.partial();
+export const patchLibraryParentBodySchema = patchOf(upsertLibraryParentBodySchema);
 export type PatchLibraryParentBody = z.infer<typeof patchLibraryParentBodySchema>;
 
 /* ============== I18N (library_i18n) ============== */
@@ -168,7 +169,7 @@ export const upsertLibraryI18nBodySchema = z.object({
   meta_keywords: z.string().max(255).optional(),
 
   /** create: aynı içeriği tüm dillere kopyala? (default: true) */
-  replicate_all_locales: z.coerce.boolean().default(true).optional(),
+  replicate_all_locales: z.coerce.boolean().optional(),
 });
 export type UpsertLibraryI18nBody = z.infer<typeof upsertLibraryI18nBodySchema>;
 
@@ -192,7 +193,7 @@ export const patchLibraryI18nBodySchema = z.object({
   meta_keywords: z.string().max(255).optional(),
 
   /** patch: tüm dillere uygula? (default: false) */
-  apply_all_locales: z.coerce.boolean().default(false).optional(),
+  apply_all_locales: z.coerce.boolean().optional(),
 });
 export type PatchLibraryI18nBody = z.infer<typeof patchLibraryI18nBodySchema>;
 
@@ -227,8 +228,8 @@ const upsertLibraryImageBodyBase = z.object({
   caption: z.string().max(500).nullable().optional(),
   locale: LOCALE_SCHEMA.optional(),
 
-  replicate_all_locales: z.coerce.boolean().default(true).optional(),
-  apply_all_locales: z.coerce.boolean().default(false).optional(),
+  replicate_all_locales: z.coerce.boolean().optional(),
+  apply_all_locales: z.coerce.boolean().optional(),
 });
 
 /** UPSERT: en az bir görsel referansı şart */
@@ -244,7 +245,7 @@ export const upsertLibraryImageBodySchema = upsertLibraryImageBodyBase.superRefi
 export type UpsertLibraryImageBody = z.infer<typeof upsertLibraryImageBodySchema>;
 
 /** PATCH: kısmi güncelleme */
-export const patchLibraryImageBodySchema = upsertLibraryImageBodyBase.partial();
+export const patchLibraryImageBodySchema = patchOf(upsertLibraryImageBodyBase);
 export type PatchLibraryImageBody = z.infer<typeof patchLibraryImageBodySchema>;
 
 /* ============== FILES (library_files) ============== */
@@ -312,11 +313,10 @@ export type UpsertLibraryFileBody = z.infer<typeof upsertLibraryFileBodySchema>;
  * - tags null ile temizlenebilir
  * - dosya referansı zorunlu DEĞİL (metadata update)
  */
-export const patchLibraryFileBodySchema = upsertLibraryFileBodyBase
+export const patchLibraryFileBodySchema = patchOf(upsertLibraryFileBodyBase
   .extend({
     name: z.string().min(1).max(255).optional(),
     tags: z.array(z.string().max(100)).max(100).nullable().optional(),
-  })
-  .partial();
+  }));
 
 export type PatchLibraryFileBody = z.infer<typeof patchLibraryFileBodySchema>;

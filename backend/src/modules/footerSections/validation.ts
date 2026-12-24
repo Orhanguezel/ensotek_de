@@ -3,6 +3,7 @@
 // ===================================================================
 
 import { z } from "zod";
+import { patchOf } from "@ensotek/shared-backend/modules/_shared/patch-schema";
 import { LOCALES } from "@/core/i18n";
 
 export const boolLike = z.union([
@@ -45,7 +46,7 @@ export type UpsertFooterSectionParentBody = z.infer<
   typeof upsertFooterSectionParentBodySchema
 >;
 export const patchFooterSectionParentBodySchema =
-  upsertFooterSectionParentBodySchema.partial();
+  patchOf(upsertFooterSectionParentBodySchema);
 export type PatchFooterSectionParentBody = z.infer<
   typeof patchFooterSectionParentBodySchema
 >;

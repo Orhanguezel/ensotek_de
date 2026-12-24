@@ -15,7 +15,7 @@ import FallbackFour from "public/img/brand/4.png";
 import FallbackFive from "public/img/brand/5.png";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper";
+import { Autoplay } from "swiper/modules";
 import "swiper/css";
 
 const fallbackImages = [FallbackOne, FallbackTwo, FallbackThree, FallbackFour, FallbackFive];

@@ -11,7 +11,7 @@ import FallbackOne from "public/img/recent/slider/1.png";
 import FallbackTwo from "public/img/recent/slider/2.png";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
 import { resolveMediaUrl } from "@/lib/media";
 

@@ -44,6 +44,9 @@ export const seoSchema = z
 
 export type SeoObject = z.infer<typeof seoSchema>;
 
+/** Kayıtta olmayan bölüm şemanın değil sitenin varsayılanını alır (zod 4 `.partial()` varsayılanı doldurur). */
+const storedSeoSchema = seoSchema.extend({  }).partial();
+
 export const siteMetaDefaultSchema = z
   .object({
     title: nonEmpty,
@@ -74,7 +77,7 @@ export function parseSeoFromSettings(input: unknown): Partial<SeoObject> {
   if (input === null || input === undefined) return {};
   const raw = tryParseJson(input);
   try {
-    return seoSchema.partial().parse(raw) as Partial<SeoObject>;
+    return storedSeoSchema.parse(raw) as Partial<SeoObject>;
   } catch {
     return {};
   }

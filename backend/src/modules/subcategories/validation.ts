@@ -2,6 +2,7 @@
 // FILE: src/modules/subcategories/validation.ts
 // =============================================================
 import { z } from 'zod';
+import { patchOf } from '@ensotek/shared-backend/modules/_shared/patch-schema';
 import { LOCALES } from '@/core/i18n';
 
 const emptyToNull = <T extends z.ZodTypeAny>(schema: T) =>
@@ -23,8 +24,8 @@ export const boolLike = z.union([
 
 const baseSubCategorySchema = z
   .object({
-    id: z.string().uuid().optional(),
-    category_id: z.string().uuid(),
+    id: z.string().guid().optional(),
+    category_id: z.string().guid(),
 
     // 🌍 Çok dilli – yoksa ilk locale
     locale: z.string().min(2).max(8).default(LOCALES[0]),
@@ -57,7 +58,7 @@ export const subCategoryCreateSchema = baseSubCategorySchema;
  *  - partial: tüm alanlar opsiyonel
  *  - Boş PATCH → no-op (categories ile uyumlu)
  */
-export const subCategoryUpdateSchema = baseSubCategorySchema.partial();
+export const subCategoryUpdateSchema = patchOf(baseSubCategorySchema);
 
 export type SubCategoryCreateInput = z.infer<typeof subCategoryCreateSchema>;
 export type SubCategoryUpdateInput = z.infer<typeof subCategoryUpdateSchema>;
@@ -66,7 +67,7 @@ export type SubCategoryUpdateInput = z.infer<typeof subCategoryUpdateSchema>;
 export const subCategorySetImageSchema = z
   .object({
     /** null/undefined ⇒ görseli kaldır */
-    asset_id: z.string().uuid().nullable().optional(),
+    asset_id: z.string().guid().nullable().optional(),
     /** alt gelirse güncellenir; null/"" ⇒ alt temizlenir */
     alt: emptyToNull(z.string().max(255).optional().nullable()),
   })

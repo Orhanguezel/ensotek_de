@@ -17,7 +17,7 @@ export type JsonLike =
   | { [k: string]: JsonLike };
 
 export const jsonLike: z.ZodType<JsonLike> = z.lazy(() =>
-  z.union([jsonLiteral, z.array(jsonLike), z.record(jsonLike)]),
+  z.union([jsonLiteral, z.array(jsonLike), z.record(z.string(), jsonLike)]),
 );
 
 export const siteSettingUpsertSchema = z.object({

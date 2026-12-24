@@ -92,7 +92,7 @@ export type PatchCatalogAdminBody = z.infer<typeof patchCatalogAdminBodySchema>;
  * ------------------------------------------------------------- */
 
 export const catalogIdParamsSchema = z.object({
-  id: z.string().uuid(),
+  id: z.string().guid(),
 });
 
 export type CatalogIdParams = z.infer<typeof catalogIdParamsSchema>;

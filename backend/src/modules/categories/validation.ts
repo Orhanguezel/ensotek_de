@@ -2,6 +2,7 @@
 // FILE: src/modules/categories/validation.ts
 // =============================================================
 import { z } from 'zod';
+import { patchOf } from '@ensotek/shared-backend/modules/_shared/patch-schema';
 import { boolLike, emptyToNull, urlOrRelativePath, UUID36 } from '@/modules/_shared/validation';
 
 /**
@@ -10,7 +11,7 @@ import { boolLike, emptyToNull, urlOrRelativePath, UUID36 } from '@/modules/_sha
  */
 const baseCategorySchema = z
   .object({
-    id: z.string().uuid().optional(),
+    id: z.string().guid().optional(),
 
     /** Çoklu dil (i18n tablosu için) */
     locale: z.string().min(2).max(8),
@@ -58,7 +59,7 @@ export const categoryCreateSchema = baseCategorySchema.superRefine((data, ctx) =
 /**
  * UPDATE şeması (PATCH / PUT)
  */
-export const categoryUpdateSchema = baseCategorySchema.partial().superRefine((data, ctx) => {
+export const categoryUpdateSchema = patchOf(baseCategorySchema).superRefine((data, ctx) => {
   if ('parent_id' in (data as Record<string, unknown>)) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,

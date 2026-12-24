@@ -26,7 +26,7 @@ export const newsletterSubscribeSchema = z.object({
   email: z.string().email().max(255),
   locale: LOCALE_ENUM.optional(), // body'den gelirse header'dan önce
   // İleride ekstra alan eklemek istersen (ör. "source", "tags") buraya ekleyebilirsin.
-  meta: z.record(z.any()).optional(),
+  meta: z.record(z.string(), z.any()).optional(),
 });
 
 /**
@@ -61,7 +61,7 @@ export const newsletterAdminUpdateSchema = z.object({
   verified: boolLike.optional(),
   subscribed: boolLike.optional(), // true → aktif, false → unsubscribed_at now
   locale: LOCALE_ENUM.optional(),
-  meta: z.record(z.any()).nullable().optional(),
+  meta: z.record(z.string(), z.any()).nullable().optional(),
 });
 
 // ---------- Types ----------

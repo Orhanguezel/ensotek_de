@@ -192,11 +192,7 @@ export const AuditGeoMap: React.FC<Props> = ({ items, cities = [], loading }) =>
                         );
                       }}
                       onMouseLeave={() => setTooltip(null)}
-                      style={{
-                        default: { outline: "none" },
-                        hover: { fill: count > 0 ? "#f59e0b" : "#f1f5f9", outline: "none" },
-                        pressed: { outline: "none" },
-                      }}
+                      className={`outline-none ${count > 0 ? "hover:[fill:#f59e0b]" : "hover:[fill:#f1f5f9]"}`}
                     />
                   );
                 })

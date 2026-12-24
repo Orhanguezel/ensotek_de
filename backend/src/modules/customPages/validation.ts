@@ -6,6 +6,7 @@
 // =============================================================
 
 import { z } from 'zod';
+import { patchOf } from '@ensotek/shared-backend/modules/_shared/patch-schema';
 import { normalizeLocale } from '@/core/i18n';
 
 export const boolLike = z.union([
@@ -96,8 +97,8 @@ export const customPageListQuerySchema = z.object({
   slug: z.string().optional(),
   select: z.string().optional(),
 
-  category_id: z.string().uuid().optional(),
-  sub_category_id: z.string().uuid().optional(),
+  category_id: z.string().guid().optional(),
+  sub_category_id: z.string().guid().optional(),
 
   /** parent filter */
   module_key: MODULE_KEY.optional(),
@@ -128,13 +129,13 @@ export const upsertCustomPageParentBodySchema = z.object({
   images: UrlArrayLike.optional(),
   storage_image_ids: UuidArrayLike.optional(),
 
-  category_id: z.string().uuid().nullable().optional(),
-  sub_category_id: z.string().uuid().nullable().optional(),
+  category_id: z.string().guid().nullable().optional(),
+  sub_category_id: z.string().guid().nullable().optional(),
 });
 
 export type UpsertCustomPageParentBody = z.infer<typeof upsertCustomPageParentBodySchema>;
 
-export const patchCustomPageParentBodySchema = upsertCustomPageParentBodySchema.partial();
+export const patchCustomPageParentBodySchema = patchOf(upsertCustomPageParentBodySchema);
 export type PatchCustomPageParentBody = z.infer<typeof patchCustomPageParentBodySchema>;
 
 /** i18n create/update */
@@ -187,8 +188,8 @@ export const upsertCustomPageBodySchema = upsertCustomPageI18nBodySchema.extend(
   featured_image: URL2000_OR_EMPTY.nullable().optional(),
   featured_image_asset_id: UUID36_OR_EMPTY.nullable().optional(),
 
-  category_id: z.string().uuid().nullable().optional(),
-  sub_category_id: z.string().uuid().nullable().optional(),
+  category_id: z.string().guid().nullable().optional(),
+  sub_category_id: z.string().guid().nullable().optional(),
 
   display_order: z.coerce.number().int().min(0).optional(),
   order_num: z.coerce.number().int().min(0).optional(),
@@ -212,8 +213,8 @@ export const patchCustomPageBodySchema = patchCustomPageI18nBodySchema.extend({
   featured_image: URL2000_OR_EMPTY.nullable().optional(),
   featured_image_asset_id: UUID36_OR_EMPTY.nullable().optional(),
 
-  category_id: z.string().uuid().nullable().optional(),
-  sub_category_id: z.string().uuid().nullable().optional(),
+  category_id: z.string().guid().nullable().optional(),
+  sub_category_id: z.string().guid().nullable().optional(),
 
   display_order: z.coerce.number().int().min(0).optional(),
   order_num: z.coerce.number().int().min(0).optional(),

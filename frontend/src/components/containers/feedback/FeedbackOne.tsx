@@ -8,7 +8,7 @@ import { reviewsService } from "@/features/reviews/reviews.service";
 import type { CreateReviewRequest } from "@/features/reviews/reviews.type";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation } from "swiper";
+import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";

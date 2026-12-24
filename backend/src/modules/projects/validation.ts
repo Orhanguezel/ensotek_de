@@ -3,6 +3,7 @@
 // Ensotek endüstriyel proje alanları
 // ---------------------------------------------------------------------
 import { z } from 'zod';
+import { patchOf } from '@ensotek/shared-backend/modules/_shared/patch-schema';
 import { boolLike, LOCALE_ENUM, REL_OR_URL } from '@/modules/_shared';
 
 
@@ -63,7 +64,7 @@ export const upsertProjectParentBodySchema = z.object({
 });
 export type UpsertProjectParentBody = z.infer<typeof upsertProjectParentBodySchema>;
 
-export const patchProjectParentBodySchema = upsertProjectParentBodySchema.partial();
+export const patchProjectParentBodySchema = patchOf(upsertProjectParentBodySchema);
 export type PatchProjectParentBody = z.infer<typeof patchProjectParentBodySchema>;
 
 /* ================= I18N (projects_i18n) ================= */

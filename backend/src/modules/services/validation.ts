@@ -2,6 +2,7 @@
 // =============================================================
 
 import { z } from "zod";
+import { patchOf } from "@ensotek/shared-backend/modules/_shared/patch-schema";
 
 /* ------- shared ------- */
 export const boolLike = z.union([
@@ -62,8 +63,8 @@ export const serviceListQuerySchema = z.object({
   type: ServiceTypeEnum.optional(),
 
   // category relations
-  category_id: z.string().uuid().optional(),
-  sub_category_id: z.string().uuid().optional(),
+  category_id: z.string().guid().optional(),
+  sub_category_id: z.string().guid().optional(),
 
   featured: boolLike.optional(),
   is_active: boolLike.optional(),
@@ -80,8 +81,8 @@ export const upsertServiceParentBodySchema = z.object({
   type: ServiceTypeEnum.optional().default("other"),
 
   // kategori bağları (categories / sub_categories)
-  category_id: z.string().uuid().nullable().optional(),
-  sub_category_id: z.string().uuid().nullable().optional(),
+  category_id: z.string().guid().nullable().optional(),
+  sub_category_id: z.string().guid().nullable().optional(),
 
   featured: boolLike.optional().default(false),
   is_active: boolLike.optional().default(true),
@@ -97,7 +98,7 @@ export const upsertServiceParentBodySchema = z.object({
 });
 export type UpsertServiceParentBody = z.infer<typeof upsertServiceParentBodySchema>;
 
-export const patchServiceParentBodySchema = upsertServiceParentBodySchema.partial();
+export const patchServiceParentBodySchema = patchOf(upsertServiceParentBodySchema);
 export type PatchServiceParentBody = z.infer<typeof patchServiceParentBodySchema>;
 
 /* ------- i18n (service) ------- */
@@ -127,7 +128,7 @@ export const upsertServiceI18nBodySchema = z.object({
   meta_keywords: z.string().max(255).optional(),
 
   /** create: aynı içeriği tüm dillere kopyala? (default: true) */
-  replicate_all_locales: z.coerce.boolean().default(true).optional(),
+  replicate_all_locales: z.coerce.boolean().optional(),
 });
 export type UpsertServiceI18nBody = z.infer<typeof upsertServiceI18nBodySchema>;
 
@@ -154,7 +155,7 @@ export const patchServiceI18nBodySchema = z.object({
   meta_keywords: z.string().max(255).optional(),
 
   /** patch: tüm dillere uygula? (default: false) */
-  apply_all_locales: z.coerce.boolean().default(false).optional(),
+  apply_all_locales: z.coerce.boolean().optional(),
 });
 export type PatchServiceI18nBody = z.infer<typeof patchServiceI18nBodySchema>;
 
@@ -184,10 +185,10 @@ const upsertServiceImageBodyBase = z.object({
   locale: LOCALE_SCHEMA.optional(),
 
   /** create: tüm dillere kopyala? */
-  replicate_all_locales: z.coerce.boolean().default(true).optional(),
+  replicate_all_locales: z.coerce.boolean().optional(),
 
   /** patch: tüm dillere uygula? */
-  apply_all_locales: z.coerce.boolean().default(false).optional(),
+  apply_all_locales: z.coerce.boolean().optional(),
 });
 
 /** UPSERT: en az bir görsel referansı şart */
@@ -203,5 +204,5 @@ export const upsertServiceImageBodySchema = upsertServiceImageBodyBase.superRefi
 export type UpsertServiceImageBody = z.infer<typeof upsertServiceImageBodySchema>;
 
 /** PATCH: kısmi güncelleme, görsel zorunluluğu yok */
-export const patchServiceImageBodySchema = upsertServiceImageBodyBase.partial();
+export const patchServiceImageBodySchema = patchOf(upsertServiceImageBodyBase);
 export type PatchServiceImageBody = z.infer<typeof patchServiceImageBodySchema>;
