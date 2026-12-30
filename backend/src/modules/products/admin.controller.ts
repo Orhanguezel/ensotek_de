@@ -402,23 +402,23 @@ export const adminUpdateProduct: RouteHandler = async (req, reply) => {
     if (meta_description !== undefined) i18nPatch.meta_description = meta_description;
 
     if (Object.keys(i18nPatch).length > 1) {
-      const updated = await db
-        .update(productI18n)
-        .set(i18nPatch)
-        .where(and(eq(productI18n.product_id, id), eq(productI18n.locale, baseLocale)));
-
-      if ((updated as any).rowsAffected === 0) {
+      if (curRow.i) {
+        await db
+          .update(productI18n)
+          .set(i18nPatch)
+          .where(and(eq(productI18n.product_id, id), eq(productI18n.locale, baseLocale)));
+      } else {
         await db.insert(productI18n).values({
           product_id: id,
           locale: baseLocale,
-          title: title ?? curRow.i?.title ?? '',
-          slug: slug ?? curRow.i?.slug ?? '',
-          description: description ?? curRow.i?.description ?? null,
-          alt: alt ?? curRow.i?.alt ?? null,
-          tags: tags ?? curRow.i?.tags ?? [],
-          specifications: specifications ?? curRow.i?.specifications ?? null,
-          meta_title: meta_title ?? curRow.i?.meta_title ?? null,
-          meta_description: meta_description ?? curRow.i?.meta_description ?? null,
+          title: title ?? '',
+          slug: slug ?? '',
+          description: description ?? null,
+          alt: alt ?? null,
+          tags: tags ?? [],
+          specifications: specifications ?? null,
+          meta_title: meta_title ?? null,
+          meta_description: meta_description ?? null,
           created_at: now,
           updated_at: now,
         } as any);
