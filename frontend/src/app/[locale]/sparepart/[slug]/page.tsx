@@ -5,6 +5,7 @@ import Layout from "@/components/layout/Layout";
 import ProductDetail from "@/components/containers/product/ProductDetail";
 import { fetchProductBySlug } from "@/i18n/server";
 import { canonicalFor, languagesMap } from "@/seo/alternates";
+import ProductJsonLd from "@/seo/ProductJsonLd";
 
 interface Props {
   params: Promise<{
@@ -37,6 +38,7 @@ const SparepartDetailPage = async ({ params }: Props) => {
 
   return (
     <Layout header={1} footer={1}>
+      <ProductJsonLd item={item} locale={locale} section="sparepart" />
       <ProductDetail initialData={item} slug={slug} itemType="sparepart" basePath="/sparepart" />
     </Layout>
   );

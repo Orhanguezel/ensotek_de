@@ -5,8 +5,7 @@ import Layout from "@/components/layout/Layout";
 import ProductDetail from "@/components/containers/product/ProductDetail";
 import { fetchProductBySlug } from "@/i18n/server";
 import { canonicalFor, languagesMap } from "@/seo/alternates";
-import JsonLd from "@/seo/JsonLd";
-import { graph, product } from "@/seo/jsonld";
+import ProductJsonLd from "@/seo/ProductJsonLd";
 
 interface Props {
   params: Promise<{
@@ -37,17 +36,9 @@ const ProductDetailPage = async ({ params }: Props) => {
   if (!item) notFound();
   if (item.slug && item.slug !== slug) permanentRedirect(`/${locale}/product/${encodeURIComponent(item.slug)}`);
 
-  const productLd = graph([
-    product({
-      name: item.title || slug,
-      description: item.meta_description || item.description?.replace(/<[^>]*>/g, '').slice(0, 180) || undefined,
-      brand: "Ensotek",
-    }),
-  ]);
-
   return (
     <Layout header={1} footer={1}>
-      <JsonLd data={productLd} id="product-jsonld" />
+      <ProductJsonLd item={item} locale={locale} section="product" />
       <ProductDetail initialData={item} slug={slug} itemType="product" basePath="/product" />
     </Layout>
   );

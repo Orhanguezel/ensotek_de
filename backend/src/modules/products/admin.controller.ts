@@ -17,6 +17,7 @@ import {
   type ProductSetImagesInput,
 } from './validation';
 import { buildPublicUrl } from '@/modules/storage/_util';
+import { mediaAssetIds, mediaUpdate } from '@ensotek/shared-backend/modules/products/product-media';
 
 // ✅ single source locale helpers
 import { getEffectiveLocale, getLocalesForCreate, normalizeLocale } from './i18n';
@@ -355,33 +356,14 @@ export const adminUpdateProduct: RouteHandler = async (req, reply) => {
       ...basePatch
     } = patch;
 
-    const coverId = patch.storage_asset_id ?? curMerged.storage_asset_id ?? null;
-    const galleryIds = patch.storage_image_ids ?? (curMerged.storage_image_ids as string[]) ?? [];
-
-    const urlMap = await urlsForAssets([...(coverId ? [coverId] : []), ...galleryIds]);
-
-    const image_url =
-      patch.storage_asset_id !== undefined || patch.image_url !== undefined
-        ? coverId
-          ? urlMap[coverId] ?? patch.image_url ?? null
-          : patch.image_url ?? null
-        : curMerged.image_url;
-
-    const images =
-      patch.storage_image_ids !== undefined
-        ? (galleryIds.map((aid: string) => urlMap[aid]).filter(Boolean) as string[])
-        : patch.images !== undefined
-          ? (patch.images as string[])
-          : (curMerged.images as string[]);
+    const { coverId, galleryIds } = mediaAssetIds(patch, curMerged);
+    const media = mediaUpdate(patch, curMerged, await urlsForAssets([...(coverId ? [coverId] : []), ...galleryIds]));
 
     const now = new Date();
 
     const baseUpdate: any = {
       ...basePatch,
-      storage_asset_id: coverId,
-      image_url,
-      storage_image_ids: galleryIds,
-      images,
+      ...media,
       updated_at: now,
     };
 
