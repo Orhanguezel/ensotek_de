@@ -531,8 +531,7 @@
       "title": "Our Products",
       "description": "Discover our products designed for industrial cooling systems.",
       "viewAll": "View All",
-      "productsLabel": "Products",
-      "fallbackAlt": "Product"
+      "productsLabel": "Products"
     },
     "work": {
       "subtitle": "HOW IT WORKS",
@@ -545,12 +544,7 @@
       "subtitle": "CUSTOMER FEEDBACK",
       "title": "What our customers say about us",
       "descriptionOne": "Real user feedback helps us continuously improve our products and services.",
-      "descriptionTwo": "We focus on long-term partnerships and measurable value creation.",
-      "findMoreReviewsOn": "Find more reviews on",
-      "reviewsLabel": "Reviews",
-      "valuedCustomer": "Valued Customer",
       "anonymous": "Anonymous",
-      "staticReviewComment": "With the right strategy and technical execution, we achieved visible and measurable growth in a short time.",
       "prev": "Previous review",
       "next": "Next review",
       "writeReview": "Write a Review",
@@ -560,11 +554,13 @@
       "fieldRating": "Rating",
       "fieldComment": "Comment",
       "sending": "Sending...",
-      "successMessage": "Thank you. Your review has been submitted.",
+      "successMessage": "Thank you. Your review will be published once it has been checked.",
       "errorName": "Please enter your name.",
       "errorEmail": "Please enter a valid email.",
       "errorComment": "Please enter your comment.",
-      "errorGeneric": "Could not submit your review. Please try again."
+      "errorGeneric": "Could not submit your review. Please try again.",
+      "emptyTitle": "Share your experience with us",
+      "emptyDescription": "Your opinion of Ensotek products and services matters to us. Your review will appear on this page once it has been checked."
     },
     "blog": {
       "subtitle": "BLOG POSTS",
@@ -872,6 +868,9 @@
     "ctaTitle": "Have a project in mind?",
     "ctaSubtitle": "Let us help you realize your vision.",
     "ctaButton": "Get in Touch",
-    "gallery": "Gallery"
+    "gallery": "Gallery",
+    "viewDetails": "View details",
+    "client": "Client",
+    "location": "Location"
   }
 }

@@ -4,7 +4,6 @@ export interface Review {
   target_type: string;       // 'product' | 'service' | etc.
   target_id: string;
   name: string;
-  email: string;
   rating: number;            // 1-5
   is_active: boolean;
   is_approved: boolean;

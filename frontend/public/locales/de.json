@@ -398,7 +398,7 @@
     "home_description": "Ensotek ist ein führender Hersteller von Kühltürmen, Wärmetauschern und industriellen Kühlsystemen. Hohe Effizienz, zuverlässige Lösungen.",
     "services_title": "Dienstleistungen",
     "services_description": "Professionelle Wartungs-, Reparatur- und Beratungsdienstleistungen von Ensotek für industrielle Kühlsysteme.",
-    "products_title": "Wasserkühlturme",
+    "products_title": "Wasserkühltürme",
     "products_description": "Entdecken Sie die breite Palette an Kühltürmen, Wärmetauschern und industriellen Kühlprodukten von Ensotek.",
     "blog_title": "Blog",
     "blog_description": "Die neuesten Artikel, technischen Einblicke und Branchennachrichten von Ensotek.",
@@ -465,15 +465,15 @@
     "choose": {
       "subtitle": "WARUM WIR",
       "title": "Unsere Mission ist es, Ihrem Unternehmen eine klarere Perspektive zu geben",
-      "categoryDescriptionFallback": "Innovative Kuhllosungen fur industrielle Effizienz.",
+      "categoryDescriptionFallback": "Innovative Kühllösungen für industrielle Effizienz.",
       "staticItems": {
         "item1": {
           "title": "Kostenlose Barauszahlung",
           "description": "Wir bieten schnelle und sichere Transaktionen mit einer starken Infrastruktur."
         },
         "item2": {
-          "title": "Krypto-Unterstutzung",
-          "description": "Wir liefern moderne und flexible Integrationen fur digitale Assets."
+          "title": "Krypto-Unterstützung",
+          "description": "Wir liefern moderne und flexible Integrationen für digitale Assets."
         },
         "item3": {
           "title": "24/7 Kundensupport",
@@ -495,11 +495,11 @@
       "staticItems": {
         "item1": {
           "title": "IT-Management",
-          "description": "Wir optimieren Ihre Ablaufe Ende-zu-Ende fur nachhaltiges Wachstum."
+          "description": "Wir optimieren Ihre Abläufe Ende-zu-Ende für nachhaltiges Wachstum."
         },
         "item2": {
           "title": "Datensicherheit",
-          "description": "Wir schutzen Ihre kritischen Daten mit modernen Sicherheitsstandards."
+          "description": "Wir schützen Ihre kritischen Daten mit modernen Sicherheitsstandards."
         },
         "item3": {
           "title": "Unternehmensberatung",
@@ -507,14 +507,14 @@
         },
         "item4": {
           "title": "QA und Testing",
-          "description": "Wir etablieren Testprozesse, die Qualitat steigern und Risiken senken."
+          "description": "Wir etablieren Testprozesse, die Qualität steigern und Risiken senken."
         }
       }
     },
     "software": {
       "subtitle": "WIR ENTWICKELN SOFTWARE FUR IHRE INDIVIDUELLEN ANFORDERUNGEN",
       "title": "Wir entwickeln Ihr Unternehmen aus interner und externer Kundensicht weiter",
-      "description": "Wir bauen Losungen, die messbare Gewinne in Produkt-, Prozess- und Technologiebereichen liefern.",
+      "description": "Wir bauen Lösungen, die messbare Gewinne in Produkt-, Prozess- und Technologiebereichen liefern.",
       "featureOne": "Skalierbares Setup, voll kompatibel mit Ihren bestehenden Systemen.",
       "featureTwo": "Modulare Softwarearchitektur, exakt auf Ihren Bedarf zugeschnitten.",
       "cta": "7 TAGE KOSTENLOS TESTEN",
@@ -529,28 +529,22 @@
     },
     "productsShowcase": {
       "title": "Unsere Produkte",
-      "description": "Entdecken Sie unsere Produkte fur industrielle Kuhlsysteme.",
+      "description": "Entdecken Sie unsere Produkte für industrielle Kühlsysteme.",
       "viewAll": "Alle anzeigen",
-      "productsLabel": "Produkte",
-      "fallbackAlt": "Produkt"
+      "productsLabel": "Produkte"
     },
     "work": {
       "subtitle": "SO FUNKTIONIERT ES",
       "title": "Einfacher Einrichtungsprozess",
-      "description": "Wir folgen einem einfachen and effektiven Ablauf, damit Ihre Teams schnell starten konnen.",
+      "description": "Wir folgen einem einfachen und effektiven Ablauf, damit Ihre Teams schnell starten können.",
       "itemTitle": "Software installieren",
-      "itemDescription": "Vom Setup bis zum Go-live unterstutzen wir jeden Schritt mit Expertenwissen."
+      "itemDescription": "Vom Setup bis zum Go-live unterstützen wir jeden Schritt mit Expertenwissen."
     },
     "feedback": {
       "subtitle": "KUNDENFEEDBACK",
-      "title": "Was unsere Kunden uber uns sagen",
+      "title": "Was unsere Kunden über uns sagen",
       "descriptionOne": "Echtes Nutzerfeedback hilft uns, Produkte und Services kontinuierlich zu verbessern.",
-      "descriptionTwo": "Wir fokussieren uns auf langfristige Partnerschaften und messbare Wertschopfung.",
-      "findMoreReviewsOn": "Weitere Bewertungen finden Sie auf",
-      "reviewsLabel": "Bewertungen",
-      "valuedCustomer": "Geschatzter Kunde",
       "anonymous": "Anonym",
-      "staticReviewComment": "Mit der richtigen Strategie und technischer Umsetzung haben wir in kurzer Zeit sichtbares und messbares Wachstum erreicht.",
       "prev": "Vorherige Bewertung",
       "next": "Nächste Bewertung",
       "writeReview": "Bewertung schreiben",
@@ -560,21 +554,23 @@
       "fieldRating": "Bewertung",
       "fieldComment": "Kommentar",
       "sending": "Wird gesendet...",
-      "successMessage": "Vielen Dank. Ihre Bewertung wurde gesendet.",
+      "successMessage": "Vielen Dank. Ihre Bewertung wird nach Prüfung veröffentlicht.",
       "errorName": "Bitte geben Sie Ihren Namen ein.",
       "errorEmail": "Bitte geben Sie eine gültige E-Mail ein.",
       "errorComment": "Bitte geben Sie Ihren Kommentar ein.",
-      "errorGeneric": "Bewertung konnte nicht gesendet werden. Bitte erneut versuchen."
+      "errorGeneric": "Bewertung konnte nicht gesendet werden. Bitte erneut versuchen.",
+      "emptyTitle": "Teilen Sie Ihre Erfahrung mit uns",
+      "emptyDescription": "Ihre Meinung zu den Produkten und Leistungen von Ensotek ist uns wichtig. Ihre Bewertung wird nach Prüfung auf dieser Seite veröffentlicht."
     },
     "blog": {
       "subtitle": "BLOG-BEITRAGE",
-      "title": "Lesen Sie die neuesten Beitrage",
-      "description": "Bleiben Sie auf dem Laufenden zu Trends und technischen Einblicken in industriellen Kuhlsystemen.",
-      "empty": "Noch keine Blogbeitrage gefunden."
+      "title": "Lesen Sie die neuesten Beiträge",
+      "description": "Bleiben Sie auf dem Laufenden zu Trends und technischen Einblicken in industriellen Kühlsystemen.",
+      "empty": "Noch keine Blogbeiträge gefunden."
     },
     "customPage": {
       "share": "TEILEN",
-      "like": "Gefallt mir",
+      "like": "Gefällt mir",
       "liked": "Gefällt mir",
       "likeCount": "{count} Personen gefällt das",
       "comments": "Kommentare",
@@ -594,11 +590,11 @@
       "summaryFallback": "...",
       "pageNotFound": "Seite nicht gefunden",
       "returnHome": "Zur Startseite",
-      "backToTeam": "Zuruck zum Team",
+      "backToTeam": "Zurück zum Team",
       "teamProfile": "Teamprofil",
       "shareProfile": "Profil teilen",
       "quickContact": "Schnellkontakt",
-      "backToList": "Zuruck zur {module}-Liste",
+      "backToList": "Zurück zur {module}-Liste",
       "relatedTitle": "Weitere {module}",
       "information": "Information",
       "general": "Allgemein",
@@ -612,11 +608,11 @@
       "moduleNames": {
         "blog": "Blog",
         "news": "Nachrichten",
-        "solutions": "Losungen",
+        "solutions": "Lösungen",
         "services": "Leistungen",
-        "about": "uber-uns",
+        "about": "Über uns",
         "missionVision": "mission-vision",
-        "quality": "qualitat",
+        "quality": "Qualität",
         "team": "team",
         "faqs": "faq",
         "privacyPolicy": "datenschutz",
@@ -668,7 +664,7 @@
     "news": {
       "subtitle": "NACHRICHTEN",
       "title": "Neueste Nachrichten",
-      "description": "Verfolgen Sie Ensotek-Ankundigungen und Branchenupdates.",
+      "description": "Verfolgen Sie Ensotek-Ankündigungen und Branchenupdates.",
       "empty": "Noch keine Nachrichten gefunden.",
       "readMore": "Mehr Lesen"
     },
@@ -678,16 +674,16 @@
     },
     "solutions": {
       "subtitle": "LOSUNGEN",
-      "title": "Industrielle Losungen",
-      "description": "Entdecken Sie prozess- und kuhltechnische Losungen fur Ihre Anforderungen.",
-      "empty": "Noch keine Losungsinhalte gefunden."
+      "title": "Industrielle Lösungen",
+      "description": "Entdecken Sie prozess- und kühltechnische Lösungen für Ihre Anforderungen.",
+      "empty": "Noch keine Lösungsinhalte gefunden."
     },
     "library": {
       "title": "Bibliothek",
       "detailTitle": "Bibliothek Detail",
       "loading": "Wird geladen...",
       "untitled": "Unbenanntes Dokument",
-      "summaryFallback": "Keine Zusammenfassung verfugbar.",
+      "summaryFallback": "Keine Zusammenfassung verfügbar.",
       "subprefix": "Ensotek",
       "sublabel": "Wissenszentrum",
       "titlePrefix": "Engineering",
@@ -699,8 +695,8 @@
       "viewAll": "Alle Dokumente anzeigen",
       "empty": "Keine Bibliotheksinhalte gefunden.",
       "notFound": "Dokument nicht gefunden.",
-      "backToList": "Zur Bibliotheksliste zuruck",
-      "emptyDetail": "Kein Inhalt fur dieses Dokument gefunden.",
+      "backToList": "Zur Bibliotheksliste zurück",
+      "emptyDetail": "Kein Inhalt für dieses Dokument gefunden.",
       "downloads": "Downloads",
       "downloadFile": "Datei herunterladen",
       "gallery": "Galerie",
@@ -713,7 +709,7 @@
       "wbTemperaturePlaceholder": "Lufttemperatur (°C)",
       "wbHumidityPlaceholder": "Relative Luftfeuchte (%)",
       "wbCalculate": "Berechnen",
-      "wbError": "Bitte geben Sie gultige Werte ein.",
+      "wbError": "Bitte geben Sie gültige Werte ein.",
       "wbResultLabel": "Feuchtkugeltemperatur:",
       "wbResultPlaceholder": "Das Ergebnis wird hier angezeigt."
     },
@@ -828,7 +824,7 @@
     "password_change_submit": "Passwort aktualisieren",
     "password_change_success": "Ihr Passwort wurde aktualisiert.",
     "password_change_error": "Passwort konnte nicht aktualisiert werden.",
-    "chat_requests_title": "Uber Chat Eroffnete Anfragen",
+    "chat_requests_title": "Uber Chat Eröffnete Anfragen",
     "chat_no_requests": "Noch keine Chat-Anfragen vorhanden.",
     "chat_thread": "Thread",
     "chat_updated_at": "Zuletzt Aktualisiert",
@@ -837,7 +833,7 @@
     "chat_actions": "Aktion",
     "chat_view": "Nachrichten Anzeigen",
     "chat_messages_title": "Chat-Nachrichten",
-    "chat_no_messages": "Keine Nachrichten fur diese Anfrage."
+    "chat_no_messages": "Keine Nachrichten für diese Anfrage."
   },
   "references": {
     "title": "Referenzen",
@@ -872,6 +868,9 @@
     "ctaTitle": "Ihr Projekt mit uns",
     "ctaSubtitle": "Interesse an einer Zusammenarbeit? Sprechen Sie uns an.",
     "ctaButton": "Kontakt aufnehmen",
-    "gallery": "Galerie"
+    "gallery": "Galerie",
+    "viewDetails": "Details ansehen",
+    "client": "Kunde",
+    "location": "Standort"
   }
 }

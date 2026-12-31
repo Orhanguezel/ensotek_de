@@ -2,7 +2,8 @@
 // FILE: src/modules/faqs/controller.ts
 // ===================================================================
 
-import type { RouteHandler } from "fastify";
+import type { FastifyRequest, RouteHandler } from "fastify";
+import { pickRequestLocale } from "@ensotek/shared-backend/modules/_shared/request-locale";
 import {
   listFaqs,
   getFaqMergedById,
@@ -12,6 +13,9 @@ import {
   faqListQuerySchema,
   type FaqListQuery,
 } from "./validation";
+
+const requestLocale = (req: FastifyRequest): string =>
+  pickRequestLocale(req, (req.query as { locale?: unknown } | undefined)?.locale, req.defaultLocale);
 
 /** LIST (public) */
 export const listFaqsPublic: RouteHandler<{
@@ -42,7 +46,7 @@ export const listFaqsPublic: RouteHandler<{
     slug: q.slug,
     category_id: q.category_id,
     sub_category_id: q.sub_category_id,
-    locale: (req as any).locale,
+    locale: requestLocale(req),
     defaultLocale: req.defaultLocale,
   });
 
@@ -55,7 +59,7 @@ export const getFaqPublic: RouteHandler<{
   Params: { id: string };
 }> = async (req, reply) => {
   const row = await getFaqMergedById(
-    (req as any).locale,
+    requestLocale(req),
     req.defaultLocale,
     req.params.id,
   );
@@ -72,7 +76,7 @@ export const getFaqBySlugPublic: RouteHandler<{
   Params: { slug: string };
 }> = async (req, reply) => {
   const row = await getFaqMergedBySlug(
-    (req as any).locale,
+    requestLocale(req),
     req.defaultLocale,
     req.params.slug,
   );

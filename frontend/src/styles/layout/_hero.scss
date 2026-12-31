@@ -10,11 +10,14 @@
 // Hero navigation buttons
 .hero__navigation {
 	position: absolute !important;
-	top: 50% !important;
-	transform: translateY(-50%) !important;
-	width: 100% !important;
-	justify-content: space-between !important;
-	padding: 0 30px !important;
+	bottom: 118px !important;
+	left: 0 !important;
+	right: 0 !important;
+	max-width: 1580px;
+	margin: 0 auto;
+	justify-content: flex-end !important;
+	gap: 12px;
+	padding: 0 60px !important;
 	z-index: 100 !important;
 	pointer-events: none !important;
 }
@@ -840,4 +843,4 @@
 		color: #4b4b4b !important;
 		h1, h2, h3 { color: #1a1a1a !important; }
 	}
-}
+}

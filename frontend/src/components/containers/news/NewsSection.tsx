@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useCustomPages } from "@/features/custom-pages/customPages.action";
 import type { CustomPage } from "@/features/custom-pages/customPages.type";
 import { resolveMediaUrl } from "@/lib/media";
+import { excerpt } from "@/utils/excerpt";
 
 
 const NewsSection = () => {
@@ -54,8 +55,8 @@ const NewsSection = () => {
             items.map((item) => {
               const imgSrc = resolveMediaUrl(item.featured_image || item.image_url);
               return (
-              <div key={item.id} className="col-xl-6 col-lg-6">
-                <div className="blog__item-3 mb-30">
+              <div key={item.id} className="col-xl-6 col-lg-6 mb-30">
+                <div className="blog__item-3 h-100">
                   <div className="blog__thumb-3 w-img">
                     <Link href={`/news/${item.slug}`} title={item.title}>
                       {imgSrc ? (
@@ -65,7 +66,7 @@ const NewsSection = () => {
                         width={700}
                         height={420}
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        style={{ width: "100%", height: "auto" }}
+                        style={{ width: "100%", height: "auto", aspectRatio: "5 / 3", objectFit: "cover" }}
                       />
                       ) : (
                         <div style={{ width: '100%', height: '280px', background: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -81,7 +82,7 @@ const NewsSection = () => {
                     <h3>
                       <Link href={`/news/${item.slug}`} title={item.title}>{item.title}</Link>
                     </h3>
-                    <p>{(item.summary || "").replace(/<[^>]*>/g, " ").slice(0, 170)}</p>
+                    <p>{excerpt(item.summary, 170)}</p>
                     <Link className="link-more" href={`/news/${item.slug}`} title={item.title}>
                       {t("readMore")}
                     </Link>

@@ -5,8 +5,9 @@ import type { RouteHandler } from 'fastify';
 import { db } from '@/db/client';
 import { categories, categoryI18n } from './schema';
 import { and, asc, eq, sql, or, like } from 'drizzle-orm';
-import { toBool, toBoolOrUndefined, toInt, normalizeLocale } from '@/modules/_shared';
+import { toBool, toBoolOrUndefined, toInt } from '@/modules/_shared';
 import { LOCALES } from '@/core/i18n';
+import { pickRequestLocale } from '@ensotek/shared-backend/modules/_shared/request-locale';
 import { CATEGORY_VIEW_FIELDS, parseOrder } from './helpers';
 
 /** GET /categories (public) — çok dilli + module_key destekli */
@@ -26,8 +27,7 @@ export const listCategories: RouteHandler<{
   const q = req.query ?? {};
   const conds: any[] = [];
 
-  const rawLocale = typeof q.locale === 'string' && q.locale.trim() ? q.locale.trim() : undefined;
-  const effectiveLocale = normalizeLocale(rawLocale) ?? LOCALES[0];
+  const effectiveLocale = pickRequestLocale(req, q.locale, LOCALES[0]);
 
   if (q.q) {
     const pattern = `%${String(q.q).trim()}%`;
@@ -92,11 +92,7 @@ export const getCategoryById: RouteHandler<{
   Querystring: { locale?: string };
 }> = async (req, reply) => {
   const { id } = req.params;
-  const rawLocale =
-    typeof req.query?.locale === 'string' && req.query.locale.trim()
-      ? req.query.locale.trim()
-      : undefined;
-  const effectiveLocale = normalizeLocale(rawLocale) ?? LOCALES[0];
+  const effectiveLocale = pickRequestLocale(req, req.query?.locale, LOCALES[0]);
 
   const rows = await db
     .select(CATEGORY_VIEW_FIELDS)
@@ -115,11 +111,7 @@ export const getCategoryBySlug: RouteHandler<{
   Querystring?: { locale?: string; module_key?: string };
 }> = async (req, reply) => {
   const { slug } = req.params;
-  const rawLocale =
-    typeof req.query?.locale === 'string' && req.query.locale.trim()
-      ? req.query.locale.trim()
-      : undefined;
-  const effectiveLocale = normalizeLocale(rawLocale) ?? LOCALES[0];
+  const effectiveLocale = pickRequestLocale(req, req.query?.locale, LOCALES[0]);
 
   const moduleKey =
     typeof req.query?.module_key === 'string' && req.query.module_key.trim()

@@ -57,10 +57,14 @@
 		position: absolute;
 		content: "";
 		background: var(--clr-theme-4);
-		height: 780px;
+		height: 100%;
 		z-index: -1;
 		width: 100%;
 		top: 0;
+	}
+	.touch__social a {
+		border-color: rgba(255, 255, 255, 0.5);
+		color: var(--clr-common-white);
 	}
 }
 .touch__left {

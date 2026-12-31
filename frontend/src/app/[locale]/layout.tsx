@@ -213,8 +213,8 @@ export default async function LocaleLayout({
               </AosProvider>
            </AppProviders>
         </NextIntlClientProvider>
+        {/^GTM-[A-Z0-9]+$/.test(gtmId) && <ConsentGate locale={locale}><LeadEvents measurementId={typeof ga4Row?.value === "string" ? ga4Row.value : ""} locale={locale} /><GoogleTagManager gtmId={gtmId} /></ConsentGate>}
       </body>
-      {/^GTM-[A-Z0-9]+$/.test(gtmId) && <ConsentGate locale={locale}><LeadEvents measurementId={typeof ga4Row?.value === "string" ? ga4Row.value : ""} locale={locale} /><GoogleTagManager gtmId={gtmId} /></ConsentGate>}
     </html>
   );
 }

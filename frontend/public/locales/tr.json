@@ -531,8 +531,7 @@
       "title": "Ürünlerimiz",
       "description": "Endüstriyel soğutma sistemleri için geliştirdiğimiz ürünleri inceleyin.",
       "viewAll": "Tümünü Gör",
-      "productsLabel": "Ürünler",
-      "fallbackAlt": "Ürün"
+      "productsLabel": "Ürünler"
     },
     "work": {
       "subtitle": "NASIL ÇALIŞIYOR?",
@@ -545,12 +544,7 @@
       "subtitle": "MÜŞTERİ GÖRÜŞLERİ",
       "title": "Müşterilerimizin bizim hakkımızdaki yorumları",
       "descriptionOne": "Gerçek kullanıcı deneyimleriyle ürün ve hizmetlerimizi sürekli geliştiriyoruz.",
-      "descriptionTwo": "Uzun vadeli iş ortaklıkları kurarak ölçülebilir değer üretmeye odaklanıyoruz.",
-      "findMoreReviewsOn": "Daha fazla yorumu burada inceleyin",
-      "reviewsLabel": "Yorum",
-      "valuedCustomer": "Değerli Müşteri",
       "anonymous": "Anonim",
-      "staticReviewComment": "Doğru strateji ve teknik uygulamalarla kısa sürede görünür ve ölçülebilir büyüme elde ettik.",
       "prev": "Önceki yorum",
       "next": "Sonraki yorum",
       "writeReview": "Yorum Yaz",
@@ -560,11 +554,13 @@
       "fieldRating": "Puan",
       "fieldComment": "Yorum",
       "sending": "Gönderiliyor...",
-      "successMessage": "Teşekkürler. Yorumunuz başarıyla gönderildi.",
+      "successMessage": "Teşekkürler. Yorumunuz incelendikten sonra yayınlanacak.",
       "errorName": "Lütfen adınızı girin.",
       "errorEmail": "Lütfen geçerli bir e-posta girin.",
       "errorComment": "Lütfen yorumunuzu yazın.",
-      "errorGeneric": "Yorum gönderilemedi. Lütfen tekrar deneyin."
+      "errorGeneric": "Yorum gönderilemedi. Lütfen tekrar deneyin.",
+      "emptyTitle": "Deneyiminizi bizimle paylaşın",
+      "emptyDescription": "Ensotek ürün ve hizmetleri hakkındaki görüşünüz bizim için değerli. Yorumunuz incelendikten sonra bu sayfada yayınlanır."
     },
     "blog": {
       "subtitle": "BLOG YAZILARI",
@@ -872,6 +868,9 @@
     "ctaTitle": "Aklınızda bir proje mi var?",
     "ctaSubtitle": "Vizyonunuzu gerçekleştirmenize yardımcı olalım.",
     "ctaButton": "İletişime Geç",
-    "gallery": "Galeri"
+    "gallery": "Galeri",
+    "viewDetails": "Detayları Gör",
+    "client": "Müşteri",
+    "location": "Konum"
   }
 }

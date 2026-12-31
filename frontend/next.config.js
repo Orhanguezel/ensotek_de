@@ -30,6 +30,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'cdn.ensotek.de' },
       { protocol: 'https', hostname: 'www.ensotek.de' },
       { protocol: 'https', hostname: 'ensotek.de' },
+      { protocol: 'https', hostname: 'www.ensotek.com' },
 
       { protocol: 'http', hostname: 'localhost', port: '' },
       { protocol: 'http', hostname: 'localhost', port: '8086' },

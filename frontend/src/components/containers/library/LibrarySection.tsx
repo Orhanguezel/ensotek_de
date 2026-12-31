@@ -9,14 +9,10 @@ import { useLibrary } from "@/features/library/library.action";
 import type { LibraryItem } from "@/features/library/library.types";
 import { useTranslations } from "next-intl";
 import { resolveMediaUrl } from "@/lib/media";
+import { excerpt } from "@/utils/excerpt";
 
 import One from "public/img/shape/features-shape.png";
 import Two from "public/img/features/1.png";
-
-function stripHtml(input?: string): string {
-  if (!input) return "";
-  return input.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-}
 
 const LibrarySection: React.FC = () => {
   const t = useTranslations("ensotek.library");
@@ -35,7 +31,7 @@ const LibrarySection: React.FC = () => {
       id: it.id,
       slug: it.slug,
       title: it.name || t("untitled"),
-      summary: stripHtml(it.description || "").slice(0, 180) || t("summaryFallback"),
+      summary: excerpt(it.description, 180) || t("summaryFallback"),
       hero: resolveMediaUrl(it.featured_image || it.image_url || ""),
     }));
   }, [data, t]);

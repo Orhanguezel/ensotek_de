@@ -34,9 +34,9 @@ const FeedbackOne = () => {
   const t = useTranslations("ensotek.feedback");
   const c = useTranslations("common");
 
-  const { data: reviews, isLoading } = useQuery({
-    queryKey: queryKeys.reviews.list({ is_active: true, is_approved: true, limit: 10 }),
-    queryFn: () => reviewsService.getAll({ is_active: true, is_approved: true, limit: 10 }),
+  const { data: reviews } = useQuery({
+    queryKey: queryKeys.reviews.list({ limit: 10 }),
+    queryFn: () => reviewsService.getAll({ limit: 10 }),
     staleTime: 5 * 60 * 1000,
   });
 
@@ -63,38 +63,17 @@ const FeedbackOne = () => {
     { type: "idle" } | { type: "success"; message: string } | { type: "error"; message: string }
   >({ type: "idle" });
 
-  const hasReviews = Array.isArray(reviews) && reviews.length > 0;
-
-  const staticReviews: FeedbackSlide[] = [
-    {
-      id: "1",
-      comment: t("staticReviewComment"),
-      customer_name: "Neal Kapur",
-      rating: 5,
-    },
-    {
-      id: "2",
-      comment: t("staticReviewComment"),
-      customer_name: "Neal Kapur",
-      rating: 5,
-    },
-    {
-      id: "3",
-      comment: t("staticReviewComment"),
-      customer_name: "Neal Kapur",
-      rating: 5,
-    },
-  ];
-
-  const displayReviews: FeedbackSlide[] = useMemo(() => {
-    if (!hasReviews) return staticReviews;
-    return reviews.map((r) => ({
-      id: r.id,
-      comment: r.comment || "",
-      customer_name: r.name || t("anonymous"),
-      rating: clampRating(r.rating || 5),
-    }));
-  }, [hasReviews, reviews, t]);
+  const displayReviews: FeedbackSlide[] = useMemo(
+    () =>
+      (Array.isArray(reviews) ? reviews : []).map((r) => ({
+        id: r.id,
+        comment: r.comment || "",
+        customer_name: r.name || t("anonymous"),
+        rating: clampRating(r.rating || 5),
+      })),
+    [reviews, t],
+  );
+  const hasReviews = displayReviews.length > 0;
 
   const canSubmit =
     formName.trim().length > 0 &&
@@ -139,81 +118,71 @@ const FeedbackOne = () => {
   };
 
   return (
-    <section className="feedback__area pt-120 pb-60 bg-white">
+    <section className="feedback__area pt-110 pb-50 bg-white">
       <div className="container">
-        <div className="row" data-aos="fade-up" data-aos-delay="300">
-          <div className="col-xl-6 col-lg-6">
-            <div className="feedback__content-wrapper mb-60">
+        <div className={`row align-items-center${hasReviews ? "" : " justify-content-center text-center"}`} data-aos="fade-up" data-aos-delay="300">
+          <div className={hasReviews ? "col-xl-6 col-lg-6" : "col-xl-8 col-lg-10"}>
+            <div className={`mb-60${hasReviews ? " feedback__content-wrapper" : ""}`}>
               <div className="section__title-wrapper">
                 <span className="section__subtitle">
                   <span>Ensotek </span>
                   {t("subtitle")}
                 </span>
-                <h2 className="section__title mb-30">{t("title")}</h2>
+                <h2 className="section__title mb-30">{t(hasReviews ? "title" : "emptyTitle")}</h2>
               </div>
 
-              <p>{t("descriptionOne")}</p>
-              <p>{t("descriptionTwo")}</p>
+              <p className="mb-0">{t(hasReviews ? "descriptionOne" : "emptyDescription")}</p>
 
-              <div className="d-flex flex-wrap gap-3 align-items-center mt-30">
-                <div className="feedback__navigation ens-circle-nav">
-                  <button className="feedback-3__button-prev ens-circle-arrow" type="button" aria-label={t("prev")}>
-                    <ChevronLeft />
-                  </button>
-                  <button className="feedback-3__button-next ens-circle-arrow" type="button" aria-label={t("next")}>
-                    <ChevronRight />
-                  </button>
-                </div>
-
-                <div className="feedback__write">
-                  <button type="button" className="btn btn-primary" onClick={() => setIsOpen(true)}>
-                    {t("writeReview")}
-                  </button>
-                </div>
+              <div className={`d-flex flex-wrap gap-3 align-items-center mt-35${hasReviews ? "" : " justify-content-center"}`}>
+                {displayReviews.length > 1 ? (
+                  <div className="feedback__navigation ens-circle-nav">
+                    <button className="feedback-3__button-prev ens-circle-arrow" type="button" aria-label={t("prev")}>
+                      <ChevronLeft />
+                    </button>
+                    <button className="feedback-3__button-next ens-circle-arrow" type="button" aria-label={t("next")}>
+                      <ChevronRight />
+                    </button>
+                  </div>
+                ) : null}
+                <button type="button" className="solid__btn" onClick={() => setIsOpen(true)}>
+                  {t("writeReview")}
+                </button>
               </div>
             </div>
           </div>
 
-          <div className="col-xl-6 col-lg-6">
-            <div className="feedback__right mb-60">
-              <div className="feedbacK__content-wrapper">
-                <div className="feedback__active">
+          {hasReviews ? (
+            <div className="col-xl-6 col-lg-6">
+              <div className="feedback__right mb-60">
+                <div className="feedbacK__content-wrapper">
                   <Swiper
                     slidesPerView={1}
                     spaceBetween={30}
                     loop={displayReviews.length > 1}
-                    roundLengths
                     modules={[Autoplay, Navigation]}
-                    autoplay={{ delay: 5000, disableOnInteraction: false }}
+                    autoplay={{ delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true }}
                     navigation={{
                       nextEl: ".feedback-3__button-next",
                       prevEl: ".feedback-3__button-prev",
                     }}
                     className="feedback__active-three"
                   >
-                    {(isLoading ? displayReviews.slice(0, 1) : displayReviews).map((review) => (
+                    {displayReviews.map((review) => (
                       <SwiperSlide key={review.id}>
                         <div className="feedbacK__content">
                           <div className="feedback__review-icon" aria-hidden="true">
                             {renderStars(review.rating)}
                           </div>
                           <p>{review.comment}</p>
-                          <div className="feedback__meta">
-                            <div className="feedback__meta-author">
-                              <p className="feedback__author-name"><strong>{review.customer_name}</strong></p>
-                              <span>{t("valuedCustomer")}</span>
-                            </div>
-                          </div>
+                          <p className="feedback__author-name mb-0"><strong>{review.customer_name}</strong></p>
                         </div>
                       </SwiperSlide>
                     ))}
                   </Swiper>
                 </div>
-
-                {isLoading ? <div className="skeleton-line mt-10" aria-hidden /> : null}
               </div>
             </div>
-          </div>
+          ) : null}
         </div>
       </div>
 

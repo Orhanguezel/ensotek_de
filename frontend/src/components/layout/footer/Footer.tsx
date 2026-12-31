@@ -173,14 +173,6 @@ const Footer = () => {
                             <i className="fa-brands fa-tiktok"></i>
                           </Link>
                         )}
-                        {!socialLinks && (
-                          <>
-                            <Link href="/" className="ens-social-links__item facebook" aria-label="Facebook" title="Facebook"><i className="fa-brands fa-facebook-f"></i></Link>
-                            <Link href="/" className="ens-social-links__item twitter" aria-label="Twitter" title="Twitter"><i className="fa-brands fa-twitter"></i></Link>
-                            <Link href="/" className="ens-social-links__item youtube" aria-label="YouTube" title="YouTube"><i className="fa-brands fa-youtube"></i></Link>
-                            <Link href="/" className="ens-social-links__item linkedin" aria-label="LinkedIn" title="LinkedIn"><i className="fa-brands fa-linkedin-in"></i></Link>
-                          </>
-                        )}
                       </div>
                     </div>
                   </div>

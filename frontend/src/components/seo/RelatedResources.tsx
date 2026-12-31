@@ -14,15 +14,15 @@ export default async function RelatedResources({ locale }: { locale: string }) {
     ...data.slice(0, 3).map(group => ({ label: t[group.section as 'product' | 'solutions' | 'blog'], links: group.rows.slice(0, 4).map(row => ({ section: group.section, row })) })),
     { label: t.company, links: data.slice(3).flatMap(group => group.rows.slice(0, 2).map(row => ({ section: group.section, row }))) },
   ];
-  return <section className="container py-5" aria-label={t.title}>
-    <h2 className="mb-4">{t.title}</h2>
+  return <section className="related-resources container" aria-label={t.title}>
+    <h2>{t.title}</h2>
     <div className="row">
-      {groups.map(group => <div className="col-md-6 col-xl-3 mb-4" key={group.label}>
-        <h3 style={{ fontSize: 20 }}>{group.label}</h3>
-        <ul className="list-unstyled">
+      {groups.map(group => <div className="col-md-6 col-xl-3" key={group.label}>
+        <h3>{group.label}</h3>
+        <ul className="related-resources__list">
           {group.links.map(({ section, row }) => {
             const item = row as SeoRecord & { title?: string; name?: string };
-            return <li key={`${section}/${row.id}`} className="mb-2"><Link href={`/${locale}/${section}/${encodeURIComponent(row.slug)}`}>{item.title || item.name || row.slug}</Link></li>;
+            return <li key={`${section}/${row.id}`}><Link href={`/${locale}/${section}/${encodeURIComponent(row.slug)}`}>{item.title || item.name || row.slug}</Link></li>;
           })}
           {group.label === t.company && <><li><Link href={`/${locale}/team`}>{t.team}</Link></li><li><Link href={`/${locale}/faqs`}>{t.faqs}</Link></li></>}
         </ul>

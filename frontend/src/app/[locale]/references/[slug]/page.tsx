@@ -3,7 +3,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/routing';
 import Image from 'next/image';
-import { getReferenceBySlug, getReferences } from '@ensotek/core/services';
+import { getReferenceBySlug, getReferences, parseCustomPageContent } from '@ensotek/core/services';
 import { withoutBrandSuffix } from '@ensotek/core/seo-title';
 import type { Reference } from '@ensotek/core/types';
 import { API_BASE_URL } from '@/i18n/locale-settings';
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ref = (raw as { data?: Reference } | null)?.data ?? (raw as Reference | null);
   if (!ref)
     return {
-      title: 'Referenz',
+      title: (await getTranslations({ locale, namespace: 'references' }))('title'),
       alternates: {
         canonical: await canonicalFor(locale, `/references/${slug}`),
         languages: await languagesMap(`/references/${slug}`, locale),
@@ -69,7 +69,8 @@ export default async function ReferenceDetailPage({ params }: Props) {
   const allRefs = await getReferences(API_BASE_URL, {
     locale,
     is_published: true,
-    limit: 10,
+    limit: 4,
+    ...(ref.sub_category_id ? { sub_category_id: ref.sub_category_id } : {}),
   }).catch(() => []);
   const related = allRefs.filter((r) => r.slug !== ref.slug).slice(0, 3);
 
@@ -91,33 +92,29 @@ export default async function ReferenceDetailPage({ params }: Props) {
                 </div>
 
                 {ref.featured_image && (
-                  <div className="blog__thumb w-img mb-45">
+                  <div className="reference-logo mb-45">
                     <Image
                       src={resolveMediaUrl(ref.featured_image)}
-                      alt={ref.title}
-                      width={900}
-                      height={500}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 900px"
-                      className="img-fluid"
-                      style={{ borderRadius: '20px', boxShadow: '0 10px 30px rgba(0,0,0,0.08)', width: '100%', height: 'auto' }}
+                      alt={ref.featured_image_alt || ref.title}
+                      fill
+                      sizes="360px"
                       priority
                     />
                   </div>
                 )}
 
                 <div className="technical__content">
-                   <h2 className="mb-30" style={{ fontWeight: '700' }}>{ref.title}</h2>
                    {ref.summary && (
-                      <h4 className="text-primary mb-30" style={{ fontWeight: '500' }}>
+                      <h2 className="mb-25" style={{ fontSize: '26px', lineHeight: 1.4 }}>
                          {ref.summary}
-                      </h4>
+                      </h2>
                    )}
 
                    {ref.content && (
                      <div 
                         className="postbox__text mb-50" 
                         style={{ fontSize: '18px', lineHeight: '1.8' }}
-                        dangerouslySetInnerHTML={{ __html: ref.content }} 
+                        dangerouslySetInnerHTML={{ __html: parseCustomPageContent(ref.content) }} 
                      />
                    )}
 
@@ -174,27 +171,19 @@ export default async function ReferenceDetailPage({ params }: Props) {
                <div className="row">
                   {related.map((r) => (
                     <div key={r.id} className="col-lg-4 col-md-6 mb-30">
-                       <div className="project__item transition-3" style={{ background: '#f8f9fa' }}>
-                          <div className="project__thumb w-img overflow-hidden" style={{ borderRadius: '20px 20px 0 0', height: '200px', position: 'relative' }}>
-                             <Link href={`/references/${r.slug}`}>
-                                <Image
-                                  src={resolveMediaUrl(r.featured_image || '')}
-                                  alt={r.title}
-                                  fill
-                                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 300px"
-                                  className="object-cover"
-                                />
-                             </Link>
-                          </div>
-                          <div className="p-4">
-                             <h4 style={{ fontSize: '18px' }} className="mb-10">
-                                <Link href={`/references/${r.slug}`}>{r.title}</Link>
-                             </h4>
-                             <Link href={`/references/${r.slug}`} className="text-primary text-xs font-weight-bold">
-                                Details <i className="fa-light fa-arrow-right-long ml-5"></i>
-                             </Link>
-                          </div>
-                       </div>
+                       <Link href={`/references/${r.slug}`} className="reference-card">
+                          <span className="reference-card__logo">
+                             {r.featured_image && (
+                               <Image
+                                 src={resolveMediaUrl(r.featured_image)}
+                                 alt={r.featured_image_alt || r.title}
+                                 fill
+                                 sizes="(max-width: 768px) 100vw, 360px"
+                               />
+                             )}
+                          </span>
+                          <span className="reference-card__title">{r.title}</span>
+                       </Link>
                     </div>
                   ))}
                </div>

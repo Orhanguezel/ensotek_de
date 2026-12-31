@@ -13,7 +13,7 @@ interface PageCommentsProps {
 
 const PageComments = ({ targetType, targetId }: PageCommentsProps) => {
   const t = useTranslations("ensotek.customPage");
-  const { data: reviews, isLoading } = useReviews({ target_type: targetType, target_id: targetId, status: 'approved' });
+  const { data: reviews, isLoading } = useReviews({ target_type: targetType, target_id: targetId });
   const submitMutation = useSubmitReview();
 
   const {

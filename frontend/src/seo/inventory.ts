@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { AVAILABLE_LOCALES } from '@/i18n/locales';
 import { API_BASE_URL } from '@/i18n/locale-settings';
 
+const OG_LOCALES: Record<string, string> = { de: 'de_DE', tr: 'tr_TR', en: 'en_GB' };
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ensotek.de').replace(/\/$/, '');
 export type SeoRecord = { id: string; slug: string; locale?: string; updated_at?: string; created_at?: string; is_active?: boolean | number; is_published?: boolean | number; module_key?: string };
 const sources: Record<string, { endpoint: string; params?: Record<string, string> }> = {
@@ -67,7 +68,7 @@ export async function routeAlternates(locale: string, path: string): Promise<Met
 }
 export async function withRouteMetadata(metadata: Metadata, locale: string, path: string): Promise<Metadata> {
   const alternates = await routeAlternates(locale, path);
-  return { ...metadata, alternates, openGraph: { ...metadata.openGraph, url: pageUrl(locale, path), locale: locale === 'de' ? 'de_DE' : 'en_GB' } };
+  return { ...metadata, alternates, openGraph: { ...metadata.openGraph, url: pageUrl(locale, path), locale: OG_LOCALES[locale] ?? 'en_GB' } };
 }
 export async function detailSitemap(section: string): Promise<MetadataRoute.Sitemap> {
   const translations = await Promise.all((section === 'legal' ? ['de'] : AVAILABLE_LOCALES).map(async locale => ({ locale, records: await getSeoRecords(section, locale) })));

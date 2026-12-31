@@ -21,13 +21,13 @@ const Banner = ({ title }: any) => {
       <Image
         className="breadcrumb__shape-2"
         src={One}
-        alt="image not found"
+        alt=""
         priority
       />
       <Image
         className="breadcrumb__shape-1"
         src={One}
-        alt="image not found"
+        alt=""
         priority
       />
       <div className="container">

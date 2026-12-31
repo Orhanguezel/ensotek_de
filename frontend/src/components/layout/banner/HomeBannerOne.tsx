@@ -24,6 +24,7 @@ import "swiper/css/navigation";
 
 const HomeBannerOne = ({ initialSliders }: HomeBannerOneProps) => {
   const t = useTranslations("ensotek.banner");
+  const c = useTranslations("common");
   const [failedImageIds, setFailedImageIds] = useState<Record<string, boolean>>({});
 
   const { data: contactInfoSetting } = useSiteSetting("contact_info");
@@ -239,10 +240,10 @@ const HomeBannerOne = ({ initialSliders }: HomeBannerOneProps) => {
             </Swiper>
 
             <div className="hero__navigation d-none d-md-flex">
-              <button className="hero-button-prev" aria-label="Previous slide">
+              <button type="button" className="hero-button-prev" aria-label={c("previous")}>
                 <ChevronLeft />
               </button>
-              <button className="hero-button-next" aria-label="Next slide">
+              <button type="button" className="hero-button-next" aria-label={c("next")}>
                 <ChevronRight />
               </button>
             </div>

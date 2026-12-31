@@ -7,19 +7,15 @@ import { queryKeys } from "@/lib/query-client";
 import { productsService } from "@/features/products/products.service";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import FallbackOne from "public/img/recent/slider/1.png";
-import FallbackTwo from "public/img/recent/slider/2.png";
-
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import { resolveMediaUrl } from "@/lib/media";
 
 
-const fallbackSlides = [FallbackOne, FallbackTwo, FallbackOne, FallbackTwo, FallbackOne, FallbackTwo];
-
 const ProjectOne = () => {
   const t = useTranslations("ensotek.productsShowcase");
+  const c = useTranslations("common");
 
   const { data: products, isLoading } = useQuery({
     queryKey: queryKeys.products.list({ is_featured: true }),
@@ -27,19 +23,20 @@ const ProjectOne = () => {
     staleTime: 5 * 60 * 1000,
   });
 
-  const hasProducts = products && products.length > 0;
+  const items = Array.isArray(products) ? products : [];
+  if (!isLoading && items.length === 0) return null;
 
   return (
-    <div className="recent__area pb-120">
+    <div className="recent__area pt-110 pb-110">
       <div className="container">
         <div className="recent__intro__inner mb-60">
           <div className="row align-items-end">
             <div className="col-xl-6 col-lg-6">
               <div className="recent__intro">
                 <div className="section__title-wrapper">
-                  <div className="section__title-3 mb-15">
+                  <h2 className="section__title-3 mb-15">
                     {t("title")}
-                  </div>
+                  </h2>
                   <p>
                     {t("description")}
                   </p>
@@ -83,10 +80,10 @@ const ProjectOne = () => {
                   </Link>
                 </div>
                 <div className="recent-navigation">
-                  <button className="recent__button-prev" aria-label="Previous">
+                  <button className="recent__button-prev" type="button" aria-label={c("previous")}>
                     <ChevronLeft size={20} />
                   </button>
-                  <button className="recent__button-next" aria-label="Next">
+                  <button className="recent__button-next" type="button" aria-label={c("next")}>
                     <ChevronRight size={20} />
                   </button>
                 </div>
@@ -94,70 +91,45 @@ const ProjectOne = () => {
             </div>
           </div>
         </div>
-        <div className="row" data-aos="fade-up" data-aos-delay="300">
-          <div className="swiper recent__slider-active">
-            <div className="swiper-wrapper">
-              <Swiper
-                slidesPerView={1}
-                spaceBetween={30}
-                loop={true}
-                roundLengths={true}
-                modules={[Autoplay, Pagination, Navigation]}
-                autoplay={{
-                  delay: 3000,
-                  disableOnInteraction: false,
-                }}
-                pagination={{
-                  el: ".recent__sliderpagination",
-                  clickable: true,
-                }}
-                navigation={{
-                  nextEl: ".recent__button-next",
-                  prevEl: ".recent__button-prev",
-                }}
-                className="recent__slider-active"
-                breakpoints={{
-                  768: { slidesPerView: 2 },
-                  992: { slidesPerView: 3 },
-                }}
-              >
-                {hasProducts
-                  ? products.map((product) => (
-                      <SwiperSlide key={product.id}>
-                        <div className="swiper-slide">
-                          <Link href={`/product/${product.slug}`}>
-                            <div className="recent__slider-thumb w-img">
-                              {product.image_url ? (
-                                <Image
-                                  src={resolveMediaUrl(product.image_url)}
-                                  alt={product.alt || product.title}
-                                  width={400}
-                                  height={300}
-                                  style={{ objectFit: "cover", width: "100%", height: "auto" }}
-                                />
-                              ) : (
-                                <Image src={FallbackOne} alt={product.title} />
-                              )}
-                            </div>
-                            <div className="recent__slider-content mt-15">
-                              <h4>{product.title}</h4>
-                            </div>
-                          </Link>
-                        </div>
-                      </SwiperSlide>
-                    ))
-                  : fallbackSlides.map((img, i) => (
-                      <SwiperSlide key={`fallback-${i}`}>
-                        <div className="swiper-slide">
-                          <div className="recent__slider-thumb w-img">
-                            <Image src={img} alt={t("fallbackAlt")} />
-                          </div>
-                        </div>
-                      </SwiperSlide>
-                    ))}
-              </Swiper>
-            </div>
-          </div>
+        <div data-aos="fade-up" data-aos-delay="300">
+          {isLoading ? (
+            <div className="recent__slider-placeholder" aria-hidden="true" />
+          ) : (
+            <Swiper
+              slidesPerView={1}
+              spaceBetween={30}
+              loop={items.length > 3}
+              modules={[Autoplay, Navigation]}
+              autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+              navigation={{
+                nextEl: ".recent__button-next",
+                prevEl: ".recent__button-prev",
+              }}
+              className="recent__slider-active"
+              breakpoints={{
+                768: { slidesPerView: 2 },
+                992: { slidesPerView: 3 },
+              }}
+            >
+              {items.map((product) => (
+                <SwiperSlide key={product.id}>
+                  <Link href={`/product/${product.slug}`} className="recent__slider-card">
+                    <div className="recent__slider-thumb">
+                      {product.image_url ? (
+                        <Image
+                          src={resolveMediaUrl(product.image_url)}
+                          alt={product.alt || product.title}
+                          fill
+                          sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 420px"
+                        />
+                      ) : null}
+                    </div>
+                    <h3>{product.title}</h3>
+                  </Link>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          )}
         </div>
       </div>
     </div>

@@ -2,7 +2,8 @@
 // FILE: modules/projects/controller.ts
 // FINAL — FE Project type ile uyumlu response (card/detail)
 // ---------------------------------------------------------------------
-import type { RouteHandler } from 'fastify';
+import type { FastifyRequest, RouteHandler } from 'fastify';
+import { pickRequestLocale } from '@ensotek/shared-backend/modules/_shared/request-locale';
 import {
   listProjects,
   getProjectMergedById,
@@ -13,6 +14,9 @@ import {
 import { toDetail,toCard } from '@/modules/_shared';
 import type { ListQuery } from '@/modules/_shared';
 
+
+const requestLocale = (req: FastifyRequest): string =>
+  pickRequestLocale(req, (req.query as { locale?: unknown } | undefined)?.locale, req.defaultLocale);
 
 /** LIST (public) */
 export const listProjectsPublic: RouteHandler<{ Querystring: ListQuery }> = async (req, reply) => {
@@ -45,7 +49,7 @@ export const listProjectsPublic: RouteHandler<{ Querystring: ListQuery }> = asyn
     category: q.category,
     client: q.client,
 
-    locale: (req as any).locale,
+    locale: requestLocale(req),
     defaultLocale: req.defaultLocale,
   });
 
@@ -57,7 +61,7 @@ export const listProjectsPublic: RouteHandler<{ Querystring: ListQuery }> = asyn
 
 /** GET BY ID (public) */
 export const getProjectPublic: RouteHandler<{ Params: { id: string } }> = async (req, reply) => {
-  const row = await getProjectMergedById((req as any).locale, req.defaultLocale, req.params.id);
+  const row = await getProjectMergedById(requestLocale(req), req.defaultLocale, req.params.id);
   if (!row) return reply.code(404).send({ error: { message: 'not_found' } });
   return reply.send(toDetail(row));
 };
@@ -67,13 +71,13 @@ export const getProjectBySlugPublic: RouteHandler<{
   Params: { slug: string };
   Querystring: { include?: string };
 }> = async (req, reply) => {
-  const row = await getProjectMergedBySlug((req as any).locale, req.defaultLocale, req.params.slug);
+  const row = await getProjectMergedBySlug(requestLocale(req), req.defaultLocale, req.params.slug);
   if (!row) return reply.code(404).send({ error: { message: 'not_found' } });
 
   const detail = toDetail(row);
 
   if ((req.query as any)?.include === 'images') {
-    const images = await listProjectImagesMerged(row.id, (req as any).locale, req.defaultLocale);
+    const images = await listProjectImagesMerged(row.id, requestLocale(req), req.defaultLocale);
     return reply.send({ ...detail, images });
   }
 
@@ -85,6 +89,6 @@ export const listProjectImagesPublic: RouteHandler<{ Params: { id: string } }> =
   req,
   reply,
 ) => {
-  const items = await listProjectImagesMerged(req.params.id, (req as any).locale, req.defaultLocale);
+  const items = await listProjectImagesMerged(req.params.id, requestLocale(req), req.defaultLocale);
   return reply.send(items);
 };

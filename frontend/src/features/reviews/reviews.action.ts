@@ -25,7 +25,3 @@ export function useReviewReaction(reviewId: string) {
     onSuccess: () => { qc.invalidateQueries({ queryKey: queryKeys.reviews.all }); },
   });
 }
-
-export function useApprovedReviews() {
-  return useReviews({ status: 'approved' });
-}

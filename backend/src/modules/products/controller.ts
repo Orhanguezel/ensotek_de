@@ -2,6 +2,7 @@
 // FILE: src/modules/products/controller.ts
 // =============================================================
 import type { RouteHandler } from 'fastify';
+import { pickRequestLocale } from '@ensotek/shared-backend/modules/_shared/request-locale';
 import type { FastifyRequest, FastifyReply } from 'fastify';
 import { and, asc, desc, eq, like, sql } from 'drizzle-orm';
 
@@ -109,15 +110,6 @@ const safeLimit = (v: unknown, def = 100, max = 500): number => {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-const normalizeLocaleFromString = (raw?: string | null, fallback = LOCALES[0]) => {
-  if (!raw) return fallback;
-  const trimmed = raw.trim();
-  if (!trimmed) return fallback;
-  const [short] = trimmed.split('-');
-  const norm = (short || fallback).toLowerCase();
-  return norm || fallback;
-};
-
 const normalizeItemType = (raw?: unknown, fallback: ItemType = 'product'): ItemType => {
   if (raw === 'sparepart') return 'sparepart';
   if (raw === 'product') return 'product';
@@ -135,7 +127,7 @@ const normalizeItemType = (raw?: unknown, fallback: ItemType = 'product'): ItemT
 export const listProducts: RouteHandler = async (req, reply) => {
   const q = (req.query || {}) as ListProductsQuery;
 
-  const locale = normalizeLocaleFromString(q.locale);
+  const locale = pickRequestLocale(req, q.locale, LOCALES[0]);
   const itemType = normalizeItemType(q.item_type, 'product');
 
   // shortcut: by slug (+ locale + item_type)
@@ -339,7 +331,7 @@ export const getProductByIdOrSlug: RouteHandler = async (req, reply) => {
   const { idOrSlug } = req.params as { idOrSlug: string };
   const { locale: localeParam, item_type } = (req.query || {}) as DetailQuery;
 
-  const locale = normalizeLocaleFromString(localeParam);
+  const locale = pickRequestLocale(req, localeParam, LOCALES[0]);
   const itemType = normalizeItemType(item_type, 'product');
   const isUuid = UUID_RE.test(idOrSlug);
 
@@ -425,7 +417,7 @@ export const getProductById: RouteHandler = async (req, reply) => {
   const { id } = req.params as { id: string };
   const { locale: localeParam, item_type } = (req.query || {}) as DetailQuery;
 
-  const locale = normalizeLocaleFromString(localeParam);
+  const locale = pickRequestLocale(req, localeParam, LOCALES[0]);
   const itemType = normalizeItemType(item_type, 'product');
 
   const rows = await db
@@ -504,7 +496,7 @@ export const getProductBySlug: RouteHandler<{
   Querystring: { locale?: string; item_type?: ItemType };
 }> = async (req, reply) => {
   const { slug } = req.params;
-  const requestedLocale = normalizeLocaleFromString(req.query?.locale);
+  const requestedLocale = pickRequestLocale(req, req.query?.locale, LOCALES[0]);
   const itemType = normalizeItemType(req.query?.item_type, 'product');
 
   // 1) Resolve product_id by slug in ANY locale (active + item_type)
@@ -672,7 +664,7 @@ export const listProductFaqs: RouteHandler = async (req, reply) => {
     locale?: string;
   };
 
-  const locale = normalizeLocaleFromString(q.locale);
+  const locale = pickRequestLocale(req, q.locale, LOCALES[0]);
   const conds: any[] = [eq(productFaqs.locale, locale)];
 
   if (q.product_id) conds.push(eq(productFaqs.product_id, q.product_id));
@@ -693,7 +685,7 @@ export const listProductFaqs: RouteHandler = async (req, reply) => {
 export const listProductSpecs: RouteHandler = async (req, reply) => {
   const q = (req.query || {}) as { product_id?: string; locale?: string };
 
-  const locale = normalizeLocaleFromString(q.locale);
+  const locale = pickRequestLocale(req, q.locale, LOCALES[0]);
   const conds: any[] = [eq(productSpecs.locale, locale)];
 
   if (q.product_id) conds.push(eq(productSpecs.product_id, q.product_id));

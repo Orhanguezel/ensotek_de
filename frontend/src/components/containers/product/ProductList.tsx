@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useProducts } from "@/features/products/products.action";
 import type { Product, ProductItemType } from "@/features/products/products.type";
 import { resolveMediaUrl } from "@/lib/media";
+import { excerpt } from "@/utils/excerpt";
 
 import FallbackCover from "public/img/recent/slider/1.png";
 
@@ -52,8 +53,8 @@ const ProductList = ({ itemType, basePath, initialData }: ProductListProps) => {
         </div>
         <div className="row">
           {items.map((item) => (
-            <div key={item.id} className="col-xl-4 col-lg-4 col-md-6">
-              <div className="blog__item-3 mb-30 p-relative fix">
+            <div key={item.id} className="col-xl-4 col-lg-4 col-md-6 mb-30">
+              <div className="blog__item-3 h-100 p-relative fix">
                 <div className="blog__thumb-3 w-img" style={{ position: 'relative', height: '250px' }}>
                   <Link href={`${basePath}/${item.slug}`} title={item.title}>
                     <Image
@@ -70,9 +71,7 @@ const ProductList = ({ itemType, basePath, initialData }: ProductListProps) => {
                     <Link href={`${basePath}/${item.slug}`} title={item.title}>{item.title}</Link>
                   </h3>
                   <p className="text-muted">
-                    {(item.description || "")
-                      .replace(/<[^>]*>/g, "")
-                      .slice(0, 150)}
+                    {excerpt(item.description, 150)}
                   </p>
                   <Link href={`${basePath}/${item.slug}`} className="read-more-btn" title={item.title}>
                     {t("readMore")} <i className="fal fa-arrow-right ml-5"></i>

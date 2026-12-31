@@ -127,7 +127,7 @@ export default function ContactPage() {
       <Banner title={t("pages.contact")} />
 
       <section
-        className="touch__area touch-bg include__bg pt-120 pb-0"
+        className="touch__area touch-bg include__bg pt-110 pb-90"
         data-background="assets/img/shape/touch-shape.png"
       >
         <div className="container">
@@ -275,7 +275,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="col-xl-8 col-lg-8">
+            <div className="col-xl-8 col-lg-7">
               <div className="touch__contact p-relative">
                 <div className="touch__carcle"></div>
                 <div className="touch__content-title">

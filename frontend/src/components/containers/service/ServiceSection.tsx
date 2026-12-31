@@ -6,6 +6,7 @@ import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { useServices } from "@/features/services/services.action";
 import { resolveMediaUrl } from "@/lib/media";
+import { excerpt } from "@/utils/excerpt";
 
 const ServiceSection: React.FC = () => {
   const t = useTranslations("ensotek.features");
@@ -46,8 +47,8 @@ const ServiceSection: React.FC = () => {
             </div>
           ) : (
             services.map((item) => (
-              <div className="col-xl-4 col-lg-6 col-md-6" key={item.id}>
-                <div className="service__item mb-30">
+              <div className="col-xl-4 col-lg-6 col-md-6 mb-30" key={item.id}>
+                <div className="service__item h-100">
                   <div className="service__thumb include__bg service-two-cmn">
                     {(item.image_url || item.featured_image) ? (
                     <Image
@@ -75,7 +76,7 @@ const ServiceSection: React.FC = () => {
                     <h3>
                       <Link href={`/service/${item.slug}`} title={item.name}>{item.name}</Link>
                     </h3>
-                    <p>{(item.description || "").replace(/<[^>]*>/g, " ").slice(0, 150)}</p>
+                    <p>{excerpt(item.description, 150)}</p>
                   </div>
 
                   <div className="service__link">

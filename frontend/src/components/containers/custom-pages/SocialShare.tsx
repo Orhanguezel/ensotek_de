@@ -47,9 +47,9 @@ const SocialShare = ({ url: initialUrl, title, label }: SocialShareProps) => {
 
   return (
     <div className="social-share-wrapper d-flex align-items-center">
-      {label !== null && (
+      {label && (
         <span className="mr-15 font-weight-bold" style={{ fontSize: '14px', color: '#666' }}>
-          {(label || 'SHARE')?.toUpperCase()}:
+          {label}:
         </span>
       )}
       <div className="ens-social-links is-light">

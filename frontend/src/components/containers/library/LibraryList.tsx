@@ -9,6 +9,7 @@ import { useLibrary } from "@/features/library/library.action";
 import type { LibraryItem } from "@/features/library/library.types";
 import { useTranslations } from "next-intl";
 import { resolveMediaUrl } from "@/lib/media";
+import { excerpt } from "@/utils/excerpt";
 
 import One from "public/img/shape/features-shape.png";
 import Two from "public/img/features/1.png";
@@ -17,16 +18,6 @@ function safeStr(v: unknown): string {
   if (typeof v === "string") return v.trim();
   if (v == null) return "";
   return String(v).trim();
-}
-
-function stripHtml(input?: string): string {
-  if (!input) return "";
-  return input.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-}
-
-function excerpt(input: string, limit: number): string {
-  if (input.length <= limit) return input;
-  return `${input.slice(0, limit).trim()}...`;
 }
 
 type LibraryItemVM = {
@@ -52,7 +43,7 @@ const LibraryList: React.FC = () => {
 
     const mapped = arr.map((it) => {
       const title = safeStr(it.name) || safeStr(it.slug) || t("untitled");
-      const summary = excerpt(stripHtml(safeStr(it.description)), 220) || t("summaryFallback");
+      const summary = excerpt(safeStr(it.description), 220) || t("summaryFallback");
       const heroRaw = safeStr(it.featured_image) || safeStr(it.image_url);
       const hero = resolveMediaUrl(heroRaw);
 

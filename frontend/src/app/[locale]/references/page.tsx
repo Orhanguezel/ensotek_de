@@ -18,9 +18,10 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'references' });
   return {
-    title: 'Referenzen',
-    description: 'Unsere Projekte und Referenzen — Kühltürme und Kühlanlagen weltweit.',
+    title: t('title'),
+    description: t('subtitle'),
     alternates: {
       canonical: await canonicalFor(locale, '/references'),
       languages: await languagesMap('/references', locale),
@@ -59,7 +60,7 @@ export default async function ReferencesPage({ params }: Props) {
           {references.length === 0 ? (
             <div className="row justify-content-center">
               <div className="col-lg-6 text-center">
-                <p className="text-muted">{t('noResults')}</p>
+                <p className="text-muted mb-0">{t('noResults')}</p>
               </div>
             </div>
           ) : (
