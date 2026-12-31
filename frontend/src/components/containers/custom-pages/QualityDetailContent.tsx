@@ -11,9 +11,10 @@ import { CertificateGallery } from "@/components/sections/CertificateGallery";
 interface QualityDetailContentProps {
   items: CustomPage[];
   ui: any; // data from site_settings (ui_quality)
+  phone?: string;
 }
 
-const QualityDetailContent = ({ items, ui }: QualityDetailContentProps) => {
+const QualityDetailContent = ({ items, ui, phone }: QualityDetailContentProps) => {
   const t = useTranslations("ensotek.customPage");
   const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
   
@@ -180,15 +181,15 @@ const QualityDetailContent = ({ items, ui }: QualityDetailContentProps) => {
                     {ui?.ui_quality_info_desc}
                   </p>
                   <div className="sidebar__contact-info">
-                    <div className="d-flex align-items-center mb-15">
+                    {phone && <div className="d-flex align-items-center mb-15">
                       <div className="icon mr-15" style={{ fontSize: '20px', color: '#fff' }}>
                         <i className="fa-light fa-phone"></i>
                       </div>
                       <div className="text">
                         <span style={{ display: 'block', fontSize: '13px', color: 'rgba(255,255,255,0.6)' }}>{ui?.ui_phone || "Phone"}</span>
-                        <a href="tel:+902165181818" style={{ color: '#fff', fontWeight: '600' }}>+90 (216) 518 18 18</a>
+                        <a href={`tel:${phone.replace(/\s/g, '')}`} style={{ color: '#fff', fontWeight: '600' }}>{phone}</a>
                       </div>
-                    </div>
+                    </div>}
                     <Link href="/contact" className="tp-btn w-100 text-center" style={{ padding: '12px', fontSize: '14px' }}>
                       {ui?.ui_contact_form || "Contact Form"}
                     </Link>

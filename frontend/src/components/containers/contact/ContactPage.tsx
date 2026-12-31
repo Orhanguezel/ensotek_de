@@ -8,6 +8,7 @@ import { queryKeys } from "@/lib/query-client";
 import { siteSettingsService } from "@/features/site-settings/siteSettings.service";
 import { useSubmitContact } from "@/features/contact/contact.action";
 import { contactFormSchema } from "@/features/contact/contact.schema";
+import { phoneWhatsappLink } from "@ensotek/core/contact";
 import Banner from "@/components/layout/banner/Banner";
 
 type ContactInfoRaw = {
@@ -16,10 +17,13 @@ type ContactInfoRaw = {
   email_2?: string;
   phone?: string;
   phone_2?: string;
+  phone_is_whatsapp?: boolean;
+  phone_2_is_whatsapp?: boolean;
   address?: string;
   address_label?: string;
   address_2?: string;
   address_2_label?: string;
+  factory_address?: string;
   city?: string;
   city_2?: string;
   country?: string;
@@ -94,8 +98,9 @@ export default function ContactPage() {
   const info = (settingsByKey.get("contact_info") || {}) as ContactInfoRaw;
   const socialLinks = (settingsByKey.get("socials") || {}) as SocialLinks;
 
+  const address2 = info.address_2 || info.factory_address;
   const map1Url = buildMapEmbedUrl(info.maps_lat, info.maps_lng, info.address);
-  const map2Url = buildMapEmbedUrl(info.maps_lat_2, info.maps_lng_2, info.address_2);
+  const map2Url = buildMapEmbedUrl(info.maps_lat_2, info.maps_lng_2, address2);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -155,14 +160,9 @@ export default function ContactPage() {
                         <a href={`tel:${info.phone.replace(/\s/g, "")}`} className="text-white">
                           {info.phone}
                         </a>
-                      </div>
-                      {info.phone_2 && (
-                        <div className="d-flex align-items-center gap-2">
-                          <a href={`tel:${info.phone_2.replace(/\s/g, "")}`} className="text-white">
-                            {info.phone_2}
-                          </a>
+                        {phoneWhatsappLink(info, "phone") && (
                           <a
-                            href={`https://wa.me/${info.phone_2.replace(/\D/g, "")}`}
+                            href={phoneWhatsappLink(info, "phone")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-white"
@@ -170,6 +170,24 @@ export default function ContactPage() {
                           >
                             <i className="fa-brands fa-whatsapp" />
                           </a>
+                        )}
+                      </div>
+                      {info.phone_2 && (
+                        <div className="d-flex align-items-center gap-2">
+                          <a href={`tel:${info.phone_2.replace(/\s/g, "")}`} className="text-white">
+                            {info.phone_2}
+                          </a>
+                          {phoneWhatsappLink(info, "phone_2") && (
+                            <a
+                              href={phoneWhatsappLink(info, "phone_2")}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-white"
+                              title="WhatsApp"
+                            >
+                              <i className="fa-brands fa-whatsapp" />
+                            </a>
+                          )}
                         </div>
                       )}
                     </div>
@@ -197,7 +215,7 @@ export default function ContactPage() {
                     <div className="mt-25 mb-15">
                       <h6 className="text-uppercase text-white mb-5" style={{ letterSpacing: "1px", fontSize: "13px" }}>
                         <i className="fa fa-map-marker-alt me-2" />
-                        {info.address_label || "Adresse"}
+                        {info.address_label || t("pages.contact_address")}
                       </h6>
                       <span className="text-white d-block">
                         {info.address}
@@ -206,14 +224,14 @@ export default function ContactPage() {
                   )}
 
                   {/* Address 2 */}
-                  {info.address_2 && (
+                  {address2 && (
                     <div className="mb-15">
                       <h6 className="text-uppercase text-white mb-5" style={{ letterSpacing: "1px", fontSize: "13px" }}>
                         <i className="fa fa-industry me-2" />
-                        {info.address_2_label || "Werk"}
+                        {info.address_2_label || t("pages.contact_factory")}
                       </h6>
                       <span className="text-white d-block">
-                        {info.address_2}
+                        {address2}
                       </span>
                     </div>
                   )}

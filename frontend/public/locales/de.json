@@ -158,7 +158,9 @@
     "form_send": "Send",
     "form_success": "Your message has been sent successfully.",
     "form_error": "Failed to send message. Please try again.",
-    "form_subject": "Betreff"
+    "form_subject": "Betreff",
+    "contact_address": "Adresse",
+    "contact_factory": "Werk"
   },
   "coupon": {
     "coupons": "Coupons",
@@ -869,6 +871,7 @@
     "projectDetails": "Projektdetails",
     "ctaTitle": "Ihr Projekt mit uns",
     "ctaSubtitle": "Interesse an einer Zusammenarbeit? Sprechen Sie uns an.",
-    "ctaButton": "Kontakt aufnehmen"
+    "ctaButton": "Kontakt aufnehmen",
+    "gallery": "Galerie"
   }
 }

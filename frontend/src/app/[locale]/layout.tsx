@@ -4,14 +4,15 @@ import React from "react";
 import type { Metadata, Viewport } from "next";
 import { GoogleTagManager } from '@next/third-parties/google';
 import { NextIntlClientProvider } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { AVAILABLE_LOCALES, getLocaleMessages } from "../../i18n/locales";
+import { AVAILABLE_LOCALES } from "../../i18n/locales";
 import { getRuntimeLocaleSettings } from "../../i18n/locale-settings";
 import { fetchSetting } from "../../i18n/server";
 import JsonLd from '@/seo/JsonLd';
 import { graph, org, website } from '@/seo/jsonld';
 
+import { whatsappLink } from '@ensotek/core/contact';
 import { WhatsAppFloating } from '@/components/widgets/WhatsAppFloating';
 import { AosProvider } from '@/providers/AosProvider';
 import { AppProviders } from '@/providers/AppProviders';
@@ -141,7 +142,7 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  const messages = getLocaleMessages(locale);
+  const messages = await getMessages({ locale });
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
@@ -207,7 +208,7 @@ export default async function LocaleLayout({
               <AosProvider>
                 <FontAwesomeLoader />
                 {children}
-                <WhatsAppFloating number={contactInfo?.whatsapp || contactInfo?.phone_2} />
+                <WhatsAppFloating href={whatsappLink(contactInfo)} />
                 <StackableWidgetsLoader />
               </AosProvider>
            </AppProviders>

@@ -158,7 +158,9 @@
     "form_send": "Gönder",
     "form_success": "Mesajınız başarıyla gönderildi.",
     "form_error": "Mesaj gönderilemedi. Lütfen tekrar deneyin.",
-    "form_subject": "Konu"
+    "form_subject": "Konu",
+    "contact_address": "Adres",
+    "contact_factory": "Fabrika"
   },
   "coupon": {
     "coupons": "Kuponlar",
@@ -869,6 +871,7 @@
     "projectDetails": "Proje Detayları",
     "ctaTitle": "Aklınızda bir proje mi var?",
     "ctaSubtitle": "Vizyonunuzu gerçekleştirmenize yardımcı olalım.",
-    "ctaButton": "İletişime Geç"
+    "ctaButton": "İletişime Geç",
+    "gallery": "Galeri"
   }
 }

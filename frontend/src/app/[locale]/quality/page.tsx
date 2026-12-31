@@ -4,7 +4,7 @@ import Layout from "@/components/layout/Layout";
 import QualityDetailContent from "@/components/containers/custom-pages/QualityDetailContent";
 import Banner from "@/components/layout/banner/Banner";
 import { getTranslations } from "next-intl/server";
-import { fetchPageSeo } from "@/i18n/server";
+import { fetchPageSeo, fetchSetting } from "@/i18n/server";
 import { canonicalFor, languagesMap } from "@/seo/alternates";
 import { customPagesService } from "@/features/custom-pages/customPages.service";
 import { siteSettingsService } from "@/features/site-settings/siteSettings.service";
@@ -37,6 +37,9 @@ const QualityListPage = async ({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "ensotek.staticPages" });
 
+  const contactSetting = await fetchSetting("contact_info", locale, { revalidate: 600 });
+  const contactPhone = (contactSetting?.value as { phone?: string } | null)?.phone;
+
   let items: any[] = [];
   let uiData = null;
   try {
@@ -66,7 +69,7 @@ const QualityListPage = async ({
   return (
     <Layout header={1} footer={1}>
       <Banner title={uiData?.ui_quality_page_title || t("qualityTitle")} />
-      <QualityDetailContent items={items} ui={uiData} />
+      <QualityDetailContent items={items} ui={uiData} phone={contactPhone} />
     </Layout>
   );
 };
