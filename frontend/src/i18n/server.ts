@@ -8,6 +8,7 @@ import type { CustomPage } from '@/features/custom-pages/customPages.type';
 
 import { getRuntimeLocaleSettings, API_BASE_URL } from './locale-settings';
 import { FALLBACK_LOCALE } from './locales';
+import { withoutBrandSuffix } from '@ensotek/core/seo-title';
 
 export type JsonLike = string | number | boolean | null | JsonLike[] | { [key: string]: JsonLike };
 
@@ -76,7 +77,11 @@ async function fetchContent<T = NonNullable<ContentMeta>>(path: string, locale: 
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Content API failed (${res.status})`);
   const data = await res.json();
-  return data?.data ?? data ?? null;
+  const content = data?.data ?? data ?? null;
+  // Site adını düzen ekler; kayıttaki marka eki başlıkta ikinci kez çıkmaz.
+  return typeof content?.meta_title === 'string'
+    ? { ...content, meta_title: withoutBrandSuffix(content.meta_title, ['Ensotek']) }
+    : content;
 }
 
 export async function fetchCustomPage(slug: string, locale: string): Promise<CustomPage | null> {

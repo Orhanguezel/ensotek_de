@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/routing';
 import Image from 'next/image';
 import { getReferenceBySlug, getReferences } from '@ensotek/core/services';
+import { withoutBrandSuffix } from '@ensotek/core/seo-title';
 import type { Reference } from '@ensotek/core/types';
 import { API_BASE_URL } from '@/i18n/locale-settings';
 import Layout from '@/components/layout/Layout';
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     };
   return {
-    title: ref.meta_title ?? ref.title,
+    title: withoutBrandSuffix(ref.meta_title ?? ref.title, ['Ensotek']),
     description: [ref.title, ref.meta_description ?? ref.summary].filter(Boolean).join(' — '),
     alternates: {
       canonical: await canonicalFor(locale, `/references/${slug}`),
