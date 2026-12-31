@@ -9,11 +9,11 @@ import FeedbackOne from "@/components/containers/feedback/FeedbackOne";
 import BlogOne from "@/components/containers/blog/BlogOne";
 // import SupportBotWidget from "@/components/containers/chat/SupportBotWidget";
 import ServiceSection from "@/components/containers/service/ServiceSection";
-import AboutCounter from "@/components/containers/counter/AboutCounter";
+import AboutCounter, { type AboutStats } from "@/components/containers/counter/AboutCounter";
 import Newsletter from "@/components/containers/newsletter/Newsletter";
 import LibrarySection from "@/components/containers/library/LibrarySection";
 import NewsSection from "@/components/containers/news/NewsSection";
-import { fetchSliders, fetchPageSeo } from "@/i18n/server";
+import { fetchSliders, fetchPageSeo, fetchSetting } from "@/i18n/server";
 import { canonicalFor, languagesMap } from "@/seo/alternates";
 import { resolveMediaUrl } from "@/lib/media";
 
@@ -39,7 +39,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
   const { locale } = await params;
-  const initialSliders = await fetchSliders(locale);
+  const [initialSliders, statsSetting] = await Promise.all([
+    fetchSliders(locale),
+    fetchSetting("ui_about_stats", locale, { revalidate: 300 }),
+  ]);
+  const stats =
+    statsSetting?.value && typeof statsSetting.value === "object" ? (statsSetting.value as AboutStats) : null;
   const firstSliderImage =
     typeof initialSliders[0]?.image === "string" ? resolveMediaUrl(initialSliders[0].image) || null : null;
 
@@ -51,7 +56,7 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
       <Layout header={1} footer={1}>
         <HomeBannerOne initialSliders={initialSliders} />
         <ServiceSection />
-        <AboutCounter />
+        <AboutCounter stats={stats} />
         <Newsletter />
         <LibrarySection />
         <NewsSection />

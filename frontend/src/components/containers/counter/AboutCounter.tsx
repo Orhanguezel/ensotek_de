@@ -1,58 +1,41 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { queryKeys } from "@/lib/query-client";
-import { siteSettingsService } from "@/features/site-settings/siteSettings.service";
 
-function useCountUp(end: number, duration: number, inView: boolean) {
-  const [value, setValue] = useState(0);
+export type AboutStats = Record<string, unknown>;
+
+const PREFIX = "ui_about_stats_";
+const DURATION_MS = 3000;
+
+/** The server renders the real number; the count-up starts once the section is visible. */
+function useCountUp(end: number, inView: boolean) {
+  const [value, setValue] = useState(end);
 
   useEffect(() => {
     if (!inView) return;
-    let start = 0;
-    const step = end / (duration * 60);
-    let raf: number;
+    let raf = 0;
+    let startedAt: number | null = null;
 
-    const animate = () => {
-      start += step;
-      if (start >= end) {
-        setValue(end);
-        return;
-      }
-      setValue(Math.floor(start));
-      raf = requestAnimationFrame(animate);
+    const animate = (now: number) => {
+      startedAt ??= now;
+      const progress = Math.min((now - startedAt) / DURATION_MS, 1);
+      setValue(Math.floor(end * progress));
+      if (progress < 1) raf = requestAnimationFrame(animate);
     };
 
     raf = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(raf);
-  }, [end, duration, inView]);
+  }, [end, inView]);
 
   return value;
 }
 
-const AboutCounter = () => {
+const Count = ({ end, inView }: { end: number; inView: boolean }) => (
+  <span className="counter">{useCountUp(end, inView)}</span>
+);
+
+const AboutCounter = ({ stats }: { stats: AboutStats | null }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
-
-  const { data: siteSettings } = useQuery({
-    queryKey: queryKeys.siteSettings.list(),
-    queryFn: siteSettingsService.getAll,
-    staleTime: 10 * 60 * 1000,
-  });
-
-  const stats = React.useMemo(() => {
-    if (!siteSettings) return null;
-    const setting = siteSettings.find((s: any) => s.key === "ui_about_stats");
-    if (!setting?.value) return null;
-    const v = typeof setting.value === "string" ? JSON.parse(setting.value) : setting.value;
-    // Strip "ui_about_stats_" prefix if present
-    const out: Record<string, string> = {};
-    for (const [k, val] of Object.entries(v)) {
-      const short = k.startsWith("ui_about_stats_") ? k.slice("ui_about_stats_".length) : k;
-      out[short] = String(val ?? "");
-    }
-    return out;
-  }, [siteSettings]);
 
   useEffect(() => {
     if (!ref.current) return;
@@ -69,22 +52,18 @@ const AboutCounter = () => {
     return () => observer.disconnect();
   }, []);
 
-  const yearsNum = parseInt(stats?.years_value || "40", 10) || 40;
-  const projectsNum = parseInt(stats?.projects_value || "5000", 10) || 5000;
-  const refsNum = parseInt(stats?.refs_value || "1500", 10) || 1500;
+  const read = (key: string) => String(stats?.[PREFIX + key] ?? stats?.[key] ?? "");
+  const suffixPlus = read("suffix_plus");
+  const suffixLetter = read("suffix_letter");
+  const items = ["years", "projects", "refs"]
+    .map((key) => ({
+      count: parseInt(read(`${key}_value`), 10),
+      title: read(`${key}_title`),
+      label: read(`${key}_label`),
+    }))
+    .filter((item) => item.count > 0 && item.title);
 
-  const suffixPlus = stats?.suffix_plus || "+";
-  const suffixLetter = stats?.suffix_letter || "";
-
-  const count1 = useCountUp(yearsNum, 3, inView);
-  const count2 = useCountUp(projectsNum, 3, inView);
-  const count3 = useCountUp(refsNum, 3, inView);
-
-  const items = [
-    { count: count1, title: stats?.years_title || "Jahre Erfahrung", label: stats?.years_label || "Wasserkühlung und Prozesskühlung" },
-    { count: count2, title: stats?.projects_title || "Abgeschlossene Projekte", label: stats?.projects_label || "Nationale und internationale Projekte" },
-    { count: count3, title: stats?.refs_title || "Industrie-Referenzen", label: stats?.refs_label || "Referenzkunden & Anlagen" },
-  ];
+  if (!items.length) return null;
 
   return (
     <section className="fact__area pt-120 pb-90 bg-white">
@@ -95,7 +74,7 @@ const AboutCounter = () => {
               <div className="fact__item mb-30">
                 <div className="fact__count">
                   <div className="fact__number">
-                    <span className="counter">{item.count}</span>
+                    <Count end={item.count} inView={inView} />
                   </div>
                   <div className="fact__letter">
                     {suffixLetter && <span>{suffixLetter}</span>}

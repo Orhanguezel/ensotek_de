@@ -133,7 +133,7 @@ const Footer = () => {
                     </div>
                     <div className="footer__contact mb-30">
                       <span>
-                        {companyBrand?.name || "ENSOTEK Kühltürme & Technologien"}
+                        {companyBrand?.name || "Ensotek"}
                       </span>
                       {companyProfile?.subline && (
                         <p className="mt-10" style={{ fontSize: "16px", opacity: 0.8 }}>
