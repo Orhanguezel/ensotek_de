@@ -60,7 +60,7 @@ VALUES
       'ui_quality_metric_satisfaction_value', '98%',
       'ui_quality_metric_ontime_value',       '95%',
       'ui_quality_metric_control_value',      '100%',
-      'ui_quality_metric_experience_value',   '40+Yıl',
+      'ui_quality_metric_experience_value',   '{{experience_years}}+ Yıl',
 
       -- NEW metrics list (flat)
       'ui_quality_metric_count', '4',
@@ -75,10 +75,10 @@ VALUES
       'ui_quality_metric_3_value', '100%',
       'ui_quality_metric_4_title', 'Deneyim',
       'ui_quality_metric_4_desc',  'Sektör tecrübesi',
-      'ui_quality_metric_4_value', '40+Yıl',
+      'ui_quality_metric_4_value', '{{experience_years}}+ Yıl',
 
       -- Common
-      'ui_year', '40+Yıl',
+      'ui_year', '{{experience_years}}+ Yıl',
 
       -- Static content
       'ui_quality_intro_title',        'Kalite Belgelerimiz & Kalite Standartlarımız',
@@ -184,7 +184,7 @@ VALUES
       'ui_quality_metric_satisfaction_value', '98%',
       'ui_quality_metric_ontime_value',       '95%',
       'ui_quality_metric_control_value',      '100%',
-      'ui_quality_metric_experience_value',   '40+Years',
+      'ui_quality_metric_experience_value',   '{{experience_years}}+ Years',
 
       'ui_quality_metric_count', '4',
       'ui_quality_metric_1_title', 'Customer Satisfaction',
@@ -198,9 +198,9 @@ VALUES
       'ui_quality_metric_3_value', '100%',
       'ui_quality_metric_4_title', 'Experience',
       'ui_quality_metric_4_desc',  'Industry expertise',
-      'ui_quality_metric_4_value', '40+Years',
+      'ui_quality_metric_4_value', '{{experience_years}}+ Years',
 
-      'ui_year', '40+Years',
+      'ui_year', '{{experience_years}}+ Years',
 
       'ui_quality_intro_title', 'Our Quality Certificates & Standards',
       'ui_quality_intro_text',
@@ -301,7 +301,7 @@ VALUES
       'ui_quality_metric_satisfaction_value', '98%',
       'ui_quality_metric_ontime_value',       '95%',
       'ui_quality_metric_control_value',      '100%',
-      'ui_quality_metric_experience_value',   '40+Jahre',
+      'ui_quality_metric_experience_value',   '{{experience_years}}+ Jahre',
 
       'ui_quality_metric_count', '4',
       'ui_quality_metric_1_title', 'Kundenzufriedenheit',
@@ -315,9 +315,9 @@ VALUES
       'ui_quality_metric_3_value', '100%',
       'ui_quality_metric_4_title', 'Erfahrung',
       'ui_quality_metric_4_desc',  'Branchenerfahrung',
-      'ui_quality_metric_4_value', '40+Jahre',
+      'ui_quality_metric_4_value', '{{experience_years}}+ Jahre',
 
-      'ui_year', '40+Jahre',
+      'ui_year', '{{experience_years}}+ Jahre',
 
       'ui_quality_intro_title', 'Unsere Qualitätszertifikate & Standards',
       'ui_quality_intro_text',

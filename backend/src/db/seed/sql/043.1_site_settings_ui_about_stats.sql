@@ -34,7 +34,7 @@ INSERT INTO site_settings (id, `key`, locale, `value`, created_at, updated_at) V
       'ui_about_stats_projects_title', 'Tamamlanan Proje',
       'ui_about_stats_projects_label', 'Yurtiçi ve yurtdışı projeler',
 
-      'ui_about_stats_years_value', '40',
+      'ui_about_stats_years_value', '{{experience_years}}',
       'ui_about_stats_years_title', 'Yıllık Tecrübe',
       'ui_about_stats_years_label', 'Su soğutma ve proses soğutma'
     )
@@ -60,7 +60,7 @@ INSERT INTO site_settings (id, `key`, locale, `value`, created_at, updated_at) V
       'ui_about_stats_projects_title', 'Completed Projects',
       'ui_about_stats_projects_label', 'Domestic and international projects',
 
-      'ui_about_stats_years_value', '40',
+      'ui_about_stats_years_value', '{{experience_years}}',
       'ui_about_stats_years_title', 'Years of Experience',
       'ui_about_stats_years_label', 'Water cooling and process cooling'
     )
@@ -86,7 +86,7 @@ INSERT INTO site_settings (id, `key`, locale, `value`, created_at, updated_at) V
       'ui_about_stats_projects_title', 'Abgeschlossene Projekte',
       'ui_about_stats_projects_label', 'Nationale und internationale Projekte',
 
-      'ui_about_stats_years_value', '40',
+      'ui_about_stats_years_value', '{{experience_years}}',
       'ui_about_stats_years_title', 'Jahre Erfahrung',
       'ui_about_stats_years_label', 'Wasserkühlung und Prozesskühlung'
     )

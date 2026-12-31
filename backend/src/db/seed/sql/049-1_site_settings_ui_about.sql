@@ -70,7 +70,7 @@ VALUES
 
       'ui_about_why_title',         'Neden Ensotek?',
       'ui_about_why_item_count',    '4',
-      'ui_about_why_item_1',        '40+ yıllık deneyim ve kurumsal üretim altyapısı',
+      'ui_about_why_item_1',        '{{experience_years}}+ yıllık deneyim ve kurumsal üretim altyapısı',
       'ui_about_why_item_2',        'Kalite standartları ve dokümantasyon disiplini',
       'ui_about_why_item_3',        'Hızlı geri dönüş ve süreç şeffaflığı',
       'ui_about_why_item_4',        'Uzun vadeli iş ortaklığı yaklaşımı',
@@ -145,7 +145,7 @@ VALUES
 
       'ui_about_why_title',         'Why Ensotek?',
       'ui_about_why_item_count',    '4',
-      'ui_about_why_item_1',        '40+ years of experience and robust manufacturing infrastructure',
+      'ui_about_why_item_1',        '{{experience_years}}+ years of experience and robust manufacturing infrastructure',
       'ui_about_why_item_2',        'Quality standards and disciplined documentation',
       'ui_about_why_item_3',        'Fast response and transparent processes',
       'ui_about_why_item_4',        'Long-term partnership approach',
@@ -220,7 +220,7 @@ VALUES
 
       'ui_about_why_title',         'Warum Ensotek?',
       'ui_about_why_item_count',    '4',
-      'ui_about_why_item_1',        '40+ Jahre Erfahrung und starke Fertigungsinfrastruktur',
+      'ui_about_why_item_1',        '{{experience_years}}+ Jahre Erfahrung und starke Fertigungsinfrastruktur',
       'ui_about_why_item_2',        'Qualitätsstandards und konsequente Dokumentation',
       'ui_about_why_item_3',        'Schnelle Rückmeldung und transparente Prozesse',
       'ui_about_why_item_4',        'Langfristiger Partnerschaftsansatz',

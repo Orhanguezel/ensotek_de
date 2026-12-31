@@ -121,7 +121,7 @@ VALUES
   JSON_OBJECT(
     'html',
     CONCAT(
-      '<p>Ensotek, 40 yıllık deneyimiyle İstanbul Merkez Ofis ve Ankara Fabrikası''nda uzman kadrosu ile su soğutma kuleleri alanında hizmet vermektedir. ',
+      '<p>Ensotek, {{experience_years}} yıllık deneyimiyle İstanbul Merkez Ofis ve Ankara Fabrikası''nda uzman kadrosu ile su soğutma kuleleri alanında hizmet vermektedir. ',
       'Firmamız, Türkiye''nin en büyük su soğutma kulesi üretim tesisine sahiptir.</p>',
       '<p>Cam elyaf takviyeli polyester (FRP) malzemeden, korozyona dayanıklı, boyasız, uzun ömürlü, bakımı kolay ve düşük yatırım/işletme maliyetli açık ve kapalı devre su soğutma kuleleri üretmekteyiz.</p>',
       '<p>Hem yurt içinde hem de yurt dışında binlerce projede başarılı çözümler ürettik. En iyi reklamın ürünün kendisi olduğu prensibiyle, müşterilerimizin tekrar tekrar bizi tercih etmesini ve her seferinde memnun kalmasını hedefliyoruz.</p>',
@@ -129,10 +129,10 @@ VALUES
       'Ensotek, CTI (Cooling Technology Institute) ve SOSIAD üyesidir; üretim sistemimiz ISO-9001:2015 ile belgelenmiştir ve ürünlerimiz CE belgelidir.</p>'
     )
   ),
-  'Ensotek’in 40 yıllık deneyimi, FRP su soğutma kuleleri üretimi ve ulusal/uluslararası projelerdeki lider konumu özetlenir.',
+  'Ensotek’in {{experience_years}} yıllık deneyimi, FRP su soğutma kuleleri üretimi ve ulusal/uluslararası projelerdeki lider konumu özetlenir.',
   'Ensotek su soğutma kuleleri üretim tesisi',
-  'Ensotek Su Soğutma Kuleleri | 40 Yıllık Deneyim',
-  'Ensotek, 40 yıllık deneyimi ve Türkiye’nin en büyük su soğutma kulesi üretim tesisiyle FRP açık ve kapalı devre soğutma kuleleri sunan sektör lideridir.',
+  'Ensotek Su Soğutma Kuleleri | {{experience_years}} Yıllık Deneyim',
+  'Ensotek, {{experience_years}} yıllık deneyimi ve Türkiye’nin en büyük su soğutma kulesi üretim tesisiyle FRP açık ve kapalı devre soğutma kuleleri sunan sektör lideridir.',
   'ensotek,hakkimizda,frp,su sogutma kuleleri,uretim tesisi,acik devre,kapali devre',
   NOW(3),
   NOW(3)
@@ -148,7 +148,7 @@ VALUES
   JSON_OBJECT(
     'html',
     CONCAT(
-      '<p>Ensotek serves its customers from its Istanbul Headquarters and Ankara Factory with an expert team and over 40 years of experience in water cooling towers. ',
+      '<p>Ensotek serves its customers from its Istanbul Headquarters and Ankara Factory with an expert team and over {{experience_years}} years of experience in water cooling towers. ',
       'Our company owns the largest water cooling tower production facility in Turkey.</p>',
       '<p>Ensotek manufactures open and closed circuit water cooling towers made from Fiberglass Reinforced Polyester (FRP), which are corrosion resistant, long-lasting, easy to maintain and offer low investment and operating costs.</p>',
       '<p>We have delivered successful solutions in thousands of projects both in Turkey and abroad. ',
@@ -157,9 +157,9 @@ VALUES
       'Ensotek is a member of CTI (Cooling Technology Institute) and SOSIAD; our production system is certified with ISO-9001:2015 and our products are CE marked.</p>'
     )
   ),
-  'Summarizes Ensotek’s 40+ years of experience, FRP water cooling tower manufacturing, and leadership in domestic/international projects.',
+  'Summarizes Ensotek’s {{experience_years}}+ years of experience, FRP water cooling tower manufacturing, and leadership in domestic/international projects.',
   'Ensotek water cooling tower production facility',
-  'Ensotek Water Cooling Towers | 40+ Years of Experience',
+  'Ensotek Water Cooling Towers | {{experience_years}}+ Years of Experience',
   'Ensotek is the sector leader with Turkey’s largest water cooling tower production facility, delivering FRP open and closed circuit cooling towers for projects worldwide.',
   'ensotek,about us,frp,water cooling towers,production facility,open circuit,closed circuit',
   NOW(3),
@@ -176,7 +176,7 @@ VALUES
   JSON_OBJECT(
     'html',
     CONCAT(
-      '<p>Ensotek betreut seine Kunden mit über 40 Jahren Erfahrung und einem erfahrenen Expertenteam vom Hauptsitz in Istanbul sowie dem Werk in Ankara im Bereich Wasserkühltürme. ',
+      '<p>Ensotek betreut seine Kunden mit über {{experience_years}} Jahren Erfahrung und einem erfahrenen Expertenteam vom Hauptsitz in Istanbul sowie dem Werk in Ankara im Bereich Wasserkühltürme. ',
       'Unser Unternehmen verfügt über die größte Produktionsanlage für Wasserkühltürme in der Türkei.</p>',
       '<p>Wir fertigen offene und geschlossene Wasserkühltürme aus glasfaserverstärktem Polyester (GFK/FRP) – korrosionsbeständig, unlackiert, langlebig, wartungsfreundlich und mit niedrigen Investitions- und Betriebskosten.</p>',
       '<p>Wir haben in der Türkei und im Ausland in tausenden Projekten erfolgreiche Lösungen umgesetzt. ',
@@ -185,9 +185,9 @@ VALUES
       'Ensotek ist Mitglied des CTI (Cooling Technology Institute) und der SOSIAD; unser Produktionssystem ist nach ISO-9001:2015 zertifiziert und unsere Produkte sind CE-gekennzeichnet.</p>'
     )
   ),
-  'Zusammenfassung von Ensoteks über 40 Jahren Erfahrung, der FRP/GFK-Produktion und der führenden Rolle in nationalen und internationalen Projekten.',
+  'Zusammenfassung von Ensoteks über {{experience_years}} Jahren Erfahrung, der FRP/GFK-Produktion und der führenden Rolle in nationalen und internationalen Projekten.',
   'Produktionsanlage für Ensotek Wasserkühltürme',
-  'Ensotek Wasserkühltürme | Über 40 Jahre Erfahrung',
+  'Ensotek Wasserkühltürme | Über {{experience_years}} Jahre Erfahrung',
   'Ensotek ist Branchenführer mit der größten Produktionsanlage für Wasserkühltürme in der Türkei und liefert FRP/GFK-Kühlturm-Lösungen für Projekte weltweit.',
   'ensotek,über uns,gfk,frp,wasserkühltürme,produktionsanlage,offener kreislauf,geschlossener kreislauf',
   NOW(3),

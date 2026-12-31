@@ -262,7 +262,7 @@ VALUES
   JSON_OBJECT(
     'html',
     CONCAT(
-      '<p>Ensotek Su Soğutma Kuleleri’nin kurucusu ve genel müdürüdür. Şirketi yaklaşık <strong>36 yıl önce</strong> kurarak Ensotek’i yerel bir girişimden global ölçekte bilinen bir markaya dönüştürmüştür.</p>',
+      '<p>Ensotek Su Soğutma Kuleleri’nin kurucusu ve genel müdürüdür. Şirketi yaklaşık <strong>{{experience_years}} yıl önce</strong> kurarak Ensotek’i yerel bir girişimden global ölçekte bilinen bir markaya dönüştürmüştür.</p>',
       '<h2>Odak Alanları</h2>',
       '<ul>',
         '<li><strong>Strateji ve büyüme:</strong> Pazarlara açılım ve uzun vadeli büyüme planı</li>',
@@ -295,7 +295,7 @@ VALUES
   JSON_OBJECT(
     'html',
     CONCAT(
-      '<p>He is the founder and managing director of Ensotek Cooling Towers. He established the company around <strong>36 years ago</strong> and scaled it into a globally recognized brand.</p>',
+      '<p>He is the founder and managing director of Ensotek Cooling Towers. He established the company around <strong>{{experience_years}} years ago</strong> and scaled it into a globally recognized brand.</p>',
       '<h2>Key Focus Areas</h2>',
       '<ul>',
         '<li><strong>Strategy &amp; growth:</strong> Market expansion and long-term direction</li>',
@@ -328,7 +328,7 @@ VALUES
   JSON_OBJECT(
     'html',
     CONCAT(
-      '<p>Er ist Geschäftsführer und Gründer von Ensotek. Er gründete das Unternehmen vor rund <strong>36 Jahren</strong> und entwickelte Ensotek zu einer international anerkannten Marke.</p>',
+      '<p>Er ist Geschäftsführer und Gründer von Ensotek. Er gründete das Unternehmen vor rund <strong>{{experience_years}} Jahren</strong> und entwickelte Ensotek zu einer international anerkannten Marke.</p>',
       '<h2>Schwerpunkte</h2>',
       '<ul>',
         '<li><strong>Strategie &amp; Wachstum:</strong> Marktentwicklung und langfristige Ausrichtung</li>',
