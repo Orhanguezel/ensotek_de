@@ -69,85 +69,8 @@
       background: #000 !important;
     }
   }
-
-  &.is-home-initial {
-    padding-top: 15px !important;
-    padding-bottom: 15px !important;
-    background: rgba(0, 0, 0, 0.45) !important;
-    backdrop-filter: blur(2px);
-    transition: all 0.4s ease;
-
-    // Tablet (768-1199px): desktop nav is hidden (hamburger only) — dark bg looks odd.
-    // Use fully transparent so hero image shows through.
-    @media (min-width: 768px) and (max-width: 1199px) {
-      background: transparent !important;
-      backdrop-filter: none !important;
-      box-shadow: none !important;
-      &::before, &::after { display: none; }
-      .header__logo::before { display: none; }
-    }
-
-    // Mobile override: is-home-initial has higher specificity than @media rule above,
-    // so we must reset mobile styles explicitly here.
-    @media (max-width: 767px) {
-      padding-top: env(safe-area-inset-top, 0px) !important;
-      padding-bottom: 0 !important;
-      background: var(--clr-common-white) !important;
-      backdrop-filter: none !important;
-      &::before, &::after { display: none; }
-      .header__logo::before { display: none; }
-    }
-
-    // Horizontal thin lines as requested
-    &::before, &::after {
-      content: '';
-      position: absolute;
-      left: 10%;
-      right: 10%;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.15);
-      z-index: 10;
-    }
-    &::before { top: 0; }
-    &::after { bottom: 0; }
-
-    .header__logo {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      
-      &::before {
-        content: '';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 180px;
-        height: 80px;
-        background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 75%);
-        filter: blur(20px);
-        z-index: -1;
-        pointer-events: none;
-        animation: logoShine 3s ease-in-out infinite alternate;
-      }
-    }
-
-    .main-menu.main-menu-3 nav > ul > li > a {
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-      letter-spacing: 0.02em;
-      &:hover {
-        color: var(--clr-theme-3) !important;
-      }
-    }
-  }
 }
 
-@keyframes logoShine {
-  0% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.9); }
-  50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
-  100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
-}
 // Global menu: compact, no extra spacing
 .menu__main-wrapper-3 {
   justify-content: flex-end !important;

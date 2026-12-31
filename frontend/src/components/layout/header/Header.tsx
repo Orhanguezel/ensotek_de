@@ -88,39 +88,6 @@ const Header = () => {
     };
   }, [checkMenuFit]);
 
-  const isHomePage = useMemo(() => {
-    const segments = (pathname || "/").split("/").filter(Boolean);
-    const normalizedSegments =
-      segments.length > 0 && AVAILABLE_LOCALES.includes(segments[0])
-        ? segments.slice(1)
-        : segments;
-    return normalizedSegments.length === 0;
-  }, [pathname]);
-
-  const [scrolled, setScrolled] = useState(!isHomePage);
-  useEffect(() => {
-    if (!isHomePage) {
-      setScrolled(true);
-      return;
-    }
-
-    setScrolled(window.scrollY > 80);
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      if (scrollPosition > 80) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [isHomePage]);
-
   useEffect(() => {
     setShowUserMenu(false);
   }, [pathname]);
@@ -477,11 +444,7 @@ const Header = () => {
       <header>
         <div
           id="header-sticky"
-          className={
-            isHomePage
-              ? (scrolled ? " sticky" : " is-home-initial") + " header__area-3 header__transparent"
-              : " sticky header__area-3"
-          }
+          className="sticky header__area-3"
         >
           <div className="container-fluid" style={{ maxWidth: 1580 }}>
             <div className="row align-items-center justify-content-between flex-nowrap">
@@ -489,7 +452,7 @@ const Header = () => {
                 <div className="header__logo">
                   <Link href={toLocalizedHref("/")} aria-label={companyBrand?.shortName || "Ensotek"} title={companyBrand?.shortName || "Ensotek"}>
                     <SiteLogo
-                      variant={isHomePage && !scrolled ? "light" : "dark"}
+                      variant="dark"
                       alt={companyBrand?.shortName || "Ensotek"}
                       className="header-logo__img"
                     />

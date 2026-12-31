@@ -154,8 +154,6 @@
 	}
 
 	.hero__content-3 {
-		text-shadow: none;
-
 		h1, h2 {
 			font-size: 1.75rem;
 			font-weight: 800;
@@ -214,6 +212,27 @@
 	}
 }
 
+// Low screens: keep the longest slide and its button above the company bar.
+@media (min-width: 768px) and (max-height: 800px) {
+	.hero__item {
+		padding-top: 100px;
+		padding-bottom: 140px;
+	}
+	.hero__desktop-view .hero__content-3 {
+		h2 {
+			font-size: clamp(2rem, 2.7vw, 3.25rem);
+		}
+		.hero-title-animate {
+			margin-bottom: 14px;
+		}
+		.slider-description {
+			font-size: 1rem !important;
+			line-height: 1.5 !important;
+			margin-bottom: 20px;
+		}
+	}
+}
+
 // Hero background image
 .hero__bg-img {
 	position: absolute;
@@ -224,6 +243,20 @@
 	z-index: 0;
 	img {
 		object-fit: cover;
+	}
+	// Scrim: white text keeps at least 4.5:1 even over a white photo; the right side stays clear.
+	@media (min-width: 768px) {
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: rgba(10, 20, 45, 0.64);
+		}
+	}
+	@media (min-width: 1200px) {
+		&::after {
+			background: linear-gradient(90deg, rgba(10, 20, 45, 0.84) 0%, rgba(10, 20, 45, 0.76) 40%, rgba(10, 20, 45, 0.62) 62%, rgba(10, 20, 45, 0.08) 92%);
+		}
 	}
 	@media (max-width: 767px) {
 		position: relative;
@@ -273,12 +306,14 @@
 
 // Hero content styles
 .hero__content-3 {
-	text-shadow: 0 4px 40px rgba(0, 0, 0, 1);
+	@media (min-width: 1200px) {
+		max-width: 52vw;
+	}
 
 	h1, h2 {
-		font-size: clamp(2.75rem, 4.1vw, 5.6rem);
-		font-weight: 900;
-		line-height: 1.05;
+		font-size: clamp(2.75rem, 3.4vw, 4.5rem);
+		font-weight: 800;
+		line-height: 1.12;
 		letter-spacing: -1.5px;
 		@media (max-width: 991px) {
 			font-size: 3rem;
@@ -298,8 +333,6 @@
 
 	// Mobile: stacked layout - dark text on white bg
 	@media (max-width: 767px) {
-		text-shadow: none;
-
 		h1, h2 {
 			font-size: 1.75rem;
 			font-weight: 800;
@@ -409,7 +442,7 @@
 
 // Hero pagination
 .hero__slider-full .swiper-pagination {
-	bottom: 100px !important;
+	bottom: 122px !important;
 	left: 50% !important;
 	transform: translateX(-50%) !important;
 	width: auto !important;
@@ -418,7 +451,7 @@
 	gap: 12px;
 	z-index: 20 !important;
 	@media (max-width: 991px) {
-		bottom: 80px !important;
+		bottom: 100px !important;
 	}
 	@media (max-width: 767px) {
 		bottom: auto !important;
@@ -803,7 +836,8 @@
 	font-size: clamp(1.05rem, 1.1vw + 0.5rem, 1.35rem) !important;
 	line-height: 1.6 !important;
 	font-weight: 400 !important;
-	color: rgba(255, 255, 255, 0.85);
+	color: #fff;
+	max-width: 720px;
 
 	h1, h2, h3, h4, h5, h6 {
 		color: #fff !important;
