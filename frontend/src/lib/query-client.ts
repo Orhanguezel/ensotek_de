@@ -9,7 +9,8 @@ function makeQueryClient() {
     defaultOptions: {
       queries: {
         staleTime: 2 * 60 * 1000, // 2 min default
-        gcTime: 10 * 60 * 1000, // 10 min garbage collection
+        // Sunucuda süre konmaz: bekleyen zamanlayıcı, isteğin bütün verisini süre dolana kadar bellekte tutar.
+        gcTime: isServer ? Infinity : 10 * 60 * 1000,
         retry: 1,
         refetchOnWindowFocus: false,
       },
