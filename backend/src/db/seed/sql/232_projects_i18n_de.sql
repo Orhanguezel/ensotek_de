@@ -205,7 +205,7 @@ VALUES
   'Iran — Industrieller GFK-Kühlturm Exportprojekt',
   'iran-industrieller-gfk-kuehlturm-exportprojekt',
   'ENSOTEK hat erfolgreich ein GFK-Kühlturm-Exportprojekt für eine Industrieanlage im Iran abgeschlossen.',
-  '{"html":"<p>ENSOTEK hat im Rahmen seines regionalen Exportprogramms erfolgreich ein <strong>GFK/FRP-Kühlturmsystem</strong> an eine Industrieanlage im <strong>Iran</strong> geliefert.</p><h3>Projektdetails</h3><ul><li>Land: Iran</li><li>Produkt: FRP / GFK Offener Kühlturm</li><li>Anwendung: Industrielle Prozesskühlung</li></ul><p>ENSOTEK überträgt seine 40-jährige Erfahrung auf dem türkischen Markt auf internationale Projekte und bietet Industrieanlagen in der gesamten Region des Nahen Ostens und darüber hinaus zuverlässige Kühllösungen.</p>","description":"GFK-Kühlturm-Exportprojekt für Industrieanlage im Iran. ENSOTEK internationale Referenz."}',
+  '{"html":"<p>ENSOTEK hat im Rahmen seines regionalen Exportprogramms erfolgreich ein <strong>GFK/FRP-Kühlturmsystem</strong> an eine Industrieanlage im <strong>Iran</strong> geliefert.</p><h3>Projektdetails</h3><ul><li>Land: Iran</li><li>Produkt: FRP / GFK Offener Kühlturm</li><li>Anwendung: Industrielle Prozesskühlung</li></ul><p>ENSOTEK überträgt seine {{experience_years}}-jährige Erfahrung auf dem türkischen Markt auf internationale Projekte und bietet Industrieanlagen in der gesamten Region des Nahen Ostens und darüber hinaus zuverlässige Kühllösungen.</p>","description":"GFK-Kühlturm-Exportprojekt für Industrieanlage im Iran. ENSOTEK internationale Referenz."}',
   'Iran — GFK-Kühlturm Exportprojekt',
   'Iran GFK Kühlturm Export — ENSOTEK International',
   'ENSOTEK hat erfolgreich GFK-Kühltürme an eine Industrieanlage im Iran exportiert.',
