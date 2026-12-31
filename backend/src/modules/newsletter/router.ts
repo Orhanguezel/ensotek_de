@@ -14,13 +14,13 @@ export async function registerNewsletter(app: FastifyInstance) {
   // Public subscribe / unsubscribe
   app.post(
     `${BASE}/subscribe`,
-    { config: { public: true } },
+    { config: { public: true, rateLimit: { max: 5, timeWindow: '1 minute' } } },
     subscribeNewsletterPublic,
   );
 
   app.post(
     `${BASE}/unsubscribe`,
-    { config: { public: true } },
+    { config: { public: true, rateLimit: { max: 5, timeWindow: '1 minute' } } },
     unsubscribeNewsletterPublic,
   );
 }

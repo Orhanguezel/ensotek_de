@@ -7,5 +7,5 @@ import { createContactPublic } from "./controller";
 const BASE = "/contacts";
 
 export async function registerContacts(app: FastifyInstance) {
-  app.post(`${BASE}`, { config: { public: true } }, createContactPublic);
+  app.post(`${BASE}`, { config: { public: true, rateLimit: { max: 5, timeWindow: '1 minute' } } }, createContactPublic);
 }

@@ -23,7 +23,7 @@ export async function registerReviews(app: FastifyInstance) {
   // Reaction endpoint: şimdilik sadece "like" sayacı
   app.post(
     `${BASE}/:id/reactions`,
-    { config: { public: true } },
+    { config: { public: true, rateLimit: { max: 30, timeWindow: '1 minute' } } },
     addReviewReactionPublic,
   );
 }

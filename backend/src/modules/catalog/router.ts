@@ -9,12 +9,12 @@ import { createCatalogRequestPublic, verifyCatalogRequestPublic } from "./contro
 export async function registerCatalog(app: FastifyInstance) {
   app.post(
     "/catalog-requests",
-    { config: { public: true } },
+    { config: { public: true, rateLimit: { max: 5, timeWindow: '1 minute' } } },
     createCatalogRequestPublic,
   );
   app.get(
     "/catalog-requests/verify",
-    { config: { public: true } },
+    { config: { public: true, rateLimit: { max: 20, timeWindow: '1 minute' } } },
     verifyCatalogRequestPublic,
   );
 }

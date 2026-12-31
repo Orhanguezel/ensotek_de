@@ -1,3 +1,4 @@
+import { registerRateLimit, TRUST_PROXY } from '@ensotek/shared-backend/plugins/rateLimit';
 import { registerTanitioContent } from '@ensotek/shared-backend/integrations/tanitio';
 import { pool as contentPool } from './db/client';
 // =============================================================
@@ -119,6 +120,7 @@ export async function createApp() {
 
   const app = buildFastify({
     logger: env.NODE_ENV !== 'production',
+    trustProxy: TRUST_PROXY,
   }) as FastifyInstance;
 
   app.setValidatorCompiler(validatorCompiler);
@@ -141,6 +143,8 @@ export async function createApp() {
     ],
     exposedHeaders: ['x-total-count', 'content-range', 'range'],
   });
+
+  await registerRateLimit(app);
 
   // Swagger docs
   await app.register(fastifySwagger, {
@@ -221,10 +225,7 @@ export async function createApp() {
       // ✅ IP Blocklist check: skip admin routes + excluded IPs to prevent self-lock
       api.addHook('onRequest', async (req, reply) => {
         if (req.url.startsWith('/api/admin')) return;
-        const ip =
-          (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0]?.trim() ??
-          req.socket?.remoteAddress ??
-          '';
+        const { ip } = req;
         if (!ip) return;
         if (env.AUDIT_EXCLUDE_IPS.includes(ip)) return; // kendi sunucusu asla engellenmez
         if (await isIpBlocked(ip)) {
