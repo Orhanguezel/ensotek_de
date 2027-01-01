@@ -11,6 +11,7 @@ import SocialShare from "@/components/containers/custom-pages/SocialShare";
 import OfferForm from "@/components/containers/offer/OfferForm";
 import Banner from "@/components/layout/banner/Banner";
 import { resolveMediaUrl } from "@/lib/media";
+import { readableSpecKey, specLabelKey } from "@/utils/specLabel";
 
 function cleanContentHtml(html: string | null | undefined): string {
   if (!html) return "";
@@ -115,7 +116,7 @@ const ProductDetail = ({ slug, itemType, basePath, initialData }: ProductDetailP
       <div className="container pt-120 pb-120 text-center">
         <h2>{t("notFoundTitle")}</h2>
         <p className="mb-4">{t("notFoundDescription")}</p>
-        <Link href={basePath} className="btn btn-primary">
+        <Link href={basePath} className="solid__btn">
           {t("backToList")}
         </Link>
       </div>
@@ -125,6 +126,10 @@ const ProductDetail = ({ slug, itemType, basePath, initialData }: ProductDetailP
   const currentUrl = typeof window !== "undefined" ? window.location.href : "";
   const html = cleanContentHtml(item.description);
   const specEntries = Object.entries(item.specifications || {}).filter(([k]) => k !== "youtube_url");
+  const specLabel = (key: string) => {
+    const label = specLabelKey(key);
+    return label ? t(`specLabels.${label}`) : readableSpecKey(key);
+  };
   const youtubeUrl = item.specifications?.youtube_url || "";
   const youtubeId = youtubeUrl ? getYoutubeId(youtubeUrl) : null;
 
@@ -317,12 +322,6 @@ const ProductDetail = ({ slug, itemType, basePath, initialData }: ProductDetailP
                   </div>
                 )}
 
-                <div className="technical__content mb-25">
-                  <div className="technical__title">
-                    <h2 className="postbox__title">{item.title}</h2>
-                  </div>
-                </div>
-
                 {html ? (
                   <div
                     className="tp-postbox-details"
@@ -343,7 +342,7 @@ const ProductDetail = ({ slug, itemType, basePath, initialData }: ProductDetailP
                           </div>
                           <div className="sideber__contact-text">
                             <span>
-                              <strong>{key}:</strong> {String(value)}
+                              <strong>{specLabel(key)}:</strong> {String(value)}
                             </span>
                           </div>
                         </div>

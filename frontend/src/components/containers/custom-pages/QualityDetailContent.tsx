@@ -56,7 +56,7 @@ const QualityDetailContent = ({ items, ui, phone }: QualityDetailContentProps) =
               {/* Introduction Section */}
               <div className="technical__content mb-50">
                 <div className="technical__title">
-                  <h2 className="postbox__title mb-20" style={{ fontSize: '36px', fontWeight: '700' }}>
+                  <h2 className="content-heading">
                     {ui?.ui_quality_intro_title || "Our Quality Certificates & Standards"}
                   </h2>
                 </div>
@@ -81,9 +81,9 @@ const QualityDetailContent = ({ items, ui, phone }: QualityDetailContentProps) =
 
               {/* Standards Section */}
               <div className="technical__content mb-50">
-                <h3 className="mb-20" style={{ fontSize: '28px', fontWeight: '700' }}>
+                <h2 className="content-heading">
                   {ui?.ui_quality_standards_title || "Our Standards"}
-                </h3>
+                </h2>
                 <p className="mb-30" style={{ fontSize: '17px', fontWeight: '500', color: '#555' }}>
                   {ui?.ui_quality_standards_lead}
                 </p>
@@ -109,9 +109,9 @@ const QualityDetailContent = ({ items, ui, phone }: QualityDetailContentProps) =
 
               {/* Commitment Section */}
               <div className="technical__content mb-60">
-                <h3 className="mb-20" style={{ fontSize: '28px', fontWeight: '700' }}>
+                <h2 className="content-heading">
                   {ui?.ui_quality_commitment_title || "Our Quality Commitment"}
-                </h3>
+                </h2>
                 <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#444' }}>
                   {ui?.ui_quality_commitment_text}
                 </p>
@@ -121,7 +121,7 @@ const QualityDetailContent = ({ items, ui, phone }: QualityDetailContentProps) =
               <div className="technical__content">
                 <div className="section__title-wrapper mb-30">
                   <span className="section__subtitle-3">{ui?.ui_quality_certificates_kicker || "Documents"}</span>
-                  <h3 className="section__title-3" style={{ fontSize: '32px' }}>{ui?.ui_quality_certificates_heading || "Our Certificates"}</h3>
+                  <h2 className="content-heading">{ui?.ui_quality_certificates_heading || "Our Certificates"}</h2>
                   {ui?.ui_quality_certificates_desc && (
                     <p className="mt-10">{ui.ui_quality_certificates_desc}</p>
                   )}
@@ -154,7 +154,7 @@ const QualityDetailContent = ({ items, ui, phone }: QualityDetailContentProps) =
                        return (
                          <div key={i} className="metric-item mb-25 text-center p-3" style={{ background: '#f8f9fa', borderRadius: '12px' }}>
                            <h4 className="text-primary mb-5" style={{ fontSize: '28px', fontWeight: '800' }}>{mValue}</h4>
-                           <h5 style={{ fontSize: '16px', fontWeight: '700', color: '#00264d' }}>{mTitle}</h5>
+                           <h5 style={{ fontSize: '16px', fontWeight: '700', color: 'var(--clr-theme-4)' }}>{mTitle}</h5>
                            <p className="mb-0 text-muted" style={{ fontSize: '13px' }}>{mDesc}</p>
                          </div>
                        );
@@ -175,7 +175,7 @@ const QualityDetailContent = ({ items, ui, phone }: QualityDetailContentProps) =
 
               {/* Contact Info Widget */}
               <div className="sideber__widget-item">
-                <div className="sidebar__contact p-4" style={{ background: '#00264d', color: '#fff', borderRadius: '15px' }}>
+                <div className="sidebar__contact p-4" style={{ background: 'var(--clr-theme-4)', color: '#fff', borderRadius: '15px' }}>
                   <h3 className="mb-15" style={{ color: '#fff', fontSize: '22px' }}>{ui?.ui_quality_info_title || "Contact Information"}</h3>
                   <p className="mb-25" style={{ color: 'rgba(255,255,255,0.8)', fontSize: '15px' }}>
                     {ui?.ui_quality_info_desc}
@@ -190,7 +190,7 @@ const QualityDetailContent = ({ items, ui, phone }: QualityDetailContentProps) =
                         <a href={`tel:${phone.replace(/\s/g, '')}`} style={{ color: '#fff', fontWeight: '600' }}>{phone}</a>
                       </div>
                     </div>}
-                    <Link href="/contact" className="tp-btn w-100 text-center" style={{ padding: '12px', fontSize: '14px' }}>
+                    <Link href="/contact" className="solid__btn w-100">
                       {ui?.ui_contact_form || "Contact Form"}
                     </Link>
                   </div>

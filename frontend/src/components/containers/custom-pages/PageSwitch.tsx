@@ -33,7 +33,7 @@ const PageSwitch = ({ slug, initialData }: PageSwitchProps) => {
     return (
       <div className="container pt-120 pb-120 text-center">
         <h2>{t("pageNotFound")}</h2>
-        <Link href="/" className="mt-4 btn btn-primary">{t("returnHome")}</Link>
+        <Link href="/" className="mt-4 solid__btn">{t("returnHome")}</Link>
       </div>
     );
   }
@@ -103,16 +103,8 @@ const TeamDetail = ({ item }: { item: any }) => {
                             </div>
                             )}
                             <div className="technical__content">
-                                <div className="technical__title">
-                                    <h2 className="postbox__title" style={{ fontSize: '42px', fontWeight: '700' }}>{item.title}</h2>
-                                </div>
-                                <h4 className="text-primary mb-30" style={{ fontSize: '22px', fontWeight: '500' }}>
-                                    {item.summary}
-                                </h4>
-                                
-                                <div className="postbox__text mb-50" style={{ fontSize: '18px', lineHeight: '1.8', color: '#333' }}>
-                                    <div dangerouslySetInnerHTML={{ __html: contentHtml }} />
-                                </div>
+                                <h2 className="content-heading">{item.summary}</h2>
+                                <div className="tp-postbox-details mb-50" dangerouslySetInnerHTML={{ __html: contentHtml }} />
                             </div>
                         </div>
                     </div>

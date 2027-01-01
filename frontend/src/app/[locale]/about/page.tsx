@@ -46,7 +46,7 @@ const AboutListPage = async ({
   return (
     <Layout header={1} footer={1}>
       <Banner title={t("aboutTitle")} />
-      <PageList moduleKey="about" title={t("aboutTitle")} basePath="/about" />
+      <PageList moduleKey="about" basePath="/about" />
     </Layout>
   );
 };

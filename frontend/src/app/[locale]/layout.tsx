@@ -19,6 +19,8 @@ import { AppProviders } from '@/providers/AppProviders';
 import { FontAwesomeLoader } from '@/components/FontAwesomeLoader';
 import StackableWidgetsLoader from '@/components/StackableWidgetsLoader';
 
+import { fontVariables } from "@/app/fonts";
+
 // Global Styles
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@/styles/bootstrap-theme.scss";
@@ -195,7 +197,7 @@ export default async function LocaleLayout({
   ]);
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth">
+    <html lang={locale} className={fontVariables} data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />

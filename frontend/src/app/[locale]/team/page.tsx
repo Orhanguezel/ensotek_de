@@ -40,7 +40,7 @@ const TeamPage = async ({
   return (
     <Layout header={1} footer={1}>
       <Banner title={t("teamTitle")} />
-      <PageList initialData={await getSeoRecords("team", locale) as CustomPage[]} moduleKey="team" title={t("teamTitle")} basePath="/team" />
+      <PageList initialData={await getSeoRecords("team", locale) as CustomPage[]} moduleKey="team" basePath="/team" />
     </Layout>
   );
 };

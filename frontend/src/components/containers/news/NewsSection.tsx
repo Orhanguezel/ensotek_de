@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
-import Image from "next/image";
+import ContentCard from "@/components/common/ContentCard";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { useCustomPages } from "@/features/custom-pages/customPages.action";
@@ -52,45 +52,20 @@ const NewsSection = () => {
               <p>{t("empty")}</p>
             </div>
           ) : (
-            items.map((item) => {
-              const imgSrc = resolveMediaUrl(item.featured_image || item.image_url);
-              return (
-              <div key={item.id} className="col-xl-6 col-lg-6 mb-30">
-                <div className="blog__item-3 h-100">
-                  <div className="blog__thumb-3 w-img">
-                    <Link href={`/news/${item.slug}`} title={item.title}>
-                      {imgSrc ? (
-                      <Image
-                        src={imgSrc}
-                        alt={item.featured_image_alt || item.title}
-                        width={700}
-                        height={420}
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        style={{ width: "100%", height: "auto", aspectRatio: "5 / 3", objectFit: "cover" }}
-                      />
-                      ) : (
-                        <div style={{ width: '100%', height: '280px', background: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <span style={{ fontSize: '3rem', fontWeight: 700, color: '#94a3b8' }}>
-                            {item.title?.charAt(0)?.toUpperCase() || 'N'}
-                          </span>
-                        </div>
-                      )}
-                    </Link>
-                  </div>
-
-                  <div className="blog__content-3">
-                    <h3>
-                      <Link href={`/news/${item.slug}`} title={item.title}>{item.title}</Link>
-                    </h3>
-                    <p>{excerpt(item.summary, 170)}</p>
-                    <Link className="link-more" href={`/news/${item.slug}`} title={item.title}>
-                      {t("readMore")}
-                    </Link>
-                  </div>
-                </div>
+            items.map((item) => (
+              <div key={item.id} className="col-lg-6 mb-30">
+                <ContentCard
+                  href={`/news/${item.slug}`}
+                  title={item.title}
+                  summary={excerpt(item.summary, 170)}
+                  image={resolveMediaUrl(item.featured_image || item.image_url)}
+                  imageAlt={item.featured_image_alt || item.title}
+                  linkLabel={t("readMore")}
+                  headingAs="h3"
+                  sizes="(max-width: 991px) 100vw, 50vw"
+                />
               </div>
-              );
-            })
+            ))
           )}
         </div>
 

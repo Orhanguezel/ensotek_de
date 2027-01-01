@@ -105,22 +105,21 @@ export default async function ReferenceDetailPage({ params }: Props) {
 
                 <div className="technical__content">
                    {ref.summary && (
-                      <h2 className="mb-25" style={{ fontSize: '26px', lineHeight: 1.4 }}>
+                      <h2 className="content-heading">
                          {ref.summary}
                       </h2>
                    )}
 
                    {ref.content && (
                      <div 
-                        className="postbox__text mb-50" 
-                        style={{ fontSize: '18px', lineHeight: '1.8' }}
+                        className="tp-postbox-details mb-50"
                         dangerouslySetInnerHTML={{ __html: parseCustomPageContent(ref.content) }} 
                      />
                    )}
 
                    {galleryImages.length > 0 && (
                      <div className="mt-60">
-                        <h3 className="mb-30">{t('gallery')}</h3>
+                        <h2 className="content-heading">{t('gallery')}</h2>
                         <ReferenceGallery images={galleryImages} />
                      </div>
                    )}
@@ -136,7 +135,7 @@ export default async function ReferenceDetailPage({ params }: Props) {
                           href={ref.website_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn btn-outline-primary w-100"
+                          className="border__btn w-100"
                        >
                           {t('visitWebsite')} <i className="fa-light fa-external-link ml-10"></i>
                        </a>
@@ -144,10 +143,10 @@ export default async function ReferenceDetailPage({ params }: Props) {
                   )}
 
                   <div className="sideber__widget-item mb-40">
-                    <div className="sidebar__contact" style={{ background: '#0056b3', borderRadius: '20px', padding: '40px' }}>
+                    <div className="sidebar__contact" style={{ background: 'var(--clr-theme-4)', borderRadius: '12px', padding: '40px' }}>
                        <h3 className="text-white mb-20">{t('ctaTitle')}</h3>
                        <p className="text-white mb-30" style={{ opacity: 0.8 }}>{t('ctaSubtitle')}</p>
-                       <Link href="/contact" className="btn btn-light w-100">
+                       <Link href="/contact" className="solid__btn w-100">
                           {t('ctaButton')}
                        </Link>
                     </div>

@@ -41,8 +41,8 @@ export function ReferencesGrid({
         style={{
           padding: '8px 18px',
           borderRadius: '999px',
-          border: `1px solid ${on ? '#0056b3' : '#e2e8f0'}`,
-          background: on ? '#0056b3' : '#fff',
+          border: `1px solid ${on ? 'var(--clr-theme-1)' : '#e2e8f0'}`,
+          background: on ? 'var(--clr-theme-1)' : '#fff',
           color: on ? '#fff' : '#334155',
           cursor: 'pointer',
           fontSize: '14px',

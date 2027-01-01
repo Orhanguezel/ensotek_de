@@ -7,8 +7,13 @@
 // Breadcrumb style
 .breadcrumb {
 	&__area {
-		padding-top: 120px;
-		padding-bottom: 120px;
+		// Üst menü bandın üstünde durur; başlık kalan alanda ortalanır
+		padding-top: 165px;
+		padding-bottom: 75px;
+		@media #{$xs,$sm,$md}{
+			padding-top: 110px;
+			padding-bottom: 55px;
+		}
 		position: relative;
 		z-index: 1;
         &::before {
@@ -49,7 +54,6 @@
 				span {
 					font-size: 14px;
 					color: var(--clr-theme-1);
-					text-transform: capitalize;
 					font-weight: var(--bd-fw-medium);
 					a {
 						display: inline;
@@ -88,8 +92,9 @@
 .breadcrumb__shape-1 {
 	position: absolute;
 	top: 48%;
-	left: 8%;
+	left: 2%;
 	transform: translateY(-50%);
+	z-index: -1;
 	@media #{$xl,$lg}{
 		left: 2%;
 	}

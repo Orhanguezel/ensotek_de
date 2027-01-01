@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { Link } from "@/i18n/routing";
+import ContentCard from "@/components/common/ContentCard";
 import { useLocale, useTranslations } from "next-intl";
 import { useProducts } from "@/features/products/products.action";
 import type { Product, ProductItemType } from "@/features/products/products.type";
@@ -45,39 +44,20 @@ const ProductList = ({ itemType, basePath, initialData }: ProductListProps) => {
   return (
     <section className="service__list-area pt-120 pb-90">
       <div className="container">
-        <div className="section__title-wrapper mb-60 text-center">
-          <h2 className="section__title-3">
-            {isSparePart ? t("spareListTitle") : t("listTitle")}
-          </h2>
-          <p>{isSparePart ? t("spareListDescription") : t("listDescription")}</p>
+        <div className="section__title-wrapper mb-50 text-center">
+          <p className="mb-0">{isSparePart ? t("spareListDescription") : t("listDescription")}</p>
         </div>
         <div className="row">
           {items.map((item) => (
-            <div key={item.id} className="col-xl-4 col-lg-4 col-md-6 mb-30">
-              <div className="blog__item-3 h-100 p-relative fix">
-                <div className="blog__thumb-3 w-img" style={{ position: 'relative', height: '250px' }}>
-                  <Link href={`${basePath}/${item.slug}`} title={item.title}>
-                    <Image
-                      src={resolveMediaUrl(item.image_url || fallbackSrc)}
-                      alt={item.alt || item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
-                      className="object-cover"
-                    />
-                  </Link>
-                </div>
-                <div className="blog__content-3 p-4 bg-white">
-                  <h3 className="blog__title-3">
-                    <Link href={`${basePath}/${item.slug}`} title={item.title}>{item.title}</Link>
-                  </h3>
-                  <p className="text-muted">
-                    {excerpt(item.description, 150)}
-                  </p>
-                  <Link href={`${basePath}/${item.slug}`} className="read-more-btn" title={item.title}>
-                    {t("readMore")} <i className="fal fa-arrow-right ml-5"></i>
-                  </Link>
-                </div>
-              </div>
+            <div key={item.id} className="col-lg-4 col-md-6 mb-30">
+              <ContentCard
+                href={`${basePath}/${item.slug}`}
+                title={item.title}
+                summary={excerpt(item.description, 150)}
+                image={resolveMediaUrl(item.image_url || fallbackSrc)}
+                imageAlt={item.alt || item.title}
+                linkLabel={t("readMore")}
+              />
             </div>
           ))}
 

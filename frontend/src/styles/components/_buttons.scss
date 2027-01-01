@@ -140,7 +140,7 @@ a.ens-hero-btn:visited {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background-color: #303591 !important;
+  background-color: var(--clr-theme-1) !important;
   color: #fff !important;
   padding: 0 36px;
   font-size: 15px;
@@ -157,7 +157,7 @@ a.ens-hero-btn:visited {
   }
 
   &:hover {
-    background-color: var(--clr-theme-1, #3887fe);
+    background-color: #1d4ed8 !important;
     color: #fff !important;
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(56, 135, 254, 0.35);

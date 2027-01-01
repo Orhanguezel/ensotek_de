@@ -70,13 +70,13 @@ export default async function ReferencesPage({ params }: Props) {
       </section>
 
       {/* CTA */}
-      <section className="cta__area pt-100 pb-100 bg-theme-blue-dark">
+      <section className="cta__area pt-100 pb-100 navy-bg">
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-xl-8 text-center text-white">
               <h2 className="text-white mb-20">{t('ctaTitle')}</h2>
-              <p className="mb-40">{t('ctaSubtitle')}</p>
-              <Link href="/contact" className="btn btn-primary btn-lg">
+              <p className="text-white mb-40">{t('ctaSubtitle')}</p>
+              <Link href="/contact" className="solid__btn">
                 {t('ctaButton')}
               </Link>
             </div>

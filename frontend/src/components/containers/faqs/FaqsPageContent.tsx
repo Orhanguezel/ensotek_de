@@ -7,22 +7,16 @@ import { useFaqs } from '@/features/faqs/faqs.action';
 
 const copy = {
   tr: {
-    kicker: 'Ensotek - Sık Sorulan Sorular',
-    title: 'Sık Sorulan Sorular',
     subtitle: 'Aklınıza takılan soruların yanıtlarını burada bulabilirsiniz.',
-    empty: 'Gösterilecek FAQ kaydı bulunamadı.',
+    empty: 'Gösterilecek soru bulunamadı.',
     loading: 'Yükleniyor...',
   },
   en: {
-    kicker: 'Ensotek - Frequently Asked Questions',
-    title: 'Frequently Asked Questions',
     subtitle: 'You can find answers to common questions here.',
     empty: 'No FAQ records to display.',
     loading: 'Loading...',
   },
   de: {
-    kicker: 'Ensotek - Häufig gestellte Fragen',
-    title: 'Häufig gestellte Fragen',
     subtitle: 'Hier finden Sie Antworten auf häufige Fragen.',
     empty: 'Keine FAQ-Einträge zum Anzeigen.',
     loading: 'Wird geladen...',
@@ -48,9 +42,7 @@ export default function FaqsPageContent({ initialData }: { initialData?: Faq[] }
         <div className="row justify-content-center">
           <div className="col-xl-8 col-lg-10">
             <div className="section__title-wrapper text-center mb-45">
-              <span className="section__title-pre">{t.kicker}</span>
-              <h2 className="section__title">{t.title}</h2>
-              <p>{t.subtitle}</p>
+              <p className="mb-0">{t.subtitle}</p>
             </div>
           </div>
         </div>

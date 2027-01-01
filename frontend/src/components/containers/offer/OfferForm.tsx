@@ -363,7 +363,7 @@ const OfferForm = ({ productId: initialProductId, productName, serviceId: initia
             <div className="touch__submit">
               <button 
                 type="submit" 
-                className="border__btn w-100" 
+                className="solid__btn w-100" 
                 disabled={submitOffer.isPending}
               >
                 {submitOffer.isPending ? t("common.loading") : t("submit") || "Request an Offer"}

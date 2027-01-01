@@ -85,7 +85,7 @@ const LibraryDetail = ({ slug, initialData }: LibraryDetailProps) => {
       <section className="pt-120 pb-120">
         <div className="container text-center">
           <h3>{t("notFound")}</h3>
-          <Link href="/library" className="tp-btn mt-20">
+          <Link href="/library" className="solid__btn mt-20">
             {t("backToList")}
           </Link>
         </div>
@@ -127,8 +127,6 @@ const LibraryDetail = ({ slug, initialData }: LibraryDetailProps) => {
               ) : null}
 
               <div className="blog__content-wrapper library__content-wrap">
-                <h2 className="postbox__title mb-20">{item.name}</h2>
-
                 <div className="interaction-bar mb-30 pb-20 border-bottom d-flex align-items-center justify-content-between">
                   <span className="text-muted">
                     <i className="fal fa-eye mr-5"></i>
@@ -137,7 +135,7 @@ const LibraryDetail = ({ slug, initialData }: LibraryDetailProps) => {
                 </div>
 
                 {html ? (
-                  <div className="tp-postbox-details" style={{}} dangerouslySetInnerHTML={{ __html: html }} ref={(el) => {
+                  <div className="tp-postbox-details" dangerouslySetInnerHTML={{ __html: html }} ref={(el) => {
                     if (el) {
                       el.querySelectorAll('img').forEach((img) => {
                         img.style.maxWidth = '60%';

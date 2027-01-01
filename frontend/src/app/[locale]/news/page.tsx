@@ -40,7 +40,7 @@ const NewsListPage = async ({
   return (
     <Layout header={1} footer={1}>
       <Banner title={t("title")} />
-      <PageList initialData={await getSeoRecords("news", locale) as CustomPage[]} moduleKey="news" title={t("title")} />
+      <PageList initialData={await getSeoRecords("news", locale) as CustomPage[]} moduleKey="news" />
     </Layout>
   );
 };

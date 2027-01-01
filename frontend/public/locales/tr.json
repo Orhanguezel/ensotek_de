@@ -573,7 +573,7 @@
       "title": "En son haberler",
       "description": "Ensotek duyurularını ve sektörel gelişmeleri takip edin.",
       "empty": "Henüz haber bulunmuyor.",
-      "readMore": "Devamını Oku"
+      "readMore": "Detayı Gör"
     },
     "newsletterHome": {
       "title": "Bültene Katılın",
@@ -690,7 +690,7 @@
       "star1": "1 Yıldız",
       "successMessage": "Yorumunuz başarıyla gönderildi ve onay bekliyor.",
       "noComments": "Henüz yorum yok. İlk yorumu siz yapın!",
-      "readMore": "DEVAMINI OKU",
+      "readMore": "Detayı Gör",
       "noItems": "Bu kategoride henüz içerik bulunmuyor.",
       "moduleNames": {
         "blog": "blog",
@@ -713,7 +713,18 @@
       "otherServices": "Diğer Hizmetler",
       "serviceInfo": "Hizmet Bilgisi",
       "service": "Hizmet",
-      "pageDetailTitle": "Sayfa Detayı"
+      "pageDetailTitle": "Sayfa Detayı",
+      "serviceTypes": {
+        "maintenance_and_repair": "Bakım ve onarım",
+        "modernization": "Modernizasyon",
+        "spare_parts_and_components": "Yedek parça ve bileşenler",
+        "automation_scada": "Otomasyon ve SCADA",
+        "engineering_support": "Mühendislik desteği",
+        "site_survey_engineering": "Saha keşfi ve mühendislik",
+        "performance_optimization": "Performans optimizasyonu",
+        "commissioning_startup": "Devreye alma",
+        "emergency_response": "Acil müdahale"
+      }
     },
     "offer": {
       "title": "Teknik Soğutma Kulesi Teklif Formu",
@@ -765,7 +776,50 @@
       "info": "Bilgi",
       "productCode": "Ürün Kodu",
       "specifications": "Teknik Özellikler",
-      "tags": "Etiketler"
+      "tags": "Etiketler",
+      "specLabels": {
+        "series": "Seri",
+        "cellType": "Hücre tipi",
+        "capacityConditions": "Kapasite koşulları",
+        "purpose": "Amaç",
+        "location": "Konum",
+        "material": "Malzeme",
+        "materialOptions": "Malzeme seçenekleri",
+        "materialBelow55C": "Malzeme (55 °C altı)",
+        "materialAbove55C": "Malzeme (55 °C üstü)",
+        "temperatureThreshold": "Sıcaklık eşiği",
+        "temperature": "Sıcaklık",
+        "design": "Tasarım",
+        "compatibility": "Uyumluluk",
+        "useCases": "Kullanım alanı",
+        "service": "Kullanım koşulu",
+        "principle": "Çalışma prensibi",
+        "function": "Görevi",
+        "types": "Tipler",
+        "manufacturing": "Üretim yöntemi",
+        "quantity": "Adet",
+        "packaging": "Paketleme",
+        "dimensions": "Ölçüler",
+        "productName": "Ürün adı",
+        "density": "Yoğunluk",
+        "benefits": "Avantajlar",
+        "typicalIndustries": "Tipik tesisler",
+        "bestFor": "Uygun olduğu koşullar",
+        "maintenance": "Bakım",
+        "installation": "Montaj",
+        "performance": "Performans",
+        "adjustment": "Ayar",
+        "connection": "Bağlantı",
+        "connectionPlate": "Bağlantı tablası",
+        "features": "Özellikler",
+        "selection": "Seçim",
+        "bladeMaterials": "Kanat malzemeleri",
+        "housing": "Gövde",
+        "insulation": "İzolasyon",
+        "protection": "Koruma sınıfı",
+        "fanSpeed": "Fan çevre hızı",
+        "fanDiameterNote": "Fan çapına göre tahrik"
+      }
     },
     "notFoundPage": {
       "title": "Sayfa Bulunamadı",
@@ -869,7 +923,7 @@
     "ctaSubtitle": "Vizyonunuzu gerçekleştirmenize yardımcı olalım.",
     "ctaButton": "İletişime Geç",
     "gallery": "Galeri",
-    "viewDetails": "Detayları Gör",
+    "viewDetails": "Detayı Gör",
     "client": "Müşteri",
     "location": "Konum"
   }

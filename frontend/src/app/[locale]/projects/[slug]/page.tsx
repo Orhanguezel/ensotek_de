@@ -11,6 +11,7 @@ import Layout from '@/components/layout/Layout';
 import Banner from '@/components/layout/banner/Banner';
 import { ReferenceGallery } from '@/components/sections/ReferenceGallery';
 import { resolveMediaUrl } from '@/lib/media';
+import { completionDate } from '@/utils/completionDate';
 import { canonicalFor, languagesMap } from '@/seo/alternates';
 
 function parseList(value: string | null | undefined): string[] {
@@ -80,7 +81,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const facts = [
     { label: t('client'), value: proj.client_name },
     { label: t('location'), value: proj.location },
-    { label: t('completionDate'), value: proj.complete_date },
+    { label: t('completionDate'), value: completionDate(proj.complete_date, locale) },
   ].filter((fact) => fact.value);
 
   return (
@@ -110,14 +111,14 @@ export default async function ProjectDetailPage({ params }: Props) {
                 </div>
               )}
 
-              {proj.summary && <p className="mb-25">{proj.summary}</p>}
+              {proj.summary && <p className="content-lead">{proj.summary}</p>}
               {proj.content && (
-                <div className="postbox__text mb-40" dangerouslySetInnerHTML={{ __html: parseCustomPageContent(proj.content) }} />
+                <div className="tp-postbox-details mb-40" dangerouslySetInnerHTML={{ __html: parseCustomPageContent(proj.content) }} />
               )}
 
               {features.length > 0 && (
                 <div className="mb-40">
-                  <h2 className="mb-20" style={{ fontSize: '26px' }}>{t('keyFeatures')}</h2>
+                  <h2 className="content-heading">{t('keyFeatures')}</h2>
                   <ul className="related-resources__list">
                     {features.map((feature) => (
                       <li key={feature}>
@@ -131,7 +132,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
               {galleryImages.length > 0 && (
                 <div>
-                  <h2 className="mb-20" style={{ fontSize: '26px' }}>{t('gallery')}</h2>
+                  <h2 className="content-heading">{t('gallery')}</h2>
                   <ReferenceGallery images={galleryImages} />
                 </div>
               )}

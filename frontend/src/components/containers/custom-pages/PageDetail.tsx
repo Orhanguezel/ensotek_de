@@ -119,12 +119,8 @@ const PageDetail = ({ item }: PageDetailProps) => {
                 <div className="blog__content-wrapper" style={{ border: 'none', padding: '0' }}>
                     <div className="blog__content-item" style={{ border: 'none', margin: 0, padding: 0 }}>
                         <div className="technical__content mb-25">
-                            <div className="technical__title">
-                                <h2 className="postbox__title" style={{ fontSize: '42px', fontWeight: '700', lineHeight: '1.2' }}>{item.title}</h2>
-                            </div>
-                            
                             {item.summary && (
-                                <p className="postbox__lead" style={{ fontSize: '20px', lineHeight: '1.6', color: '#555', fontStyle: 'italic', marginBottom: '30px' }}>
+                                <p className="content-lead">
                                     {item.summary}
                                 </p>
                             )}

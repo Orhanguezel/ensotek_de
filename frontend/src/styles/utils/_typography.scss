@@ -1,13 +1,9 @@
 
-// font url
-
-$font-url: 'https://fonts.google.com/specimen/Poppins?query=poppins' ;
-
 // font family
 $font-family: (
     ff: (
-        body: "'Poppins', sans-serif;",
-        heading: "'Prompt', sans-serif;",
+        body: "var(--font-body), sans-serif",
+        heading: "var(--font-heading), sans-serif",
         fontawesome: '"Font Awesome 6 Pro"',
     )
 );
@@ -33,8 +29,8 @@ $font-size: (
     fs: (
         body: '16px',
         p: '16px',
-        h1: '80px',
-        h2: '50px',
+        h1: '50px',
+        h2: '32px',
         h3: '22px',
         h4: '20px',
         h5: '16px',

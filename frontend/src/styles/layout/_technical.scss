@@ -25,7 +25,7 @@
 	}
 }
 .technical__content {
-	p {
+	p:not([class*="mb-"]) {
 		line-height: 28px;
 		margin-bottom: 0;
 	}

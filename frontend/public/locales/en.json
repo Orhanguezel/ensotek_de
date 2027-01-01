@@ -573,7 +573,7 @@
       "title": "Latest news",
       "description": "Follow Ensotek announcements and industry updates.",
       "empty": "No news items found yet.",
-      "readMore": "Read More"
+      "readMore": "View Details"
     },
     "newsletterHome": {
       "title": "Join Our Newsletter",
@@ -597,7 +597,7 @@
       "titleMark": "Documents",
       "coverAlt": "library cover image",
       "readMore": "READ MORE",
-      "viewDetail": "View Detail",
+      "viewDetail": "View Details",
       "viewDetailAria": "view detail",
       "viewAll": "View all documents",
       "empty": "No library content found.",
@@ -690,7 +690,7 @@
       "star1": "1 Star",
       "successMessage": "Your comment was submitted successfully and is pending approval.",
       "noComments": "No comments yet. Be the first to comment!",
-      "readMore": "READ MORE",
+      "readMore": "View Details",
       "noItems": "No items found in this category.",
       "moduleNames": {
         "blog": "blog",
@@ -713,7 +713,18 @@
       "otherServices": "Other Services",
       "serviceInfo": "Service Info",
       "service": "Service",
-      "pageDetailTitle": "Page Detail"
+      "pageDetailTitle": "Page Detail",
+      "serviceTypes": {
+        "maintenance_and_repair": "Maintenance and repair",
+        "modernization": "Modernization",
+        "spare_parts_and_components": "Spare parts and components",
+        "automation_scada": "Automation and SCADA",
+        "engineering_support": "Engineering support",
+        "site_survey_engineering": "Site survey and engineering",
+        "performance_optimization": "Performance optimization",
+        "commissioning_startup": "Commissioning and startup",
+        "emergency_response": "Emergency response"
+      }
     },
     "products": {
       "loading": "Loading...",
@@ -732,7 +743,50 @@
       "info": "Info",
       "productCode": "Product Code",
       "specifications": "Specifications",
-      "tags": "Tags"
+      "tags": "Tags",
+      "specLabels": {
+        "series": "Series",
+        "cellType": "Cell type",
+        "capacityConditions": "Capacity conditions",
+        "purpose": "Purpose",
+        "location": "Location",
+        "material": "Material",
+        "materialOptions": "Material options",
+        "materialBelow55C": "Material (below 55 °C)",
+        "materialAbove55C": "Material (above 55 °C)",
+        "temperatureThreshold": "Temperature threshold",
+        "temperature": "Temperature",
+        "design": "Design",
+        "compatibility": "Compatibility",
+        "useCases": "Applications",
+        "service": "Service conditions",
+        "principle": "Operating principle",
+        "function": "Function",
+        "types": "Types",
+        "manufacturing": "Manufacturing",
+        "quantity": "Quantity",
+        "packaging": "Packaging",
+        "dimensions": "Dimensions",
+        "productName": "Product name",
+        "density": "Density",
+        "benefits": "Benefits",
+        "typicalIndustries": "Typical industries",
+        "bestFor": "Best suited for",
+        "maintenance": "Maintenance",
+        "installation": "Installation",
+        "performance": "Performance",
+        "adjustment": "Adjustment",
+        "connection": "Connection",
+        "connectionPlate": "Connection plate",
+        "features": "Features",
+        "selection": "Selection",
+        "bladeMaterials": "Blade materials",
+        "housing": "Housing",
+        "insulation": "Insulation",
+        "protection": "Protection class",
+        "fanSpeed": "Fan tip speed",
+        "fanDiameterNote": "Drive by fan diameter"
+      }
     },
     "offer": {
       "title": "Technical Cooling Tower Offer Form",
@@ -869,7 +923,7 @@
     "ctaSubtitle": "Let us help you realize your vision.",
     "ctaButton": "Get in Touch",
     "gallery": "Gallery",
-    "viewDetails": "View details",
+    "viewDetails": "View Details",
     "client": "Client",
     "location": "Location"
   }

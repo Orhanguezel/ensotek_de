@@ -135,11 +135,8 @@ export default function ContactPage() {
             <div className="col-xl-4 col-lg-5">
               <div className="touch__left mb-60">
                 <div className="section__title-wrapper">
-                  <span className="section__subtitle s-2">
-                    <span>{t("pages.contact_subtitle")}</span>
-                  </span>
                   <h2 className="section__title s-2 mb-30">
-                    <span className="down__mark-line">{t("pages.contact")}</span>
+                    <span className="down__mark-line">{t("pages.contact_subtitle")}</span>
                   </h2>
                 </div>
 
@@ -279,7 +276,7 @@ export default function ContactPage() {
               <div className="touch__contact p-relative">
                 <div className="touch__carcle"></div>
                 <div className="touch__content-title">
-                  <h3>{t("pages.contact_subtitle")}</h3>
+                  <h3>{t("pages.form_message")}</h3>
                 </div>
                 <form onSubmit={onSubmit}>
                   <div className="row">
@@ -366,7 +363,7 @@ export default function ContactPage() {
                       {success && <p className="text-success mb-10">{success}</p>}
 
                       <div className="touch__submit">
-                        <button className="border__btn" type="submit" disabled={submitContact.isPending}>
+                        <button className="solid__btn" type="submit" disabled={submitContact.isPending}>
                           {submitContact.isPending ? t("common.loading") : t("pages.form_send")}
                         </button>
                       </div>

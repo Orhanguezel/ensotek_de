@@ -22,7 +22,6 @@ function cleanContentHtml(html: string): string {
 
 const ServiceDetail = ({ item }: ServiceDetailProps) => {
   const t = useTranslations("ensotek.customPage");
-  const ts = useTranslations("ensotek.staticPages");
   const tOffer = useTranslations("ensotek.offer");
 
   // Fetch related services
@@ -270,12 +269,6 @@ const ServiceDetail = ({ item }: ServiceDetailProps) => {
                 {/* Content Box */}
                 <div className="blog__content-wrapper" style={{ border: 'none', padding: '0' }}>
                     <div className="blog__content-item" style={{ border: 'none', margin: 0, padding: 0 }}>
-                        <div className="technical__content mb-25">
-                            <div className="technical__title">
-                                <h2 className="postbox__title" style={{ fontSize: '42px', fontWeight: '700', lineHeight: '1.2' }}>{item.name}</h2>
-                            </div>
-                        </div>
-
                         <div className="technical__content">
                             <div
                                 className="tp-postbox-details"
@@ -347,7 +340,7 @@ const ServiceDetail = ({ item }: ServiceDetailProps) => {
                                     <i className="fa-light fa-gear"></i>
                                 </div>
                                 <div className="sideber__contact-text">
-                                    <span>{item.type ? (ts.has(item.type) ? ts(item.type) : item.type.replace(/_/g, ' ')) : t("service")}</span>
+                                    <span>{item.type && t.has(`serviceTypes.${item.type}`) ? t(`serviceTypes.${item.type}`) : item.name}</span>
                                 </div>
                             </div>
                             <PageReaction pageId={item.id} />
@@ -355,14 +348,8 @@ const ServiceDetail = ({ item }: ServiceDetailProps) => {
                             <div className="mt-30">
                                 <Link
                                     href={`/offer?type=service&id=${item.id}`}
-                                    className="border__btn w-100 text-center"
+                                    className="solid__btn w-100"
                                     title={tOffer("getOffer")}
-                                    style={{
-                                        backgroundColor: 'var(--clr-theme-1)',
-                                        color: 'white',
-                                        borderColor: 'var(--clr-theme-1)',
-                                        display: 'block'
-                                    }}
                                 >
                                     {tOffer("getOffer")}
                                 </Link>
