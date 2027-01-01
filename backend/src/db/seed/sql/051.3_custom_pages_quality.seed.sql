@@ -24,8 +24,6 @@ SET @IMG_QUALITY_MAIN :=
   'https://res.cloudinary.com/dbozv7wqd/image/upload/v1757875082/uploads/ensotek/about-images/russia-cooling-tower-1757875080869-645546842.webp';
 
 -- 6 Sertifika görselleri (ensotek.de — admin panelinden Cloudinary'ye taşınmalı)
-SET @IMG_CERT_1 := 'https://www.ensotek.de/uploads/zertifika/14001_1.jpg';
-SET @IMG_CERT_2 := 'https://www.ensotek.de/uploads/zertifika/45001_1.jpg';
 SET @IMG_CERT_3 := 'https://www.ensotek.de/uploads/zertifika/ce-belgesi-ce-declaration.jpg';
 SET @IMG_CERT_4 := 'https://www.ensotek.de/uploads/zertifika/eac-ensotek.jpg';
 SET @IMG_CERT_5 := 'https://www.ensotek.de/uploads/zertifika/iso-9001.jpg';
@@ -119,8 +117,8 @@ VALUES
   'Ensotek kalite belgeleri ve sertifikaları sayfası',
   'Ensotek kalite belgeleri – sertifikalar',
   'Kalite Belgelerimiz & Kalite Standartlarımız | Ensotek',
-  'Ensotek kalite belgeleri ve kalite standartları: ISO 9001, ISO 14001, iş sağlığı ve güvenliği yaklaşımı ve uygunluk dokümantasyonları. Sertifikaları ayrı görsellerle inceleyin.',
-  'ensotek,kalite,sertifika,iso 9001,iso 14001,iso 45001,ohsas,standartlar',
+  'Ensotek kalite belgeleri ve kalite standartları: ISO 9001, iş sağlığı ve güvenliği yaklaşımı ve uygunluk dokümantasyonları. Sertifikaları ayrı görsellerle inceleyin.',
+  'ensotek,kalite,sertifika,iso 9001,standartlar',
   NOW(3),
   NOW(3)
 ),
@@ -134,8 +132,8 @@ VALUES
   'Ensotek quality certificates and standards page',
   'Ensotek quality certificates – certifications',
   'Quality Certificates & Quality Standards | Ensotek',
-  'Ensotek quality certificates and standards: ISO 9001, ISO 14001, occupational health & safety approach and compliance documentation. Review certificates as individual visuals.',
-  'ensotek,quality,certificate,iso 9001,iso 14001,iso 45001,ohsas,standards',
+  'Ensotek quality certificates and standards: ISO 9001, occupational health & safety approach and compliance documentation. Review certificates as individual visuals.',
+  'ensotek,quality,certificate,iso 9001,standards',
   NOW(3),
   NOW(3)
 ),
@@ -149,8 +147,8 @@ VALUES
   'Ensotek Qualitätszertifikate und Qualitätsstandards',
   'Ensotek Qualitätszertifikate – Zertifizierungen',
   'Qualitätszertifikate & Qualitätsstandards | Ensotek',
-  'Ensotek Qualitätszertifikate und Standards: ISO 9001, ISO 14001, Arbeitsschutz-Ansatz sowie Konformitäts- und Dokumentationsprozesse. Zertifikate als einzelne Visuals prüfen.',
-  'ensotek,qualität,zertifikat,iso 9001,iso 14001,iso 45001,ohsas,standards',
+  'Ensotek Qualitätszertifikate und Standards: ISO 9001, Arbeitsschutz-Ansatz sowie Konformitäts- und Dokumentationsprozesse. Zertifikate als einzelne Visuals prüfen.',
+  'ensotek,qualität,zertifikat,iso 9001,standards',
   NOW(3),
   NOW(3)
 )

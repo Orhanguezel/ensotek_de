@@ -60,7 +60,7 @@ export async function GET(): Promise<Response> {
 
   const body = `# Ensotek — Industrial Water Cooling Towers
 
-> Ensotek is a manufacturer of industrial water cooling towers. It produces open-circuit, closed-circuit and counterflow cooling towers in FRP/GRP (fiber-reinforced polyester), engineered for corrosion resistance and long service life. Ensotek is certified to ISO 9001 (Quality), ISO 14001 (Environment), ISO 45001 (Occupational Health & Safety) and CE (EC Declaration of Conformity, Machinery Directive 2006/42/EC). Services cover design, manufacturing, installation, commissioning, maintenance/repair, modernization/retrofit and spare parts for cooling systems.
+> Ensotek is a manufacturer of industrial water cooling towers. It produces open-circuit, closed-circuit and counterflow cooling towers in FRP/GRP (fiber-reinforced polyester), engineered for corrosion resistance and long service life. Ensotek is certified to ISO 9001 (Quality) and CE (EC Declaration of Conformity, Machinery Directive 2006/42/EC). Services cover design, manufacturing, installation, commissioning, maintenance/repair, modernization/retrofit and spare parts for cooling systems.
 
 ## Products
 ${list(products, "product")}

@@ -95,8 +95,6 @@ VALUES
 
       -- Backward compat standards
       'ui_quality_std_iso9001',        'Kalite Yönetim Sistemi',
-      'ui_quality_std_iso14001',       'Çevre Yönetim Sistemi',
-      'ui_quality_std_iso45001',       'İş Sağlığı ve Güvenliği yaklaşımı',
       'ui_quality_std_compliance_title','Uygunluk & standartlara uyum',
       'ui_quality_std_compliance_desc','Ürün güvenliği ve dokümantasyon disiplinleri',
       'ui_quality_std_trace_title',    'İzlenebilirlik',
@@ -105,30 +103,22 @@ VALUES
       'ui_quality_std_capa_desc',      'Denetimler, DÖF/CAPA ve geri bildirim yönetimi',
 
       -- NEW standards list (flat)
-      'ui_quality_std_item_count', '6',
+      'ui_quality_std_item_count', '4',
       'ui_quality_std_item_1_strong', 'ISO 9001',
       'ui_quality_std_item_1_title',  '',
       'ui_quality_std_item_1_text',   'Kalite Yönetim Sistemi',
 
-      'ui_quality_std_item_2_strong', 'ISO 14001',
+      'ui_quality_std_item_2_strong', 'Uygunluk & standartlara uyum',
       'ui_quality_std_item_2_title',  '',
-      'ui_quality_std_item_2_text',   'Çevre Yönetim Sistemi',
+      'ui_quality_std_item_2_text',   'Ürün güvenliği ve dokümantasyon disiplinleri',
 
-      'ui_quality_std_item_3_strong', 'ISO 45001 / OHSAS',
+      'ui_quality_std_item_3_strong', 'İzlenebilirlik',
       'ui_quality_std_item_3_title',  '',
-      'ui_quality_std_item_3_text',   'İş Sağlığı ve Güvenliği yaklaşımı',
+      'ui_quality_std_item_3_text',   'Malzeme/komponent takibi, üretim kayıtları ve kalite kontrol raporları',
 
-      'ui_quality_std_item_4_strong', 'Uygunluk & standartlara uyum',
+      'ui_quality_std_item_4_strong', 'Sürekli iyileştirme',
       'ui_quality_std_item_4_title',  '',
-      'ui_quality_std_item_4_text',   'Ürün güvenliği ve dokümantasyon disiplinleri',
-
-      'ui_quality_std_item_5_strong', 'İzlenebilirlik',
-      'ui_quality_std_item_5_title',  '',
-      'ui_quality_std_item_5_text',   'Malzeme/komponent takibi, üretim kayıtları ve kalite kontrol raporları',
-
-      'ui_quality_std_item_6_strong', 'Sürekli iyileştirme',
-      'ui_quality_std_item_6_title',  '',
-      'ui_quality_std_item_6_text',   'Denetimler, DÖF/CAPA ve geri bildirim yönetimi',
+      'ui_quality_std_item_4_text',   'Denetimler, DÖF/CAPA ve geri bildirim yönetimi',
 
       -- Sidebar contact card
       'ui_quality_info_title', 'İletişim Bilgileri',
@@ -215,8 +205,6 @@ VALUES
         'Ensotek commits to reliable solutions through standards compliance, traceability, and continuous improvement across design, production, and on-site processes.',
 
       'ui_quality_std_iso9001', 'Quality Management System',
-      'ui_quality_std_iso14001','Environmental Management System',
-      'ui_quality_std_iso45001','Occupational Health & Safety approach',
       'ui_quality_std_compliance_title','Compliance & adherence to standards',
       'ui_quality_std_compliance_desc','Product safety and disciplined documentation',
       'ui_quality_std_trace_title','Traceability',
@@ -224,30 +212,22 @@ VALUES
       'ui_quality_std_capa_title','Continuous improvement',
       'ui_quality_std_capa_desc','Audits, CAPA management, and feedback handling',
 
-      'ui_quality_std_item_count', '6',
+      'ui_quality_std_item_count', '4',
       'ui_quality_std_item_1_strong', 'ISO 9001',
       'ui_quality_std_item_1_title',  '',
       'ui_quality_std_item_1_text',   'Quality Management System',
 
-      'ui_quality_std_item_2_strong', 'ISO 14001',
+      'ui_quality_std_item_2_strong', 'Compliance & adherence to standards',
       'ui_quality_std_item_2_title',  '',
-      'ui_quality_std_item_2_text',   'Environmental Management System',
+      'ui_quality_std_item_2_text',   'Product safety and disciplined documentation',
 
-      'ui_quality_std_item_3_strong', 'ISO 45001 / OHSAS',
+      'ui_quality_std_item_3_strong', 'Traceability',
       'ui_quality_std_item_3_title',  '',
-      'ui_quality_std_item_3_text',   'Occupational Health & Safety approach',
+      'ui_quality_std_item_3_text',   'Material/component tracking, production records, and quality inspection reports',
 
-      'ui_quality_std_item_4_strong', 'Compliance & adherence to standards',
+      'ui_quality_std_item_4_strong', 'Continuous improvement',
       'ui_quality_std_item_4_title',  '',
-      'ui_quality_std_item_4_text',   'Product safety and disciplined documentation',
-
-      'ui_quality_std_item_5_strong', 'Traceability',
-      'ui_quality_std_item_5_title',  '',
-      'ui_quality_std_item_5_text',   'Material/component tracking, production records, and quality inspection reports',
-
-      'ui_quality_std_item_6_strong', 'Continuous improvement',
-      'ui_quality_std_item_6_title',  '',
-      'ui_quality_std_item_6_text',   'Audits, CAPA management, and feedback handling',
+      'ui_quality_std_item_4_text',   'Audits, CAPA management, and feedback handling',
 
       'ui_quality_info_title', 'Contact Information',
       'ui_quality_info_desc',
@@ -332,8 +312,6 @@ VALUES
         'Ensotek verpflichtet sich zu zuverlässigen Lösungen durch Normkonformität, Rückverfolgbarkeit und kontinuierliche Verbesserung in Design-, Produktions- und Vor-Ort-Prozessen.',
 
       'ui_quality_std_iso9001','Qualitätsmanagementsystem',
-      'ui_quality_std_iso14001','Umweltmanagementsystem',
-      'ui_quality_std_iso45001','Arbeitsschutz-Ansatz',
       'ui_quality_std_compliance_title','Konformität & Normeinhaltung',
       'ui_quality_std_compliance_desc','Produktsicherheit und konsequente Dokumentation',
       'ui_quality_std_trace_title','Rückverfolgbarkeit',
@@ -341,30 +319,22 @@ VALUES
       'ui_quality_std_capa_title','Kontinuierliche Verbesserung',
       'ui_quality_std_capa_desc','Audits, CAPA-Maßnahmen und Feedback-Management',
 
-      'ui_quality_std_item_count', '6',
+      'ui_quality_std_item_count', '4',
       'ui_quality_std_item_1_strong', 'ISO 9001',
       'ui_quality_std_item_1_title',  '',
       'ui_quality_std_item_1_text',   'Qualitätsmanagementsystem',
 
-      'ui_quality_std_item_2_strong', 'ISO 14001',
+      'ui_quality_std_item_2_strong', 'Konformität & Normeinhaltung',
       'ui_quality_std_item_2_title',  '',
-      'ui_quality_std_item_2_text',   'Umweltmanagementsystem',
+      'ui_quality_std_item_2_text',   'Produktsicherheit und konsequente Dokumentation',
 
-      'ui_quality_std_item_3_strong', 'ISO 45001 / OHSAS',
+      'ui_quality_std_item_3_strong', 'Rückverfolgbarkeit',
       'ui_quality_std_item_3_title',  '',
-      'ui_quality_std_item_3_text',   'Arbeitsschutz-Ansatz',
+      'ui_quality_std_item_3_text',   'Material-/Komponentenverfolgung, Produktionsaufzeichnungen und Prüfberichte',
 
-      'ui_quality_std_item_4_strong', 'Konformität & Normeinhaltung',
+      'ui_quality_std_item_4_strong', 'Kontinuierliche Verbesserung',
       'ui_quality_std_item_4_title',  '',
-      'ui_quality_std_item_4_text',   'Produktsicherheit und konsequente Dokumentation',
-
-      'ui_quality_std_item_5_strong', 'Rückverfolgbarkeit',
-      'ui_quality_std_item_5_title',  '',
-      'ui_quality_std_item_5_text',   'Material-/Komponentenverfolgung, Produktionsaufzeichnungen und Prüfberichte',
-
-      'ui_quality_std_item_6_strong', 'Kontinuierliche Verbesserung',
-      'ui_quality_std_item_6_title',  '',
-      'ui_quality_std_item_6_text',   'Audits, CAPA-Maßnahmen und Feedback-Management',
+      'ui_quality_std_item_4_text',   'Audits, CAPA-Maßnahmen und Feedback-Management',
 
       'ui_quality_info_title', 'Kontaktinformationen',
       'ui_quality_info_desc',
