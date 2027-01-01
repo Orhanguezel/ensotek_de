@@ -8,6 +8,7 @@ import type { CustomPage } from '@/features/custom-pages/customPages.type';
 
 import { getRuntimeLocaleSettings, API_BASE_URL } from './locale-settings';
 import { FALLBACK_LOCALE } from './locales';
+import { apiFetch } from './api-fetch';
 import { withoutBrandSuffix } from '@ensotek/core/seo-title';
 
 export type JsonLike = string | number | boolean | null | JsonLike[] | { [key: string]: JsonLike };
@@ -31,7 +32,7 @@ export async function fetchSetting(
 ): Promise<SettingRow> {
   try {
     const url = `${API_BASE_URL}/site_settings/${encodeURIComponent(key)}?locale=${encodeURIComponent(locale)}`;
-    const res = await fetch(url, {
+    const res = await apiFetch(url, {
       next: options?.revalidate != null ? { revalidate: options.revalidate } : undefined,
     });
     if (!res.ok) return null;
@@ -73,7 +74,7 @@ type ContentMeta = {
 async function fetchContent<T = NonNullable<ContentMeta>>(path: string, locale: string): Promise<T | null> {
   const sep = path.includes('?') ? '&' : '?';
   const url = `${API_BASE_URL}/${path}${sep}locale=${encodeURIComponent(locale)}`;
-  const res = await fetch(url, { headers: { "Accept-Language": locale, "x-locale": locale }, next: { revalidate: 300 } });
+  const res = await apiFetch(url, { headers: { "Accept-Language": locale, "x-locale": locale }, next: { revalidate: 300 } });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Content API failed (${res.status})`);
   const data = await res.json();
@@ -144,7 +145,7 @@ export async function fetchSliders(locale?: string): Promise<Record<string, unkn
       headers['x-locale'] = locale;
       headers['accept-language'] = locale;
     }
-    const res = await fetch(url, {
+    const res = await apiFetch(url, {
       next: { revalidate: 60 },
       headers,
     });

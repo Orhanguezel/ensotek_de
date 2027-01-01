@@ -2,6 +2,7 @@ import 'server-only';
 import type { ReactNode } from 'react';
 import { dehydrate, HydrationBoundary, QueryClient, type QueryKey } from '@tanstack/react-query';
 import { API_BASE_URL } from '@/i18n/locale-settings';
+import { apiFetch } from '@/i18n/api-fetch';
 
 type Row = Record<string, unknown>;
 export type ServerQuery = {
@@ -25,7 +26,7 @@ export async function ServerQueries({ locale, queries, children }: { locale: str
   const client = new QueryClient();
   await Promise.all(
     queries.map(async ({ key, path, params, select }) => {
-      const response = await fetch(`${API_BASE_URL}${path}?${new URLSearchParams({ ...params, locale })}`, {
+      const response = await apiFetch(`${API_BASE_URL}${path}?${new URLSearchParams({ ...params, locale })}`, {
         headers: { 'x-locale': locale, 'accept-language': locale },
         next: { revalidate: 300 },
       }).catch(() => null);

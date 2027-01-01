@@ -4,6 +4,7 @@ import { permanentRedirect } from 'next/navigation';
 import { AVAILABLE_LOCALES } from '@/i18n/locales';
 import { localizedSlug, withDefaultLanguage } from './localized-slug';
 import { API_BASE_URL } from '@/i18n/locale-settings';
+import { apiFetch } from '@/i18n/api-fetch';
 
 const OG_LOCALES: Record<string, string> = { de: 'de_DE', tr: 'tr_TR', en: 'en_GB' };
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ensotek.de').replace(/\/$/, '');
@@ -26,7 +27,7 @@ export const getSeoRecords = cache(async (section: string, locale: string): Prom
   const seen = new Set<string>();
   for (let offset = 0; offset < 10000; offset += 200) {
     const query = new URLSearchParams({ ...source.params, locale, language: locale, limit: '200', offset: String(offset) });
-    const response = await fetch(`${API_BASE_URL}${source.endpoint}?${query}`, {
+    const response = await apiFetch(`${API_BASE_URL}${source.endpoint}?${query}`, {
       headers: { 'x-locale': locale, 'accept-language': locale }, next: { revalidate: 3600 },
     });
     if (!response.ok) throw new Error(`SEO inventory: ${section}/${locale} returned ${response.status}`);
