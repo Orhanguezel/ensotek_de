@@ -1,3 +1,4 @@
+import { redirectToLocalizedSlug } from '@/seo/inventory';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -55,6 +56,7 @@ export default async function ReferenceDetailPage({ params }: Props) {
   const raw = await getReferenceBySlug(API_BASE_URL, slug, locale).catch(() => null);
   const ref = (raw as { data?: Reference } | null)?.data ?? (raw as Reference | null);
 
+  if (ref?.slug !== slug) await redirectToLocalizedSlug('references', locale, slug);
   if (!ref) notFound();
 
   const galleryImages = (ref.gallery ?? [])

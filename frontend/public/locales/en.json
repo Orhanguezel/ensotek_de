@@ -672,9 +672,6 @@
       "general": "General",
       "sidebarAlt": "Sidebar image",
       "tags": "Tags",
-      "like": "Like",
-      "liked": "Liked",
-      "likeCount": "{count} people like this",
       "comments": "Comments",
       "leaveComment": "Leave a Comment",
       "postComment": "Post Comment",
@@ -926,5 +923,21 @@
     "viewDetails": "View Details",
     "client": "Client",
     "location": "Location"
+  },
+  "breadcrumb": {
+    "about": "About Us",
+    "mission-vision": "Mission and Vision",
+    "quality": "Quality",
+    "solutions": "Solutions",
+    "news": "News",
+    "blog": "Blog",
+    "team": "Team",
+    "legal": "Legal",
+    "product": "Products",
+    "sparepart": "Spare Parts",
+    "service": "Services",
+    "projects": "Projects",
+    "references": "References",
+    "library": "Library"
   }
 }

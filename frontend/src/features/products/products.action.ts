@@ -2,10 +2,11 @@
 // modules/products/products.action.ts
 // =============================================================
 
+import { useLocale } from 'next-intl';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/query-client';
 import { productsService } from './products.service';
-import type { ProductListResponse, Product, ProductDetailParams, ProductListParams, ProductSubResourceParams } from './products.type';
+import type { ProductListResponse, Product, ProductDetailParams, ProductListParams, ProductSpec, ProductSubResourceParams } from './products.type';
 
 // ── Product List ─────────────────────────────────────────────
 
@@ -58,10 +59,12 @@ export function useProductFaqs(productId: string, params?: Omit<ProductSubResour
 }
 
 export function useProductSpecs(productId: string, params?: Omit<ProductSubResourceParams, 'product_id'>) {
-  return useQuery({
-    queryKey: queryKeys.products.specs(productId),
-    queryFn: () => productsService.getSpecs({ ...params, product_id: productId }),
+  const locale = useLocale();
+  return useQuery<ProductSpec[]>({
+    queryKey: [...queryKeys.products.specs(productId), locale],
+    queryFn: () => productsService.getSpecs({ ...params, product_id: productId, locale }),
     enabled: !!productId,
+    staleTime: 10 * 60 * 1000,
   });
 }
 

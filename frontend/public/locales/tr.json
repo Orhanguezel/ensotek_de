@@ -672,9 +672,6 @@
       "general": "Genel",
       "sidebarAlt": "Yan panel görseli",
       "tags": "Etiketler",
-      "like": "Beğen",
-      "liked": "Beğenildi",
-      "likeCount": "{count} kişi bunu beğendi",
       "comments": "Yorumlar",
       "leaveComment": "Yorum Bırakın",
       "postComment": "Yorum Gönder",
@@ -926,5 +923,21 @@
     "viewDetails": "Detayı Gör",
     "client": "Müşteri",
     "location": "Konum"
+  },
+  "breadcrumb": {
+    "about": "Hakkımızda",
+    "mission-vision": "Misyon ve Vizyon",
+    "quality": "Kalite",
+    "solutions": "Çözümler",
+    "news": "Haberler",
+    "blog": "Blog",
+    "team": "Ekibimiz",
+    "legal": "Yasal",
+    "product": "Ürünler",
+    "sparepart": "Yedek Parçalar",
+    "service": "Hizmetler",
+    "projects": "Projeler",
+    "references": "Referanslar",
+    "library": "Kütüphane"
   }
 }

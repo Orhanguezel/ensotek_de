@@ -230,7 +230,7 @@ const Footer = () => {
                         <div className="footer__link">
                           <ul>
                             <li><Link href="/product" title="Products">Products</Link></li>
-                            <li><Link href="/project" title="Portfolio">Portfolio</Link></li>
+                            <li><Link href="/projects" title="Portfolio">Portfolio</Link></li>
                             <li><Link href="/blog" title="Blog">Blog</Link></li>
                           </ul>
                         </div>

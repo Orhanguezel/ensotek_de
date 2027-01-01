@@ -203,7 +203,7 @@ VALUES
   'FRP, galvanizli çelik ve betonarme gövdeli su soğutma kuleleri ile prosesinize en uygun çözümü tasarlıyoruz.',
   'Açık / kapalı devre su soğutma kuleleri',
   'Çözümleri İncele',
-  '/solutions/water-cooling-towers'
+  '/product'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990003-1111-4111-8111-999999990003'),
@@ -342,7 +342,7 @@ VALUES
   'We design the best-fit solution for your process with FRP, galvanized steel, and reinforced concrete cooling towers.',
   'Open / closed circuit cooling towers',
   'Explore Solutions',
-  '/solutions/water-cooling-towers'
+  '/product'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990003-1111-4111-8111-999999990003'),
@@ -352,7 +352,7 @@ VALUES
   'From site survey and heat load calculations to mechanical design, installation coordination, and commissioning—Ensotek manages the full lifecycle end-to-end.',
   'Cooling tower site survey and engineering',
   'View Service',
-  '/services/site-survey-engineering'
+  '/service/site-survey-engineering'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990004-1111-4111-8111-999999990004'),
@@ -362,7 +362,7 @@ VALUES
   'We improve capacity and efficiency through nozzle/fill replacement, fan upgrades, and mechanical refurbishment for your existing cooling towers.',
   'Cooling tower maintenance and overhaul services',
   'Plan Maintenance',
-  '/services/maintenance-repair'
+  '/service/maintenance-repair'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990005-1111-4111-8111-999999990005'),
@@ -372,7 +372,7 @@ VALUES
   'We implement automation infrastructure to monitor energy consumption, flow, temperature, and fault conditions in real time.',
   'Cooling tower automation and SCADA solutions',
   'View Service',
-  '/services/automation-scada'
+  '/service/automation-scada'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990006-1111-4111-8111-999999990006'),
@@ -382,7 +382,7 @@ VALUES
   'Fast sourcing and accurate part matching for nozzles, fill media, fan blades, motors, gearboxes, drift eliminators, and mechanical components.',
   'Cooling tower spare parts and components supply',
   'View Service',
-  '/services/spare-parts-components'
+  '/service/spare-parts-components'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990007-1111-4111-8111-999999990007'),
@@ -392,7 +392,7 @@ VALUES
   'Upgrade existing towers for lower energy use and higher performance: fill/nozzle optimization, fan group upgrades, and hydraulic improvements.',
   'Cooling tower modernization and retrofit',
   'View Service',
-  '/services/modernization-retrofit'
+  '/service/modernization-retrofit'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990008-1111-4111-8111-999999990008'),
@@ -402,7 +402,7 @@ VALUES
   'End-to-end engineering support based on heat load analysis, selection/sizing, material choice, and site conditions.',
   'Cooling tower engineering consulting',
   'View Service',
-  '/services/engineering-support'
+  '/service/engineering-support'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990009-1111-4111-8111-999999990009'),
@@ -412,7 +412,7 @@ VALUES
   'Build monitoring systems that detect issues early by tracking critical parameters such as flow, temperature, conductivity, level, and energy consumption.',
   'Cooling tower automation and remote monitoring',
   'View Service',
-  '/services/automation-scada'
+  '/service/automation-scada'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990010-1111-4111-8111-999999990010'),
@@ -422,7 +422,7 @@ VALUES
   'Reduce energy costs by improving approach temperature, capacity, fan efficiency, and water chemistry through on-site measurements and reporting.',
   'Cooling tower performance optimization',
   'View Service',
-  '/services/performance-optimization'
+  '/service/performance-optimization'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990011-1111-4111-8111-999999990011'),
@@ -432,7 +432,7 @@ VALUES
   'We deliver commissioning with installation coordination, checklists, testing, safe startup procedures, and operator training.',
   'Cooling tower installation and commissioning',
   'View Service',
-  '/services/commissioning-startup'
+  '/service/commissioning-startup'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990012-1111-4111-8111-999999990012'),
@@ -479,7 +479,7 @@ VALUES
   'Wir konzipieren die passende Lösung für Ihren Prozess mit Kühltürmen aus GFK, verzinktem Stahl und Stahlbeton.',
   'Offene / geschlossene Kreislauf-Kühltürme',
   'Lösungen ansehen',
-  '/solutions/water-cooling-towers'
+  '/product'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990003-1111-4111-8111-999999990003'),
@@ -489,7 +489,7 @@ VALUES
   'Von der Standortanalyse und Wärmeleistungsberechnung über die mechanische Auslegung bis hin zur Montagekoordination und Inbetriebnahme – Ensotek übernimmt alles aus einer Hand.',
   'Kühlturm Standortanalyse und Engineering',
   'Service ansehen',
-  '/services/site-survey-engineering'
+  '/service/site-survey-engineering'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990004-1111-4111-8111-999999990004'),
@@ -499,7 +499,7 @@ VALUES
   'Wir steigern Kapazität und Effizienz durch Düsen-/Füllkörpertausch, Ventilator-Upgrades und mechanische Überholung Ihrer bestehenden Kühltürme.',
   'Kühlturm Wartung und Revision',
   'Wartung planen',
-  '/services/maintenance-repair'
+  '/service/maintenance-repair'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990005-1111-4111-8111-999999990005'),
@@ -509,7 +509,7 @@ VALUES
   'Wir implementieren Automationslösungen zur Echtzeitüberwachung von Energieverbrauch, Durchfluss, Temperatur und Störungen.',
   'Kühlturm Automation und SCADA',
   'Service ansehen',
-  '/services/automation-scada'
+  '/service/automation-scada'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990006-1111-4111-8111-999999990006'),
@@ -519,7 +519,7 @@ VALUES
   'Schnelle Beschaffung und passgenaue Zuordnung für Düsen, Füllkörper, Ventilatorflügel, Motoren, Getriebe, Driftabscheider und mechanische Komponenten.',
   'Kühlturm Ersatzteile und Komponenten',
   'Service ansehen',
-  '/services/spare-parts-components'
+  '/service/spare-parts-components'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990007-1111-4111-8111-999999990007'),
@@ -529,7 +529,7 @@ VALUES
   'Wir modernisieren bestehende Kühltürme für geringeren Energieverbrauch und höhere Leistung: Füllkörper-/Düsenoptimierung, Ventilator-Upgrades und hydraulische Verbesserungen.',
   'Kühlturm Modernisierung und Retrofit',
   'Service ansehen',
-  '/services/modernization-retrofit'
+  '/service/modernization-retrofit'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990008-1111-4111-8111-999999990008'),
@@ -539,7 +539,7 @@ VALUES
   'Umfassende Engineering-Unterstützung basierend auf Wärmeleistungsanalyse, Auswahl/Dimensionierung, Materialwahl und Standortbedingungen.',
   'Kühlturm Engineering-Beratung',
   'Service ansehen',
-  '/services/engineering-support'
+  '/service/engineering-support'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990009-1111-4111-8111-999999990009'),
@@ -549,7 +549,7 @@ VALUES
   'Wir bauen Monitoring-Systeme, die Störungen früh erkennen – durch Überwachung von Durchfluss, Temperatur, Leitfähigkeit, Füllstand und Energieverbrauch.',
   'Kühlturm Automation und Fernüberwachung',
   'Service ansehen',
-  '/services/automation-scada'
+  '/service/automation-scada'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990010-1111-4111-8111-999999990010'),
@@ -559,7 +559,7 @@ VALUES
   'Durch Vor-Ort-Messungen und Reportings verbessern wir Annäherungstemperatur, Kapazität, Ventilatoreffizienz und Wasserchemie – und senken Ihre Energiekosten.',
   'Kühlturm Performance-Optimierung',
   'Service ansehen',
-  '/services/performance-optimization'
+  '/service/performance-optimization'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990011-1111-4111-8111-999999990011'),
@@ -569,7 +569,7 @@ VALUES
   'Wir realisieren die Inbetriebnahme inklusive Montagekoordination, Checklisten, Tests, sicherem Start-up und Bedienerschulung.',
   'Kühlturm Montage und Inbetriebnahme',
   'Service ansehen',
-  '/services/commissioning-startup'
+  '/service/commissioning-startup'
 ),
 (
   (SELECT `id` FROM `slider` WHERE `uuid` = '99990012-1111-4111-8111-999999990012'),

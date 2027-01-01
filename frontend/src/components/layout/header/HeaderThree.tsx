@@ -131,7 +131,7 @@ const HeaderThree = () => {
                         <Link href="/service">Services</Link>
                       </li>
                       <li>
-                        <Link href="/project">Portfolio</Link>
+                        <Link href="/projects">Portfolio</Link>
                       </li>
                       <li className="has-dropdown">
                         <button
@@ -154,7 +154,7 @@ const HeaderThree = () => {
                             <Link href="/technical">Technical</Link>
                           </li>
                           <li>
-                            <Link href="/project">Portfolio</Link>
+                            <Link href="/projects">Portfolio</Link>
                           </li>
                           <li>
                             <Link href="/analys">Analys</Link>
@@ -310,7 +310,7 @@ const HeaderThree = () => {
                         </li>
 
                         <li>
-                          <Link href="/project">Portfolio</Link>
+                          <Link href="/projects">Portfolio</Link>
                         </li>
                         <li className="has-dropdown">
                           <button aria-label="Select Dropdown">Pages</button>
@@ -325,7 +325,7 @@ const HeaderThree = () => {
                               <Link href="/technical">Technical</Link>
                             </li>
                             <li>
-                              <Link href="/project">Portfolio</Link>
+                              <Link href="/projects">Portfolio</Link>
                             </li>
                             <li>
                               <Link href="/analys">Analys</Link>

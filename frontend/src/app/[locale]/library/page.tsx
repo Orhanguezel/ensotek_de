@@ -4,6 +4,8 @@ import Layout from "@/components/layout/Layout";
 import Banner from "@/components/layout/banner/Banner";
 import LibraryList from "@/components/containers/library/LibraryList";
 import WetBulbCalculator from "@/components/containers/library/WetBulbCalculator";
+import { ServerQueries } from "@/providers/ServerQueries";
+import { libraryListQueries } from "@/providers/serverQueryList";
 import { getTranslations } from "next-intl/server";
 import { fetchPageSeo } from "@/i18n/server";
 import { canonicalFor, languagesMap } from "@/seo/alternates";
@@ -35,7 +37,9 @@ const LibraryPage = async ({ params }: { params: Promise<{ locale: string }> }) 
   return (
     <Layout header={1} footer={1}>
       <Banner title={t("title")} />
-      <LibraryList />
+      <ServerQueries locale={locale} queries={libraryListQueries(locale)}>
+        <LibraryList />
+      </ServerQueries>
       <WetBulbCalculator />
     </Layout>
   );

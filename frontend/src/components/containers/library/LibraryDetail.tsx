@@ -127,13 +127,6 @@ const LibraryDetail = ({ slug, initialData }: LibraryDetailProps) => {
               ) : null}
 
               <div className="blog__content-wrapper library__content-wrap">
-                <div className="interaction-bar mb-30 pb-20 border-bottom d-flex align-items-center justify-content-between">
-                  <span className="text-muted">
-                    <i className="fal fa-eye mr-5"></i>
-                    {item.views || 0}
-                  </span>
-                </div>
-
                 {html ? (
                   <div className="tp-postbox-details" dangerouslySetInnerHTML={{ __html: html }} ref={(el) => {
                     if (el) {

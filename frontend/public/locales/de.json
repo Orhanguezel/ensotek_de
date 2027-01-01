@@ -456,7 +456,7 @@
       "trustedBy": "Vertraut von mehr als 1200 Organisationen",
       "companies": "weltweit",
       "cta": "JETZT STARTEN",
-      "companyName": "ENSOTEK Kühltürme & Technologien Engineering GmbH (Ltd.)"
+      "companyName": "Ensotek"
     },
     "sponsor": {
       "title": "Tausende Unternehmen vertrauen uns",
@@ -570,9 +570,6 @@
     },
     "customPage": {
       "share": "TEILEN",
-      "like": "Gefällt mir",
-      "liked": "Gefällt mir",
-      "likeCount": "{count} Personen gefällt das",
       "comments": "Kommentare",
       "leaveComment": "Einen Kommentar hinterlassen",
       "postComment": "Kommentar abschicken",
@@ -926,5 +923,21 @@
     "viewDetails": "Details ansehen",
     "client": "Kunde",
     "location": "Standort"
+  },
+  "breadcrumb": {
+    "about": "Über uns",
+    "mission-vision": "Mission und Vision",
+    "quality": "Qualität",
+    "solutions": "Lösungen",
+    "news": "Neuigkeiten",
+    "blog": "Blog",
+    "team": "Team",
+    "legal": "Rechtliches",
+    "product": "Produkte",
+    "sparepart": "Ersatzteile",
+    "service": "Dienstleistungen",
+    "projects": "Projekte",
+    "references": "Referenzen",
+    "library": "Bibliothek"
   }
 }

@@ -5,9 +5,10 @@ import { queryKeys } from '@/lib/query-client';
 import { libraryService } from './library.service';
 
 export function useLibrary(params?: Record<string, unknown>) {
+  const locale = useLocale();
   return useQuery({
-    queryKey: queryKeys.library.list(params),
-    queryFn: () => libraryService.getAll(params),
+    queryKey: [...queryKeys.library.list(params), locale],
+    queryFn: () => libraryService.getAll({ ...params, locale }),
     staleTime: 10 * 60 * 1000,
   });
 }

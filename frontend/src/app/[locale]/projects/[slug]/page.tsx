@@ -1,3 +1,4 @@
+import { redirectToLocalizedSlug } from '@/seo/inventory';
 import { fetchProjectBySlug } from "@/i18n/server";
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
@@ -12,6 +13,7 @@ import Banner from '@/components/layout/banner/Banner';
 import { ReferenceGallery } from '@/components/sections/ReferenceGallery';
 import { resolveMediaUrl } from '@/lib/media';
 import { completionDate } from '@/utils/completionDate';
+import { projectTerm } from '@/utils/projectTerm';
 import { canonicalFor, languagesMap } from '@/seo/alternates';
 
 function parseList(value: string | null | undefined): string[] {
@@ -65,6 +67,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const raw = await fetchProjectBySlug(slug, locale);
   const proj = (raw as { data?: Project } | null)?.data ?? (raw as Project | null);
 
+  if (proj?.slug !== slug) await redirectToLocalizedSlug('projects', locale, slug);
   if (!proj) notFound();
 
   /* Gallery from `gallery` field */
@@ -77,10 +80,10 @@ export default async function ProjectDetailPage({ params }: Props) {
       caption: img.caption ?? undefined,
     }));
 
-  const features = parseList(proj.services);
+  const features = parseList(proj.services).map((feature) => projectTerm(feature, locale));
   const facts = [
     { label: t('client'), value: proj.client_name },
-    { label: t('location'), value: proj.location },
+    { label: t('location'), value: proj.location && projectTerm(proj.location, locale) },
     { label: t('completionDate'), value: completionDate(proj.complete_date, locale) },
   ].filter((fact) => fact.value);
 

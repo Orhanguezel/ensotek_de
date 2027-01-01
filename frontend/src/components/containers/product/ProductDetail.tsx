@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 
-import { useProduct, useProducts } from "@/features/products/products.action";
+import { useProduct, useProductSpecs, useProducts } from "@/features/products/products.action";
 import type { Product, ProductItemType } from "@/features/products/products.type";
 import SocialShare from "@/components/containers/custom-pages/SocialShare";
 import OfferForm from "@/components/containers/offer/OfferForm";
@@ -47,6 +47,8 @@ const ProductDetail = ({ slug, itemType, basePath, initialData }: ProductDetailP
     limit: 8,
     locale,
   });
+
+  const { data: specRows = [] } = useProductSpecs(item?.id ?? "");
 
   const relatedItems = useMemo(() => {
     const list = relatedData?.data || [];
@@ -329,7 +331,23 @@ const ProductDetail = ({ slug, itemType, basePath, initialData }: ProductDetailP
                   />
                 ) : null}
 
-                {specEntries.length > 0 && (
+                {specRows.length > 0 ? (
+                  <div className="tp-postbox-details mt-50">
+                    <h2>{t("specifications")}</h2>
+                    <div className="table-responsive">
+                      <table className="table table-bordered">
+                        <tbody>
+                          {specRows.map((row) => (
+                            <tr key={row.id}>
+                              <th scope="row">{row.name}</th>
+                              <td>{row.value}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ) : specEntries.length > 0 && (
                   <div className="sidebar__contact mt-50">
                     <div className="sidebar__contact-title mb-30">
                       <h3>{t("specifications")}</h3>

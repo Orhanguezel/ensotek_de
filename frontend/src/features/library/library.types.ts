@@ -20,6 +20,7 @@ export interface LibraryItem {
   views: number;
   
   published_at?: string;
+  updated_at?: string;
   created_at: string;
 }
 
@@ -43,6 +44,7 @@ export interface LibraryImage {
 }
 
 export interface LibraryListParams {
+    locale?: string;
     page?: number;
     limit?: number;
     category_id?: string;

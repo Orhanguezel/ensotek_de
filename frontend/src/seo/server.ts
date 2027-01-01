@@ -7,5 +7,4 @@ import 'server-only';
 
 export * from './helpers';
 export * from './alternates';
-export * from './serverMetadata';
 export * from './serverBase';

@@ -131,7 +131,7 @@ const HeaderTwo = () => {
                         <Link href="/service">Services</Link>
                       </li>
                       <li>
-                        <Link href="/project">Portfolio</Link>
+                        <Link href="/projects">Portfolio</Link>
                       </li>
                       <li className="has-dropdown">
                         <button
@@ -154,7 +154,7 @@ const HeaderTwo = () => {
                             <Link href="/technical">Technical</Link>
                           </li>
                           <li>
-                            <Link href="/project">Portfolio</Link>
+                            <Link href="/projects">Portfolio</Link>
                           </li>
                           <li>
                             <Link href="/analys">Analys</Link>

@@ -4,7 +4,6 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { Service } from "@/features/services/services.type";
 import SocialShare from "../custom-pages/SocialShare";
-import PageReaction from "../custom-pages/PageReaction";
 import PageComments from "../custom-pages/PageComments";
 import { useTranslations } from "next-intl";
 import { useServices } from "@/features/services/services.action";
@@ -343,7 +342,6 @@ const ServiceDetail = ({ item }: ServiceDetailProps) => {
                                     <span>{item.type && t.has(`serviceTypes.${item.type}`) ? t(`serviceTypes.${item.type}`) : item.name}</span>
                                 </div>
                             </div>
-                            <PageReaction pageId={item.id} />
 
                             <div className="mt-30">
                                 <Link

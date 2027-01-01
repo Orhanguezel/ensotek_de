@@ -16,6 +16,8 @@ import { whatsappLink } from '@ensotek/core/contact';
 import { WhatsAppFloating } from '@/components/widgets/WhatsAppFloating';
 import { AosProvider } from '@/providers/AosProvider';
 import { AppProviders } from '@/providers/AppProviders';
+import { ServerQueries } from '@/providers/ServerQueries';
+import { layoutQueries } from '@/providers/serverQueryList';
 import { FontAwesomeLoader } from '@/components/FontAwesomeLoader';
 import StackableWidgetsLoader from '@/components/StackableWidgetsLoader';
 
@@ -75,12 +77,11 @@ export async function generateMetadata({
     // anasayfaya işaret ettirirdi (GSC duplicate-canonical kaynağı).
     // Her sayfa kendi generateMetadata'sında canonicalFor()/languagesMap()
     // (@/seo/alternates) ile path-aware alternates üretir.
+    // og/twitter title, description and url stay out of the layout: Next fills title and
+    // description from each page's own metadata; a site-wide value here would override them.
     openGraph: {
       type: 'website',
-      url: `/${locale}`,
       siteName,
-      title,
-      description,
       images: ogImages,
       locale,
     },
@@ -91,8 +92,6 @@ export async function generateMetadata({
       card: (seo?.twitter?.card as any) ?? 'summary_large_image',
       site: seo?.twitter?.site ?? undefined,
       creator: seo?.twitter?.creator ?? undefined,
-      title,
-      description,
       images: ogImages,
     },
     robots:
@@ -209,7 +208,7 @@ export default async function LocaleLayout({
            <AppProviders>
               <AosProvider>
                 <FontAwesomeLoader />
-                {children}
+                <ServerQueries locale={locale} queries={layoutQueries(locale)}>{children}</ServerQueries>
                 <WhatsAppFloating href={whatsappLink(contactInfo)} />
                 <StackableWidgetsLoader />
               </AosProvider>

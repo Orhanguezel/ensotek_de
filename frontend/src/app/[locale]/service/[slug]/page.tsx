@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Layout from "@/components/layout/Layout";
 import ServiceDetailWrapper from "./ServiceDetailWrapper";
 import { fetchServiceBySlug } from "@/i18n/server";
+import { redirectToLocalizedSlug } from "@/seo/inventory";
 import { canonicalFor, languagesMap } from "@/seo/alternates";
 
 interface Props {
@@ -32,6 +33,7 @@ const ServiceDetailPage = async ({ params }: Props) => {
     const { slug: encodedSlug, locale } = await params;
   const slug = decodeURIComponent(encodedSlug);
     const item = await fetchServiceBySlug(slug, locale ?? "tr");
+    if (item?.slug !== slug) await redirectToLocalizedSlug("service", locale, slug);
     if (!item) notFound();
     return (
         <Layout header={1} footer={1}>

@@ -6,7 +6,6 @@ import { CustomPage } from "@/features/custom-pages/customPages.type";
 import { useCustomPages } from "@/features/custom-pages/customPages.action";
 import SocialShare from "./SocialShare";
 import PageComments from "./PageComments";
-import PageReaction from "./PageReaction";
 
 import { useTranslations } from "next-intl";
 import { resolveMediaUrl } from "@/lib/media";
@@ -125,9 +124,7 @@ const PageDetail = ({ item }: PageDetailProps) => {
                                 </p>
                             )}
 
-                            <div className="interaction-bar mb-30 pb-20 border-bottom d-flex align-items-center justify-content-between">
-                                <PageReaction pageId={item.id} />
-                                {![
+                            {![
                                   "about",
                                   "quality",
                                   "mission",
@@ -139,14 +136,13 @@ const PageDetail = ({ item }: PageDetailProps) => {
                                   "solutions",
                                   "team",
                                 ].includes(item.module_key) && (
-                                  <div className="meta-right">
-                                    <span className="text-muted">
-                                      <i className="fal fa-calendar-alt mr-5"></i>
-                                      {new Date(item.created_at).toLocaleDateString()}
-                                    </span>
-                                  </div>
-                                )}
-                            </div>
+                              <div className="interaction-bar mb-30 pb-20 border-bottom">
+                                <span className="text-muted">
+                                  <i className="fal fa-calendar-alt mr-5"></i>
+                                  {new Date(item.created_at).toLocaleDateString()}
+                                </span>
+                              </div>
+                            )}
                         </div>
 
                         <div className="technical__content">

@@ -1,10 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
+import { ServerQueries } from "@/providers/ServerQueries";
+import { settingQueries } from "@/providers/serverQueryList";
 import { getTranslations } from "next-intl/server";
 import { fetchPageSeo } from "@/i18n/server";
 import { canonicalFor, languagesMap } from "@/seo/alternates";
 import Layout from "@/components/layout/Layout";
 import ContactPage from "@/components/containers/contact/ContactPage";
+import { CONTACT_SETTING_KEYS } from "@/components/containers/contact/settings";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -24,10 +27,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function ContactRoutePage() {
+export default async function ContactRoutePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   return (
     <Layout header={1} footer={1}>
-      <ContactPage />
+      <ServerQueries locale={locale} queries={settingQueries(locale, CONTACT_SETTING_KEYS)}>
+        <ContactPage />
+      </ServerQueries>
     </Layout>
   );
 }

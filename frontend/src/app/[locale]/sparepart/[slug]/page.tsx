@@ -4,6 +4,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Layout from "@/components/layout/Layout";
 import ProductDetail from "@/components/containers/product/ProductDetail";
 import { fetchProductBySlug } from "@/i18n/server";
+import { ServerQueries } from "@/providers/ServerQueries";
+import { productDetailQueries } from "@/providers/serverQueryList";
 import { canonicalFor, languagesMap } from "@/seo/alternates";
 import ProductJsonLd from "@/seo/ProductJsonLd";
 
@@ -39,7 +41,9 @@ const SparepartDetailPage = async ({ params }: Props) => {
   return (
     <Layout header={1} footer={1}>
       <ProductJsonLd item={item} locale={locale} section="sparepart" />
-      <ProductDetail initialData={item} slug={slug} itemType="sparepart" basePath="/sparepart" />
+      <ServerQueries locale={locale} queries={productDetailQueries(locale, item.id, "sparepart")}>
+        <ProductDetail initialData={item} slug={slug} itemType="sparepart" basePath="/sparepart" />
+      </ServerQueries>
     </Layout>
   );
 };

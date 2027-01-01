@@ -1,6 +1,8 @@
 import type { Metadata, MetadataRoute } from 'next';
 import { cache } from 'react';
+import { permanentRedirect } from 'next/navigation';
 import { AVAILABLE_LOCALES } from '@/i18n/locales';
+import { localizedSlug, withDefaultLanguage } from './localized-slug';
 import { API_BASE_URL } from '@/i18n/locale-settings';
 
 const OG_LOCALES: Record<string, string> = { de: 'de_DE', tr: 'tr_TR', en: 'en_GB' };
@@ -64,7 +66,13 @@ export async function routeAlternates(locale: string, path: string): Promise<Met
   } else {
     for (const other of AVAILABLE_LOCALES) languages[other] = pageUrl(other, path);
   }
-  return { canonical: pageUrl(locale, path), ...(Object.keys(languages).length ? { languages } : {}) };
+  return { canonical: pageUrl(locale, path), ...(Object.keys(languages).length ? { languages: withDefaultLanguage(languages) } : {}) };
+}
+/** Sends an address that carries another language's slug to this language's own address of the same record. */
+export async function redirectToLocalizedSlug(section: string, locale: string, slug: string): Promise<void> {
+  const records = Object.fromEntries(await Promise.all(AVAILABLE_LOCALES.map(async other => [other, await getSeoRecords(section, other)] as const)));
+  const target = localizedSlug(records, locale, slug);
+  if (target) permanentRedirect(`/${locale}/${section}/${encodeURIComponent(target)}`);
 }
 export async function withRouteMetadata(metadata: Metadata, locale: string, path: string): Promise<Metadata> {
   const alternates = await routeAlternates(locale, path);
@@ -75,10 +83,10 @@ export async function detailSitemap(section: string): Promise<MetadataRoute.Site
   return translations.flatMap(({ locale, records }) => records.map(row => {
     const rawDate = row.updated_at || row.created_at;
     const date = rawDate ? new Date(rawDate) : undefined;
-    const languages = Object.fromEntries(translations.flatMap(other => {
+    const languages = withDefaultLanguage(Object.fromEntries(translations.flatMap(other => {
       const translated = other.records.find(item => item.id === row.id);
       return translated ? [[other.locale, pageUrl(other.locale, `/${section}/${translated.slug}`)]] : [];
-    }));
+    })));
     return { url: pageUrl(locale, `/${section}/${row.slug}`), ...(date && !Number.isNaN(date.getTime()) ? { lastModified: date } : {}), alternates: { languages }, changeFrequency: 'monthly' as const, priority: 0.7 };
   }));
 }

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { AVAILABLE_LOCALES } from '@/i18n/locales';
+import { withDefaultLanguage } from '@/seo/localized-slug';
 import { DETAIL_SECTIONS, detailSitemap, pageUrl } from '@/seo/inventory';
 
 const STATIC_ROUTES: Array<{
@@ -29,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const details = await Promise.all(DETAIL_SECTIONS.map(detailSitemap));
   const staticEntries: MetadataRoute.Sitemap = AVAILABLE_LOCALES.flatMap(locale => STATIC_ROUTES.map(route => ({
     url: pageUrl(locale, route.path), changeFrequency: route.changeFreq, priority: route.priority,
-    alternates: { languages: Object.fromEntries(AVAILABLE_LOCALES.map(other => [other, pageUrl(other, route.path)])) },
+    alternates: { languages: withDefaultLanguage(Object.fromEntries(AVAILABLE_LOCALES.map(other => [other, pageUrl(other, route.path)]))) },
   })));
   return [...staticEntries, ...details.flat()];
 }

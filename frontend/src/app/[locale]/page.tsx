@@ -13,6 +13,8 @@ import AboutCounter, { type AboutStats } from "@/components/containers/counter/A
 import Newsletter from "@/components/containers/newsletter/Newsletter";
 import LibrarySection from "@/components/containers/library/LibrarySection";
 import NewsSection from "@/components/containers/news/NewsSection";
+import { ServerQueries } from "@/providers/ServerQueries";
+import { homeQueries } from "@/providers/serverQueryList";
 import { fetchSliders, fetchPageSeo, fetchSetting } from "@/i18n/server";
 import { canonicalFor, languagesMap } from "@/seo/alternates";
 import { resolveMediaUrl } from "@/lib/media";
@@ -53,6 +55,7 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
       {firstSliderImage && (
         <link rel="preload" as="image" href={firstSliderImage} fetchPriority="high" />
       )}
+      <ServerQueries locale={locale} queries={homeQueries(locale)}>
       <Layout header={1} footer={1}>
         <HomeBannerOne initialSliders={initialSliders} />
         <ServiceSection />
@@ -67,6 +70,7 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
         {/* <SupportBotWidget /> */}
       <RelatedResources locale={locale} />
       </Layout>
+      </ServerQueries>
     </>
   );
 };

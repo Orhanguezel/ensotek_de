@@ -17,7 +17,7 @@ export const ROUTES = {
   },
 
   PROJECTS: {
-    ROOT: "/project",
+    ROOT: "/projects",
     DETAIL: (slug: string) => `/project/${slug}`,
   },
   

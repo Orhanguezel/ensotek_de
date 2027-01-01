@@ -1,7 +1,7 @@
 import axios from '@/lib/axios';
 import { Product, ProductDetailParams, ProductListParams, ProductListResponse } from './products.type';
 
-function toProductListResponse(payload: Product[] | ProductListResponse): ProductListResponse {
+export function toProductListResponse(payload: Product[] | ProductListResponse): ProductListResponse {
   if (Array.isArray(payload)) {
     return {
       data: payload,

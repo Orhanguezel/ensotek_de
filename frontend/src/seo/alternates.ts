@@ -3,6 +3,7 @@
 // =============================================================
 import 'server-only';
 import { routeAlternates, DETAIL_SECTIONS } from './inventory';
+import { withDefaultLanguage } from './localized-slug';
 
 import { fetchActiveLocales, getDefaultLocale } from '@/i18n/server';
 
@@ -41,10 +42,7 @@ export async function languagesMap(pathname?: string, locale?: string) {
     map[l] = absUrlJoin(baseUrl, localizedPath(l, p, def));
   }
 
-  // ✅ x-default: default locale canonical
-  map['x-default'] = absUrlJoin(baseUrl, localizedPath(def, p, def));
-
-  return map as Readonly<Record<string, string>>;
+  return withDefaultLanguage(map) as Readonly<Record<string, string>>;
 }
 
 /** Canonical URL (mutlak) – seçilen dil için */

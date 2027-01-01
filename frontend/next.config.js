@@ -8,6 +8,12 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 
 const withNextIntl = createNextIntlPlugin();
 
+const DEFAULT_LOCALE = 'de';
+const SECTIONS = [
+  'about', 'blog', 'contact', 'faqs', 'legal', 'library', 'mission-vision', 'news', 'offer', 'product',
+  'projects', 'quality', 'references', 'service', 'solutions', 'sparepart', 'team',
+];
+
 const nextConfig = {
   reactStrictMode: true,
   output: 'standalone',
@@ -42,12 +48,7 @@ const nextConfig = {
 
   async rewrites() {
     return {
-      // beforeFiles: runs before static files + pages → transparent rewrite (no redirect)
-      // `/` → `/de` so that http://localhost:3002 serves the default locale without a redirect.
-      // Update `/de` here if FALLBACK_LOCALE ever changes.
-      beforeFiles: [
-        { source: '/', destination: '/de' },
-      ],
+      beforeFiles: [],
       afterFiles: [],
       fallback: [
         // Dev: proxy /uploads/* to backend so next/image can resolve relative paths
@@ -60,15 +61,17 @@ const nextConfig = {
 
   async redirects() {
     return [
-      { source: "/contact", destination: "/de/contact", permanent: true },
+      // One URL per page: the bare domain and section links without a language go to the default locale.
+      // Update DEFAULT_LOCALE if FALLBACK_LOCALE (src/i18n/locales) ever changes.
+      { source: '/', destination: `/${DEFAULT_LOCALE}`, permanent: true },
+      { source: '/services/:path*', destination: `/${DEFAULT_LOCALE}/service/:path*`, permanent: true },
+      { source: '/project/:path*', destination: `/${DEFAULT_LOCALE}/projects/:path*`, permanent: true },
+      { source: `/:section(${SECTIONS.join('|')})/:path*`, destination: `/${DEFAULT_LOCALE}/:section/:path*`, permanent: true },
+      { source: '/:locale(de|en|tr)/project/:path*', destination: '/:locale/projects/:path*', permanent: true },
+      { source: '/:locale(de|en|tr)/solutions/water-cooling-towers', destination: '/:locale/product', permanent: true },
       {
         source: '/:locale/services/:path*',
         destination: '/:locale/service/:path*',
-        permanent: true,
-      },
-      {
-        source: '/services/:path*',
-        destination: '/service/:path*',
         permanent: true,
       },
       // Eski legal route'larını /legal/[slug] altına yönlendir

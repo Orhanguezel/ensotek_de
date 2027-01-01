@@ -229,7 +229,7 @@ VALUES
   'contact_info',
   'de',
   CAST(JSON_OBJECT(
-    'company_name','ENSOTEK Kühltürme & Technologien Engineering GmbH (Ltd.)',
+    'company_name','ENSOTEK CTP Su Soğutma Kuleleri ve Teknolojileri Mühendislik Sanayi Ticaret Limited Şirketi',
     'phone','+90 212 613 33 01',
     'phone_2','+90 531 880 31 51',
     'email','ensotek@ensotek.com.tr',

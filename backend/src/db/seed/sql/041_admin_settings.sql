@@ -31,7 +31,7 @@ VALUES
     ),
     'branding', JSON_OBJECT(
       'app_name', 'Ensotek Admin Panel',
-      'app_copyright', 'Ensotek GmbH',
+      'app_copyright', 'Ensotek',
       'html_lang', 'de',
       'theme_color', '#0066CC',
       'favicon_16', '/favicon/favicon-16.svg',

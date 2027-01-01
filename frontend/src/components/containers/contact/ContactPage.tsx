@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-client";
@@ -9,6 +9,7 @@ import { siteSettingsService } from "@/features/site-settings/siteSettings.servi
 import { useSubmitContact } from "@/features/contact/contact.action";
 import { contactFormSchema } from "@/features/contact/contact.schema";
 import { phoneWhatsappLink } from "@ensotek/core/contact";
+import { CONTACT_SETTING_KEYS } from "./settings";
 import Banner from "@/components/layout/banner/Banner";
 
 type ContactInfoRaw = {
@@ -74,14 +75,15 @@ function buildMapEmbedUrl(lat?: string, lng?: string, address?: string): string 
 
 export default function ContactPage() {
   const t = useTranslations();
+  const locale = useLocale();
   const submitContact = useSubmitContact();
   const [form, setForm] = useState<FormState>(initialForm);
   const [error, setError] = useState<string>("");
   const [success, setSuccess] = useState<string>("");
 
   const { data: siteSettings } = useQuery({
-    queryKey: queryKeys.siteSettings.list(),
-    queryFn: siteSettingsService.getAll,
+    queryKey: queryKeys.siteSettings.keys(CONTACT_SETTING_KEYS, locale),
+    queryFn: () => siteSettingsService.getKeys(CONTACT_SETTING_KEYS, locale),
     staleTime: 60 * 1000,
     refetchOnMount: true,
     refetchOnWindowFocus: true,

@@ -1,3 +1,4 @@
+import { redirectToLocalizedSlug } from '@/seo/inventory';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Layout from '@/components/layout/Layout';
@@ -10,6 +11,7 @@ async function read(params: Props['params']) {
   const { locale, slug: encodedSlug } = await params;
   const slug = decodeURIComponent(encodedSlug);
   const item = await fetchCustomPage(slug, locale);
+  if (item?.slug !== slug) await redirectToLocalizedSlug('legal', locale, slug);
   if (!item || item.module_key !== 'legal' || !item.content?.trim()) notFound();
   let body = item.content;
   try { const parsed = JSON.parse(body); if (typeof parsed.html === 'string') body = parsed.html; } catch {}
