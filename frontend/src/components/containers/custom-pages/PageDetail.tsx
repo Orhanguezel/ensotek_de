@@ -7,7 +7,7 @@ import { useCustomPages } from "@/features/custom-pages/customPages.action";
 import SocialShare from "./SocialShare";
 import PageComments from "./PageComments";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { resolveMediaUrl } from "@/lib/media";
 import { CertificateGallery } from "@/components/sections/CertificateGallery";
 
@@ -30,6 +30,7 @@ function cleanContentHtml(html: string): string {
 
 const PageDetail = ({ item }: PageDetailProps) => {
   const t = useTranslations("ensotek.customPage");
+  const locale = useLocale();
   const moduleRoutes: Record<string, string> = {
     blog: "blog",
     news: "news",
@@ -139,7 +140,7 @@ const PageDetail = ({ item }: PageDetailProps) => {
                               <div className="interaction-bar mb-30 pb-20 border-bottom">
                                 <span className="text-muted">
                                   <i className="fal fa-calendar-alt mr-5"></i>
-                                  {new Date(item.created_at).toLocaleDateString()}
+                                  {new Date(item.created_at).toLocaleDateString(locale, { timeZone: "Europe/Istanbul" })}
                                 </span>
                               </div>
                             )}
@@ -249,7 +250,7 @@ const PageDetail = ({ item }: PageDetailProps) => {
                                   <i className="fa-light fa-calendar"></i>
                                 </div>
                                 <div className="sideber__contact-text">
-                                  <span>{new Date(item.created_at).toLocaleDateString()}</span>
+                                  <span>{new Date(item.created_at).toLocaleDateString(locale, { timeZone: "Europe/Istanbul" })}</span>
                                 </div>
                               </div>
                             )}

@@ -1,7 +1,7 @@
 import type { Faq } from "@/features/faqs/faqs.type";
 import type { LibraryItem } from "@/features/library/library.types";
 import type { Service } from "@/features/services/services.type";
-import type { Project } from "@ensotek/core/types";
+import type { Project, Reference } from "@ensotek/core/types";
 import 'server-only';
 import type { Product } from '@/features/products/products.type';
 import type { CustomPage } from '@/features/custom-pages/customPages.type';
@@ -158,6 +158,11 @@ export async function fetchSliders(locale?: string): Promise<Record<string, unkn
 
 export async function fetchProjectBySlug(slug: string, locale: string): Promise<Project | null> {
   return fetchContent<Project>(`projects/by-slug/${encodeURIComponent(slug)}`, locale);
+}
+
+/** Null only when the record does not exist; an API failure throws, so search engines see a temporary error, not a 404. */
+export async function fetchReferenceBySlug(slug: string, locale: string): Promise<Reference | null> {
+  return fetchContent<Reference>(`references/by-slug/${encodeURIComponent(slug)}`, locale);
 }
 
 export async function fetchPublicFaqs(locale: string): Promise<Faq[]> {

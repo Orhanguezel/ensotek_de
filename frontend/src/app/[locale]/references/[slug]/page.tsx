@@ -4,10 +4,10 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/routing';
 import Image from 'next/image';
-import { getReferenceBySlug, getReferences, parseCustomPageContent } from '@ensotek/core/services';
+import { getReferences, parseCustomPageContent } from '@ensotek/core/services';
 import { withoutBrandSuffix } from '@ensotek/core/seo-title';
-import type { Reference } from '@ensotek/core/types';
 import { API_BASE_URL } from '@/i18n/locale-settings';
+import { fetchReferenceBySlug } from '@/i18n/server';
 import Layout from '@/components/layout/Layout';
 import Banner from '@/components/layout/banner/Banner';
 import { ReferenceGallery } from '@/components/sections/ReferenceGallery';
@@ -26,8 +26,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug: encodedSlug } = await params;
   const slug = decodeURIComponent(encodedSlug);
-  const raw = await getReferenceBySlug(API_BASE_URL, slug, locale).catch(() => null);
-  const ref = (raw as { data?: Reference } | null)?.data ?? (raw as Reference | null);
+  const ref = await fetchReferenceBySlug(slug, locale);
   if (!ref)
     return {
       title: (await getTranslations({ locale, namespace: 'references' }))('title'),
@@ -53,8 +52,7 @@ export default async function ReferenceDetailPage({ params }: Props) {
 
   const t = await getTranslations('references');
 
-  const raw = await getReferenceBySlug(API_BASE_URL, slug, locale).catch(() => null);
-  const ref = (raw as { data?: Reference } | null)?.data ?? (raw as Reference | null);
+  const ref = await fetchReferenceBySlug(slug, locale);
 
   if (ref?.slug !== slug) await redirectToLocalizedSlug('references', locale, slug);
   if (!ref) notFound();
